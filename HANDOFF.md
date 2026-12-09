@@ -75,7 +75,7 @@ Whole front-end = 2 files: `index.html` (HTML + all CSS inline in `<style>`) and
 - Code.gs: login reads `Users` once (was up to twice); new `ping` action (no sheet access) — the page fires it on load when logged out to wake Apps Script before the user taps Sign in. **Redeploy Code.gs as a new version.**
 
 ## Post phase 5 — theme intro + logo glide fix
-- Default theme is now **dark** (no system-preference detection; saved choice still wins). On open, the toggle shows the light position for ~1s then slides back to dark (class `.hint`, toggle only — page stays dark).
+- Default theme is **dark**. On open (when dark), the whole app flips to light for 2s then back to dark (`th-anim` class, smooth colour transitions, nothing saved; tapping the toggle cancels it).
 - Logo glide fixed: header is always LTR so logo uses physical `left` (14px → 50% + translateX(-50%)) with `right:auto`; previously `inset-inline-start:auto` after `left:14px` reset `left` to auto in LTR → wrong/no animation. Same motion in Arabic and English; back button stays left.
 
 ## Done — Phase 6 ✅ (Technical reports)

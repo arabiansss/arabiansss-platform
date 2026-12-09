@@ -857,6 +857,15 @@ $('#bell').onclick = async () => {
 function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
 
 initDrawer(); applyPrefs(); start(); render();
-// intro hint: toggle shows "light" for ~1s then slides back to dark, to tell the user dark mode exists
-if (theme === 'dark') { const tg = $('#theme'); tg.classList.add('hint'); setTimeout(() => tg.classList.remove('hint'), 1000); }
+// intro: opens dark, flips the whole app to light for 2s, then back to dark — shows that a light mode exists.
+// Visual only (nothing saved); tapping the theme toggle during the intro cancels it.
+if (theme === 'dark') {
+  const H = document.documentElement, T = [];
+  const stop = () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); };
+  H.classList.add('th-anim');
+  T.push(setTimeout(() => { H.dataset.theme = 'light'; }, 600));
+  T.push(setTimeout(() => { H.dataset.theme = theme; }, 2600));
+  T.push(setTimeout(stop, 3300));
+  $('#theme').addEventListener('click', stop, { once: true });
+}
 if (!S.user) api('ping');   // wakes the Apps Script container while the user types (avoids cold-start delay on login)
