@@ -95,6 +95,8 @@ const IC = {
  logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>'
 };
 const ico = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+// the Sheet may drop a mobile number's leading 0 (stores it as a number): show 10-digit 1xxxxxxxxx as 01xxxxxxxxx
+const showPhone = p => /^1\d{9}$/.test(String(p || '')) ? '0' + p : String(p || '');
 function avatarHTML(u, cls = '') {
   const ini = esc((u.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
   return u.avatar ? `<img class="av-img" src="${esc(u.avatar)}" referrerpolicy="no-referrer" alt="">` : `<span class="av-ini">${ini}</span>`;
@@ -109,7 +111,7 @@ let drawerT = 0;
 function openDrawer() {
   const d = $('#drawer'), u = S.user; if (!u) return;
   d.innerHTML = `<div class="dh"><button class="avatar lg" id="dAv" aria-label="${t('changePhoto')}">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
-    <h3>${esc(u.name)}</h3><span class="role">${t(u.role)}</span><small>${esc(u.phone)}</small></div>
+    <h3>${esc(u.name)}</h3><span class="role">${t(u.role)}</span><small>${esc(showPhone(u.phone))}</small></div>
     <nav>${[['hub', '#/hub'], ['library', '#/library'], ['account', '#/account'], ['messages', '#/messages']].concat(u.role === 'admin' ? [['activity', '#/log']] : []).map(([k, h]) => `<a class="tile" href="${h}" data-k="${k}">${ico(k)}<span>${t(k)}</span></a>`).join('')}
     <button class="tile out" id="dOut">${ico('logout')}<span>${t('logout')}</span></button></nav>`;
   clearTimeout(drawerT); d.classList.remove('out'); d.hidden = false; openOverlay(closeAll);
@@ -163,7 +165,7 @@ function accountPage() {
   const u = S.user;
   return `<div class="card auth" style="margin-top:0"><div style="text-align:center"><button class="avatar lg" id="aAv">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
     <p><span class="role">${t(u.role)}</span></p></div><h1 style="margin-top:12px">${t('profile')}</h1>
-    ${field('aPh', 'phone', t('phoneId'), `value="${esc(u.phone)}" disabled`)}
+    ${field('aPh', 'phone', t('phoneId'), `value="${esc(showPhone(u.phone))}" disabled`)}
     ${field('aN', 'user', t('username'), `value="${esc(u.name)}" maxlength="40" autocapitalize="off" spellcheck="false"`)}
     <div class="hint">${t('unRule')}</div>
     ${field('aO', 'lock', t('oldPass'), 'type="password" autocomplete="current-password"', true)}
@@ -315,7 +317,7 @@ async function composeMsg(pre) {
   openOverlay(closeAll); $('#cC').onclick = closeAll;
   const people = () => {
     const box = $('#cP'), list = MSG.dir.filter(u => u.role === dept);
-    box.innerHTML = !dept ? '' : list.length ? list.map(u => `<button class="prow ${to && to.phone === u.phone ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(u.phone)}</small></span></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
+    box.innerHTML = !dept ? '' : list.length ? list.map(u => `<button class="prow ${to && to.phone === u.phone ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(showPhone(u.phone))}</small></span></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
     box.querySelectorAll('.prow').forEach(b => b.onclick = () => { to = MSG.dir.find(u => u.phone === b.dataset.p); people(); $('#cB').focus(); });
   };
   ddBind('cD', DEPTS, v => { dept = v; if (to && to.role !== dept) to = null; people(); });

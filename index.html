@@ -210,8 +210,8 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .lrow .ldots{margin:0 10px;flex-shrink:0}
 @keyframes ldot{0%,100%{opacity:.25;transform:translateX(0) scale(.85)}40%{opacity:1;transform:translateX(3px) scale(1.15);background:var(--g2)}}
 .tile{border:1px solid transparent}.tile:hover{border-color:var(--bd)}
-.dh{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,color-mix(in srgb,var(--g) 10%,transparent),color-mix(in srgb,var(--g) 5%,transparent) 45%,transparent);background-size:160px 160px,100% 100%;background-blend-mode:soft-light,normal;margin:-8px -8px 12px;padding:14px 8px 18px;border-radius:18px}
-.hello{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,color-mix(in srgb,var(--g) 11%,var(--card)) 0%,color-mix(in srgb,var(--g) 7%,var(--card)) 30%,color-mix(in srgb,var(--g) 3.5%,var(--card)) 60%,var(--card) 100%);background-size:160px 160px,100% 100%;background-blend-mode:soft-light,normal}
+.dh{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 10%,transparent),color-mix(in srgb,var(--g) 7%,transparent) 25%,color-mix(in srgb,var(--g) 4%,transparent) 55%,color-mix(in srgb,var(--g) 1.5%,transparent) 80%,transparent);margin:-8px -8px 12px;padding:14px 8px 18px;border-radius:18px}
+.hello{background:linear-gradient(135deg,color-mix(in srgb,var(--g) 11%,var(--card)) 0%,color-mix(in srgb,var(--g) 8%,var(--card)) 20%,color-mix(in srgb,var(--g) 5%,var(--card)) 45%,color-mix(in srgb,var(--g) 2%,var(--card)) 70%,var(--card) 100%)}
 .mrow{border-radius:0}
 .mlist{box-shadow:0 14px 40px -24px #00000050}
 .role{border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
@@ -413,6 +413,6 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
