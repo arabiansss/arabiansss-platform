@@ -14,6 +14,7 @@ window.I18N = {
   newReq:'New account request',pending:'Your account is awaiting approval.',rej:'Your request was rejected.',bad:'Wrong phone or password.',
   req:'Please fill all fields.',noApi:'API URL is not configured (js/config.js).',net:'Network error.',exists:'This phone is already registered.',
   library:'Library',account:'My Account',messages:'Messaging Center',changePhoto:'Change photo',save:'Save',cancel:'Cancel',dragHint:'Drag to reposition, use the slider to zoom',saved:'Saved',oldPass:'Current password',newPass:'New password (leave empty to keep)',badOld:'Current password is incorrect.',profile:'Profile',uploading:'Uploading…',soonPage:'This section is coming in a later phase.',phoneId:'Phone (ID) — cannot be changed',menu:'Menu',
+  outH:'Outputs',outCreate:'Create outputs (PDF)',outRecreate:'Re-create PDF',outOpen:'Open PDF',outHint:'Set each company\'s role and logo. The PDF is saved to Drive and to Library › Reports.',outNoLogo:'No logo',outRole:'Role',outLogo:'Logo',outPhoto:'Cover photo (optional)',outNoPhoto:'No photo',outCaption:'Photo caption',outPickPhoto:'Choose photo',outGen:'Generate PDF',outFail:'Could not create the PDF. Try again.',outDoneT:'PDF ready',outDoneB:'Saved to Drive and Library › Reports.',outRoleClient:'Prepared for',outRoleInsp:'Inspection company',outRoleRepair:'Repair organization',share:'Share',linkCopied:'Link copied',outReady:'Offer PDF ready',lib_reports:'Reports',
   ofSub:'Commercial offers',rqNew:'Request technical report',ofReports:'Reports',ofMine:'My offers',rqList:'Requests',ofHas:'Offer created',ofCreate:'Create offer',ofNoReports:'No technical reports yet. Ask the technical team for one.',ofBlank:'+ Offer without a report',ofEmpty:'No offers yet.',rqEmpty:'No requests yet.',rq_open:'Open',rq_done:'Report ready',rqCompany:'Company',rqWork:'Nature of work',rqNotes:'Notes',rqSentT:'Request sent',rqSentB:'The technical team has been notified.',rqOpen:'Requests from financial',rqBy:'By',rqStart:'Start report',ofNew:'New commercial offer',ofFrom:'Based on report',ofParties:'Parties',ofPrepFor:'Prepared for',ofAttn:'Department / attention',ofInspCo:'Inspection company',ofRepCo:'Repair organization (optional)',ofRepCoV:'Repair organization',ofDetailsH:'Offer details',ofTitle:'Offer title (asset / service)',ofSubtitle:'Subtitle',ofDocSt:'Document status',ofDocStDef:'For client commercial review',ofCur:'Currency',ofVat:'VAT',vat_excl:'excluding VAT',vat_incl:'including VAT',ofBasisH:'Commercial basis',ofSummary:'Executive summary',ofItemsA:'Inspection services',ofItemsB:'Repair services',ofDesc:'Description of services',ofBasis:'Basis',ofPrice:'Price',ofItem:'Item',ofDetails:'Details',ofSubManual:'Section lump sum (if items have no prices)',ofSubA:'Subtotal A — Inspection',ofSubB:'Subtotal B — Repair',ofGrand:'Grand total (A + B)',ofBankInsp:'Bank details — inspection company',ofBankRep:'Bank details — repair organization',bk_name:'Bank name',bk_branch:'Branch',bk_swift:'SWIFT code',bk_account:'Account number',bk_iban:'IBAN',ofTerms:'Commercial terms',ofValidity:'Offer validity',ofPayment:'Payment terms',ofMobil:'Mobilization lead time',ofExec:'Estimated execution period',ofClauses:'Scope basis & conditions',ofScope:'Included basis',ofAuth:'Repair authorization',ofProv:'Client provisions',ofExcl:'Exclusions / variations',ofDeliv:'Deliverables',ofSigns:'Authorized submission',ofSignInsp:'Inspection — name / title',ofSignRep:'Repair — name / title',ofSubmit:'Submit for approval',offNeed:'Prepared for, offer title and at least one item are required.',offPrice:'Enter prices (per item or section lump sum).',ofOkT:'Offer submitted',ofOkB:'The admin will review and approve it.',ofOkAdmT:'Offer saved',ofOkAdmB:'Approved automatically (admin).',of_pending:'Awaiting approval',of_approved:'Approved',of_rejected:'Rejected',offer:'Offer',newOffer:'New commercial offer',offerApproved:'Offer approved',offerRejected:'Offer rejected',newReqRep:'Technical report requested',reqDone:'Requested report is ready',
   hub:'My Hub',trNew:'New technical report',trSub:'Technical reports',trEmpty:'No reports yet.',trSearch:'Search client, ref, plant…',trClient:'Client',trPlant:'Plant / site',trRef:'Reference no.',trRev:'Rev',trDate:'Date',trStatus:'Status',stat_draft:'Draft',stat_review:'For review',stat_issued:'Issued',trObj:'Service objective',trEquip:'Equipment type',eq_piping:'Piping',eq_vessels:'Pressure vessels',eq_hx:'Heat exchangers',eq_psv:'PSVs',eq_other:'Other',trOther:'Specify equipment',trInputs:'Reported inputs',in_component:'Component',in_material:'Material',in_dim:'Diameter / thickness',in_ind:'Visible indication',in_hist:'Service history',trHyp:'Damage hypotheses',trWp:'Scope work packages',wp_title:'Work package',wp_desc:'Description',trOpt:'Optional services',trMeth:'Methodology',trMethNotes:'Methodology notes',trDisp:'Disposition',di_finding:'Finding / condition',di_action:'Disposition / action',trItp:'ITP points',itp_point:'Inspection point',itp_type:'Type',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'Photos',trAddPhoto:'Add photo',trPhotoDesc:'Photo description',trAddRow:'Add row',trSubmit:'Submit report',trNeed:'Client, equipment type and service objective are required.',photoBig:'A photo is too large.',newRep:'New technical report',trBy:'Prepared by',hi:'Hello',soon:'More modules are coming in the next phases.',logout:'Log out',loading:'Loading…',
   inbox:'Inbox',sentBox:'Sent',newMsg:'New message',selectDept:'Department',writeMsg:'Message',send:'Send',from:'From',to:'To',reply:'Reply',close:'Close',
@@ -38,6 +39,7 @@ window.I18N = {
   newReq:'طلب إنشاء حساب جديد',pending:'حسابك في انتظار الموافقة.',rej:'تم رفض طلبك.',bad:'رقم التليفون أو كلمة المرور غير صحيحة.',
   req:'من فضلك املأ كل الحقول.',noApi:'رابط الـ API غير مضبوط (js/config.js).',net:'خطأ في الاتصال.',exists:'رقم التليفون مسجل بالفعل.',
   library:'المكتبة',account:'حسابي',messages:'مركز الرسائل',changePhoto:'تغيير الصورة',save:'حفظ',cancel:'إلغاء',dragHint:'اسحب لتحريك الصورة واستخدم المقياس للتكبير',saved:'تم الحفظ',oldPass:'كلمة المرور الحالية',newPass:'كلمة مرور جديدة (اتركها فارغة للإبقاء)',badOld:'كلمة المرور الحالية غير صحيحة.',profile:'البيانات الشخصية',uploading:'جارٍ الرفع…',soonPage:'هذا القسم سيتوفر في مرحلة قادمة.',phoneId:'رقم التليفون (المعرّف) — لا يمكن تغييره',menu:'القائمة',
+  outH:'المخرجات',outCreate:'إنشاء المخرجات (PDF)',outRecreate:'إعادة إنشاء الـ PDF',outOpen:'فتح الـ PDF',outHint:'حدد دور ولوجو كل شركة. الملف هيتحفظ في Drive وفي المكتبة › التقارير.',outNoLogo:'بدون لوجو',outRole:'الدور',outLogo:'لوجو',outPhoto:'صورة الغلاف (اختياري)',outNoPhoto:'بدون صورة',outCaption:'وصف الصورة',outPickPhoto:'اختر صورة',outGen:'إنشاء PDF',outFail:'تعذر إنشاء الملف. حاول مرة أخرى.',outDoneT:'الملف جاهز',outDoneB:'اتحفظ في Drive وفي المكتبة › التقارير.',outRoleClient:'مقدم إلى',outRoleInsp:'شركة الفحص',outRoleRepair:'جهة الإصلاح',share:'مشاركة',linkCopied:'تم نسخ الرابط',outReady:'ملف العرض جاهز',lib_reports:'التقارير',
   ofSub:'العروض التجارية',rqNew:'طلب تقرير فني',ofReports:'التقارير',ofMine:'عروضي',rqList:'الطلبات',ofHas:'تم عمل عرض',ofCreate:'إنشاء عرض',ofNoReports:'لا توجد تقارير فنية بعد. اطلب تقريرًا من الفريق الفني.',ofBlank:'+ عرض بدون تقرير',ofEmpty:'لا توجد عروض بعد.',rqEmpty:'لا توجد طلبات بعد.',rq_open:'مفتوح',rq_done:'التقرير جاهز',rqCompany:'الشركة',rqWork:'طبيعة العمل',rqNotes:'ملاحظات',rqSentT:'تم إرسال الطلب',rqSentB:'تم إخطار الفريق الفني.',rqOpen:'طلبات من القسم المالي',rqBy:'بواسطة',rqStart:'ابدأ التقرير',ofNew:'عرض تجاري جديد',ofFrom:'بناءً على تقرير',ofParties:'الأطراف',ofPrepFor:'مقدم إلى',ofAttn:'القسم / عناية',ofInspCo:'شركة الفحص',ofRepCo:'جهة الإصلاح (اختياري)',ofRepCoV:'جهة الإصلاح',ofDetailsH:'بيانات العرض',ofTitle:'عنوان العرض (المعدة / الخدمة)',ofSubtitle:'عنوان فرعي',ofDocSt:'حالة المستند',ofDocStDef:'للمراجعة التجارية من العميل',ofCur:'العملة',ofVat:'الضريبة',vat_excl:'غير شامل الضريبة',vat_incl:'شامل الضريبة',ofBasisH:'الأساس التجاري',ofSummary:'ملخص تنفيذي',ofItemsA:'خدمات الفحص',ofItemsB:'خدمات الإصلاح',ofDesc:'وصف الخدمات',ofBasis:'الأساس',ofPrice:'السعر',ofItem:'البند',ofDetails:'التفاصيل',ofSubManual:'مبلغ إجمالي للقسم (لو البنود بدون أسعار)',ofSubA:'إجمالي A — الفحص',ofSubB:'إجمالي B — الإصلاح',ofGrand:'الإجمالي الكلي (A + B)',ofBankInsp:'بيانات البنك — شركة الفحص',ofBankRep:'بيانات البنك — جهة الإصلاح',bk_name:'اسم البنك',bk_branch:'الفرع',bk_swift:'كود SWIFT',bk_account:'رقم الحساب',bk_iban:'IBAN',ofTerms:'الشروط التجارية',ofValidity:'صلاحية العرض',ofPayment:'شروط الدفع',ofMobil:'مدة التجهيز',ofExec:'مدة التنفيذ المتوقعة',ofClauses:'أساس النطاق والشروط',ofScope:'النطاق المشمول',ofAuth:'تصريح الإصلاح',ofProv:'التزامات العميل',ofExcl:'الاستثناءات / التعديلات',ofDeliv:'المخرجات',ofSigns:'التوقيعات المعتمدة',ofSignInsp:'الفحص — الاسم / الوظيفة',ofSignRep:'الإصلاح — الاسم / الوظيفة',ofSubmit:'إرسال للاعتماد',offNeed:'مطلوب: مقدم إلى، عنوان العرض، وبند واحد على الأقل.',offPrice:'اكتب الأسعار (لكل بند أو مبلغ إجمالي للقسم).',ofOkT:'تم إرسال العرض',ofOkB:'الأدمن هيراجعه ويعتمده.',ofOkAdmT:'تم حفظ العرض',ofOkAdmB:'تم اعتماده تلقائيًا (أدمن).',of_pending:'في انتظار الاعتماد',of_approved:'معتمد',of_rejected:'مرفوض',offer:'العرض',newOffer:'عرض تجاري جديد',offerApproved:'تم اعتماد العرض',offerRejected:'تم رفض العرض',newReqRep:'طلب تقرير فني',reqDone:'التقرير المطلوب جاهز',
   hub:'My Hub',trNew:'تقرير فني جديد',trSub:'التقارير الفنية',trEmpty:'لا توجد تقارير بعد.',trSearch:'ابحث بالعميل أو المرجع أو الموقع…',trClient:'العميل',trPlant:'المصنع / الموقع',trRef:'رقم المرجع',trRev:'المراجعة',trDate:'التاريخ',trStatus:'الحالة',stat_draft:'مسودة',stat_review:'للمراجعة',stat_issued:'صادر',trObj:'هدف الخدمة',trEquip:'نوع المعدة',eq_piping:'مواسير',eq_vessels:'أوعية ضغط',eq_hx:'مبادلات حرارية',eq_psv:'صمامات أمان',eq_other:'أخرى',trOther:'حدد المعدة',trInputs:'المدخلات المُبلَّغ عنها',in_component:'المكوّن',in_material:'الخامة',in_dim:'القطر / السُمك',in_ind:'العيب الظاهر',in_hist:'تاريخ الخدمة',trHyp:'فرضيات التلف',trWp:'حزم أعمال النطاق',wp_title:'حزمة العمل',wp_desc:'الوصف',trOpt:'خدمات اختيارية',trMeth:'المنهجية',trMethNotes:'ملاحظات المنهجية',trDisp:'التصرف (Disposition)',di_finding:'الملاحظة / الحالة',di_action:'التصرف / الإجراء',trItp:'نقاط خطة الفحص (ITP)',itp_point:'نقطة الفحص',itp_type:'النوع',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'الصور',trAddPhoto:'إضافة صورة',trPhotoDesc:'وصف الصورة',trAddRow:'إضافة صف',trSubmit:'إرسال التقرير',trNeed:'العميل ونوع المعدة وهدف الخدمة مطلوبين.',photoBig:'إحدى الصور كبيرة جداً.',newRep:'تقرير فني جديد',trBy:'أعدّه',hi:'أهلاً',soon:'باقي الأقسام هتتضاف في المراحل الجاية.',logout:'تسجيل الخروج',loading:'جارٍ التحميل…',
   inbox:'الوارد',sentBox:'المرسل',newMsg:'رسالة جديدة',selectDept:'القسم',writeMsg:'الرسالة',send:'إرسال',from:'من',to:'إلى',reply:'رد',close:'إغلاق',
@@ -315,7 +317,7 @@ async function composeMsg(pre) {
 
 /* ================= library.js ================= */
 // Phase 4: Library  (#/library = sections, #/library/<type> = list). Add data -> pending -> admin approves.
-const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet arrive in phases 5-8
+const LIB_TYPES = ['companies', 'technical', 'documents', 'hse', 'reports'];   // reports = PDF outputs of approved offers (phase 8); Track Sheet is a separate read-only view
 const LIB = { items: [], loaded: false, tab: 'approved', q: '' };
 const MAX_FILE = 10 * 1024 * 1024;
 const LI = {
@@ -324,6 +326,8 @@ const LI = {
   documents: '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',
   track: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   hse: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  reports: '<path d="M7 3h7l5 5v13H7zM14 3v5h5M9 13h2v4H9zM13 11h2v6h-2z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -392,6 +396,7 @@ function libPaint() {
     libLoad();
   });
   $('#lList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => libConfirmDel(b.dataset.del));
+  $('#lList').querySelectorAll('[data-share]').forEach(b => b.onclick = () => { const x = LIB.items.find(i => i.id === b.dataset.share); if (x) shareLink(x.name, x.url); });
 }
 
 function libRow(x) {
@@ -401,6 +406,7 @@ function libRow(x) {
   const meta = `${t('addedBy')}: ${esc(x.addedByName)} · ${t('addedOn')}: ${fmtD(x.addedAt)}${x.status === 'approved' ? ` · ${t('approvedOn')}: ${fmtD(x.approvedAt)}` : ''}${x.size ? ` · ${fmtSize(x.size)}` : ''}`;
   const canDel = adm || (x.mine && x.status !== 'approved');
   const act = (adm && x.status === 'pending' ? `<button class="btn sm" data-dec="1" data-id="${esc(x.id)}">${t('approve')}</button><button class="btn sm no" data-dec="0" data-id="${esc(x.id)}">${t('reject')}</button>` : '')
+    + (x.status === 'approved' ? `<button class="icon-btn lx" data-share="${esc(x.id)}" aria-label="${t('share')}">${lico('share')}</button>` : '')
     + (canDel ? `<button class="icon-btn lx" data-del="${esc(x.id)}" aria-label="${t('del')}">${lico('trash')}</button>` : '');
   return `<div class="lrow"><a class="lfile" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="lthumb">${thumb}</span>
     <span class="lmain"><b>${esc(x.name)}</b><small>${meta}</small>${st}</span></a>${act ? `<div class="lact">${act}</div>` : ''}</div>`;
@@ -847,7 +853,11 @@ async function ofViewLoad(id) {
     <div class="trsec"><h3>${t('ofTerms')}</h3><dl class="tv">${dl('ofValidity', T.validity)}${dl('ofPayment', T.payment)}${dl('ofMobil', T.mobilization)}${dl('ofExec', T.execution)}</dl></div>
     ${['scope', 'authorization', 'provisions', 'exclusions', 'deliverables'].some(k => C[k]) ? `<div class="trsec"><h3>${t('ofClauses')}</h3><dl class="tv">${dl('ofScope', C.scope)}${dl('ofAuth', C.authorization)}${dl('ofProv', C.provisions)}${dl('ofExcl', C.exclusions)}${dl('ofDeliv', C.deliverables)}</dl></div>` : ''}
     ${o.signs.insp || o.signs.repair ? `<div class="trsec"><h3>${t('ofSigns')}</h3><dl class="tv">${dl('ofSignInsp', o.signs.insp)}${dl('ofSignRep', o.signs.repair)}</dl></div>` : ''}
+    ${o.outputUrl || o.canOutput ? `<div class="trsec"><h3>${t('outH')}</h3><div class="row2 outbtns">${o.outputUrl ? `<a class="btn ghost" href="${esc(o.outputUrl)}" target="_blank" rel="noopener">${lico('file')} ${t('outOpen')}</a><button class="btn ghost" id="ofShare">${lico('share')} ${t('share')}</button>` : ''}
+      ${o.canOutput ? `<button class="btn" id="ofOut">${t(o.outputUrl ? 'outRecreate' : 'outCreate')}</button>` : ''}</div></div>` : ''}
     ${o.canDecide ? `<div class="row2" id="ofDec"><button class="btn no" data-d="0">${t('reject')}</button><button class="btn" data-d="1">${t('approve')}</button></div>` : ''}`;
+  if ($('#ofOut')) $('#ofOut').onclick = () => outputsPopup(o);
+  if ($('#ofShare')) $('#ofShare').onclick = () => shareLink(o.preparedFor + ' — ' + o.title, o.outputUrl);
   if (o.canDecide) $('#ofDec').querySelectorAll('button').forEach(b => b.onclick = async () => {
     const row = $('#ofDec'); row.querySelectorAll('button').forEach(x => x.disabled = true); const done = busyRow(row);
     const res = await api('offDecide', { id: o.id, approve: b.dataset.d === '1' });
@@ -863,6 +873,121 @@ async function techReqs() {
     ${q.plant ? `<div class="osub">${esc(q.plant)}</div>` : ''}<div class="osvc">${esc(q.work)}</div>${q.notes ? `<div class="osub">${esc(q.notes)}</div>` : ''}
     <div class="ometa"><span>${t('rqBy')} ${esc(q.createdByName)} · ${fmtDay(String(q.createdAt).slice(0, 10))}</span><a class="btn sm" href="#/report/new/${esc(q.id)}">${t('rqStart')}</a></div></div>`).join('');
 }
+
+/* ===== out.js ===== */
+// Phase 8: Outputs — approved offer -> logos + roles -> PDF (pdfmake, self-hosted in vendor/, loaded on demand) -> Drive + Library > Reports, with Share.
+const PDF_G = '#3f9d1f', PDF_TX = '#14201a', PDF_MUT = '#667268', PDF_BG = '#eef6ea', PDF_BD = '#cfdcc9';
+let PDFMAKE = null;
+function loadScript(src) { return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+async function pdfLib() { if (!PDFMAKE) PDFMAKE = loadScript('vendor/pdfmake.min.js').then(() => loadScript('vendor/vfs_fonts.js')).then(() => window.pdfMake); return PDFMAKE; }
+const blobToDataUrl = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+async function defaultLogo() { try { return await blobToDataUrl(await (await fetch('assets/logo-original.jpg')).blob()); } catch (e) { return ''; } }
+
+// share a link: native share sheet on phones, otherwise copy to clipboard
+async function shareLink(title, url) {
+  if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); modal(CHECK, t('linkCopied'), url); } catch (e) { modal(CHECK, t('share'), url); }
+}
+
+// popup: role + logo per company, optional cover photo, then build + upload
+function outputsPopup(o) {
+  const parts = [{ k: 'client', role: t('outRoleClient'), name: o.preparedFor }, { k: 'insp', role: t('outRoleInsp'), name: o.inspCo }].concat(o.repairCo ? [{ k: 'repair', role: t('outRoleRepair'), name: o.repairCo }] : []);
+  const st = { logos: {}, photo: '', cap: '' };
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('outCreate')}</h3><p class="hint">${t('outHint')}</p>
+    ${parts.map(p => `<div class="outp"><div class="outl" id="ol_${p.k}"><span>${t('outNoLogo')}</span></div><div class="outf"><b>${esc(p.name || '—')}</b>
+      <input id="or_${p.k}" maxlength="40" value="${esc(p.role)}" aria-label="${t('outRole')}"><label class="btn ghost sm filebtn">${lico('clip')} ${t('outLogo')}<input type="file" accept="image/*" data-k="${p.k}" hidden></label></div></div>`).join('')}
+    <label>${t('outPhoto')}</label><div class="outp"><div class="outl wide" id="ol_photo"><span>${t('outNoPhoto')}</span></div><div class="outf"><input id="oCap" maxlength="160" placeholder="${t('outCaption')}">
+      <label class="btn ghost sm filebtn">${lico('clip')} ${t('outPickPhoto')}<input type="file" accept="image/*" data-k="photo" hidden></label></div></div>
+    <div class="err" id="oEr"></div><div class="row2"><button class="btn ghost" id="oC">${t('cancel')}</button><button class="btn" id="oGo">${t('outGen')}</button></div></div>`;
+  openOverlay(closeAll); $('#oC').onclick = closeAll;
+  const paint = k => { const src = k === 'photo' ? st.photo : st.logos[k]; $('#ol_' + k).innerHTML = src ? `<img src="${src}" alt="">` : `<span>${t(k === 'photo' ? 'outNoPhoto' : 'outNoLogo')}</span>`; };
+  defaultLogo().then(d => { if (d && !st.logos.insp) { st.logos.insp = d; if ($('#ol_insp')) paint('insp'); } });
+  document.querySelectorAll('#modalHost input[type=file]').forEach(i => i.onchange = async () => {
+    const f = i.files[0]; i.value = ''; if (!f) return; const b = await shrinkTo500(f); if (!b) return;
+    const url = 'data:image/jpeg;base64,' + b; if (i.dataset.k === 'photo') st.photo = url; else st.logos[i.dataset.k] = url; paint(i.dataset.k);
+  });
+  $('#oGo').onclick = async () => {
+    const roles = Object.fromEntries(parts.map(p => [p.k, $('#or_' + p.k).value.trim() || p.role]));
+    $('#oGo').disabled = true; $('#oEr').textContent = ''; loading(true);
+    try {
+      const pm = await pdfLib();
+      const dd = offerPdf(o, { roles, logos: st.logos, photo: st.photo, caption: $('#oCap').value.trim() });
+      const b64 = await new Promise(ok => pm.createPdf(dd).getBase64(ok));
+      const name = ('Commercial Offer ' + [o.ref, o.preparedFor, o.title].filter(Boolean).join(' - ')).replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 120) + '.pdf';
+      const r = await api('offOutput', { id: o.id, data: b64, name });
+      loading(false);
+      if (!r.ok) { $('#oGo').disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
+      closeAll(); outputDone(o, r.url); ofViewLoad(o.id);
+    } catch (e) { loading(false); $('#oGo').disabled = false; $('#oEr').textContent = t('outFail'); }
+  };
+}
+function outputDone(o, url) {
+  $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${CHECK}</div><h3>${t('outDoneT')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('outDoneB')}</p>
+    <div class="row2"><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">${t('open')}</a><button class="btn" id="oSh">${t('share')}</button></div></div>`;
+  openOverlay(closeAll); $('#oSh').onclick = () => shareLink(o.preparedFor + ' — ' + o.title, url);
+}
+
+// ---------- the PDF (layout follows Nile_Sugar_Final_Commercial_Offer_Rev00.docx) ----------
+function offerPdf(o, { roles, logos, photo, caption }) {
+  const c = o.currency, vat = o.vat === 'incl' ? 'including VAT' : 'excluding VAT', ref = [o.ref, o.rev && 'Rev. ' + o.rev].filter(Boolean).join(' / ');
+  const m = n => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const hdr = txt => ({ text: txt, bold: true, color: '#fff', fillColor: PDF_G, fontSize: 8.5, margin: [4, 3, 4, 3] });
+  const cell = (txt, x = {}) => Object.assign({ text: txt == null ? '' : String(txt), fontSize: 9, margin: [4, 4, 4, 4], color: PDF_TX }, x);
+  const grid = { hLineWidth: () => .6, vLineWidth: () => .6, hLineColor: () => PDF_BD, vLineColor: () => PDF_BD };
+  const kicker = n => ({ text: 'COMMERCIAL OFFER / ' + n, color: PDF_G, bold: true, fontSize: 9, characterSpacing: 1.5, margin: [0, 0, 0, 4] });
+  const h2 = txt => ({ text: txt, fontSize: 17, bold: true, color: PDF_TX, margin: [0, 0, 0, 8] });
+  const h3 = txt => ({ text: txt, fontSize: 11, bold: true, color: PDF_G, margin: [0, 12, 0, 6] });
+  const logoCell = k => logos[k] ? { image: logos[k], fit: [150, 58], alignment: 'center', margin: [0, 6, 0, 6] } : { text: ({ client: o.preparedFor, insp: o.inspCo, repair: o.repairCo })[k] || '', alignment: 'center', bold: true, fontSize: 10, margin: [0, 24, 0, 24], color: PDF_TX };
+  const keys = ['client', 'insp'].concat(o.repairCo ? ['repair'] : []);
+  const band = { table: { widths: keys.map(() => '*'), body: [keys.map(k => ({ text: (roles[k] || '').toUpperCase(), bold: true, fontSize: 8, color: PDF_G, alignment: 'center', characterSpacing: 1, margin: [0, 6, 0, 2] })), keys.map(logoCell)] },
+    layout: { hLineWidth: i => (i === 0 ? 2 : i === 2 ? .6 : 0), vLineWidth: () => 0, hLineColor: i => (i === 0 ? PDF_G : PDF_BD) }, margin: [0, 0, 0, 22] };
+  const submitted = [o.inspCo && o.inspCo + (roles.insp ? ' (' + roles.insp + ')' : ''), o.repairCo && o.repairCo + (roles.repair ? ' (' + roles.repair + ')' : '')].filter(Boolean).join('\n');
+  const details = { table: { widths: [130, '*'], body: [[hdr('OFFER DETAILS'), hdr('SUBMISSION INFORMATION')],
+    [cell('Prepared for', { bold: true }), cell(o.preparedFor + (o.attention ? ' | ' + o.attention : ''))],
+    [cell('Submitted by', { bold: true }), cell(submitted)],
+    [cell('Reference / revision', { bold: true }), cell(ref || '—')],
+    [cell('Date / status', { bold: true }), cell([o.date && fmtDayEn(o.date), o.docStatus].filter(Boolean).join(' / '))],
+    [cell('Commercial basis', { bold: true }), cell([o.basis, c + ', ' + vat].filter(Boolean).join(' | '))]] }, layout: grid, margin: [0, 14, 0, 14] };
+  const summary = o.summary ? { table: { widths: ['*'], body: [[{ stack: [{ text: 'EXECUTIVE SUMMARY', bold: true, color: PDF_G, fontSize: 8.5, characterSpacing: 1.2, margin: [0, 0, 0, 5] }, { text: o.summary, fontSize: 9.5, lineHeight: 1.3, color: PDF_TX }], fillColor: PDF_BG, margin: [10, 9, 10, 9] }]] },
+    layout: { hLineWidth: () => 0, vLineWidth: i => (i === 0 ? 3 : 0), vLineColor: () => PDF_G } } : null;
+  const items = (L, arr, sub, co, kind) => arr.length ? [h3(L + ' | ' + (co || '') + ' — ' + kind), { table: { headerRows: 1, widths: [34, '*', 40, 80], body: [[hdr('Item'), hdr('Description of services'), hdr('Basis'), Object.assign(hdr('Price (' + c + ')'), { alignment: 'right' })]]
+    .concat(arr.map((x, i) => [cell(L + (i + 1)), cell(x.desc), cell(x.basis || 'LS'), cell(x.price ? m(x.price) : '', { alignment: 'right' })]))
+    .concat([[cell(''), cell('Subtotal ' + L + ' — ' + kind, { bold: true }), cell(''), cell(m(sub), { bold: true, alignment: 'right' })].map(x => Object.assign(x, { fillColor: PDF_BG }))]) }, layout: grid }] : [];
+  const bank = (title, rows) => rows && rows.length ? [h3(title), { table: { widths: [34, 140, '*'], body: [[hdr('Item'), hdr('Description'), hdr('Details')]].concat(rows.map((r, i) => [cell(i + 1), cell(r.k), cell(r.v)])) }, layout: grid }] : [];
+  const T = o.terms || {}, C = o.clauses || {}, G = o.signs || {};
+  const terms = [['Currency / tax', c + '. All quoted prices ' + (o.vat === 'incl' ? 'include' : 'exclude') + ' VAT.'], ['Offer validity', T.validity], ['Payment terms', T.payment], ['Mobilization lead time', T.mobilization], ['Estimated execution period', T.execution]].filter(r => r[1]);
+  const clauses = [['Included basis', C.scope], ['Repair authorization', C.authorization], ['Client provisions', C.provisions], ['Exclusions / variations', C.exclusions], ['Deliverables', C.deliverables]].filter(r => r[1]);
+  const sigCol = (role, co, who) => ({ stack: [{ text: ((co || '') + (role ? ' | ' + role : '')).toUpperCase(), bold: true, color: PDF_G, fontSize: 8.5 }, { text: 'Name / title: ' + (who || '_____________________'), fontSize: 9, margin: [0, 10, 0, 0] }, { text: 'Signature / stamp:', fontSize: 9, margin: [0, 10, 0, 40] }], margin: [6, 6, 6, 6] });
+  return {
+    pageSize: 'A4', pageMargins: [40, 40, 40, 50], info: { title: 'Commercial Offer ' + (o.ref || ''), author: o.inspCo || 'ArabianSSS' },
+    defaultStyle: { fontSize: 10, color: PDF_TX },
+    footer: (cur, cnt) => ({ margin: [40, 18, 40, 0], columns: [{ text: [o.inspCo, ref].filter(Boolean).join('  ·  '), fontSize: 7.5, color: PDF_MUT }, { text: cur + ' / ' + cnt, alignment: 'right', fontSize: 7.5, color: PDF_MUT }] }),
+    content: [
+      band, kicker('01'),
+      { text: o.title, fontSize: 24, bold: true, color: PDF_TX },
+      o.subtitle ? { text: o.subtitle, fontSize: 13, color: PDF_G, margin: [0, 4, 0, 0] } : '',
+      photo ? { image: photo, fit: [515, 230], alignment: 'center', margin: [0, 16, 0, 4] } : '',
+      photo && caption ? { text: caption, italics: true, fontSize: 8, color: PDF_MUT, alignment: 'center' } : '',
+      details, summary || '',
+      Object.assign(kicker('02'), { pageBreak: 'before' }), h2('Commercial pricing schedule'),
+      { text: 'The following lump-sum items are offered' + (o.itemsB.length && o.itemsA.length ? ' separately for inspection and repair' : '') + (o.basis ? ', in accordance with ' + o.basis : '') + '. All amounts are in ' + c + ', ' + vat + '.', fontSize: 9.5, color: PDF_MUT },
+      ...items('A', o.itemsA, o.subA, o.inspCo, 'Inspection'), ...items('B', o.itemsB, o.subB, o.repairCo, 'Repair'),
+      h3('Total offer value | ' + vat.replace(/^./, s => s.toUpperCase())),
+      { table: { widths: ['*', 110], body: [[hdr('COMMERCIAL SUMMARY'), Object.assign(hdr('AMOUNT (' + c + ')'), { alignment: 'right' })]]
+        .concat(o.itemsA.length ? [[cell('Subtotal A — Inspection'), cell(m(o.subA), { alignment: 'right' })]] : []).concat(o.itemsB.length ? [[cell('Subtotal B — Repair'), cell(m(o.subB), { alignment: 'right' })]] : [])
+        .concat([[cell('Grand total' + (o.itemsA.length && o.itemsB.length ? ' (A + B)' : '') + ', ' + vat, { bold: true, fillColor: PDF_BG }), cell(m(o.total), { bold: true, alignment: 'right', fillColor: PDF_BG, color: PDF_G })]]) }, layout: grid },
+      { text: 'LS = lump sum per listed item. ' + (o.vat === 'incl' ? 'VAT is included.' : 'VAT is excluded and shall be added where applicable.'), fontSize: 8, color: PDF_MUT, margin: [0, 6, 0, 0] },
+      ...bank((o.inspCo || 'Inspection company') + ' — Bank transfer details', o.banks.insp), ...bank((o.repairCo || 'Repair organization') + ' — Bank transfer details', o.banks.repair),
+      Object.assign(kicker('03'), { pageBreak: 'before' }), h2('Commercial terms & conditions'),
+      terms.length ? [h3('Commercial particulars'), { table: { widths: [140, '*'], body: [[hdr('Term'), hdr('Agreed commercial details')]].concat(terms.map(r => [cell(r[0], { bold: true }), cell(r[1])])) }, layout: grid }] : '',
+      clauses.length ? [h3('Scope basis & commercial conditions'), ...clauses.map(r => ({ text: [{ text: r[0] + ' — ', bold: true }, r[1]], fontSize: 9.5, lineHeight: 1.3, margin: [0, 0, 0, 7] }))] : '',
+      h3('Authorized submission'),
+      { table: { widths: o.repairCo ? ['*', '*'] : ['*'], body: [[sigCol(roles.insp, o.inspCo, G.insp)].concat(o.repairCo ? [sigCol(roles.repair, o.repairCo, G.repair)] : [])] }, layout: grid },
+      o.basis ? { text: 'This commercial offer shall be read together with ' + o.basis + '.', fontSize: 8, italics: true, color: PDF_MUT, margin: [0, 12, 0, 0] } : ''
+    ]
+  };
+}
+const fmtDayEn = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 
 /* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
@@ -1010,6 +1135,7 @@ function renderNotifs() {
     if (msg) title = t('newMsgFrom') + ' ' + esc(n.title);
     if (of) { title = t('newOffer'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/offer/' + n.refId; }
     if (n.type === 'offres') { title = t(n.body === 'approved' ? 'offerApproved' : 'offerRejected'); body = esc(n.title); go = '#/offer/' + n.refId; }
+    if (n.type === 'offout') { title = t('outReady'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'reqrep') { title = t('newReqRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/hub'; }
     if (n.type === 'reqdone') { title = t('reqDone'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
     if (lib) { const [by, ty] = String(n.body).split('|'); title = t('newLib'); body = esc(n.title) + ' — ' + esc(by) + ' (' + t('lib_' + ty) + ')'; go = '#/library/' + ty; }

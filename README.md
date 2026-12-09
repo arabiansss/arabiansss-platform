@@ -1,4 +1,4 @@
-# ArabianSSS — setup (Phases 1–7)
+# ArabianSSS — setup (Phases 1–8)
 
 ## Automatic backend deploy (recommended)
 `Code.gs` is pushed to Apps Script and the existing Web App deployment is updated on every push to `main`

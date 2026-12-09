@@ -18,10 +18,10 @@ const SCHEMA = {
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
   TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
-    'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt'],
+    'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt'],
   ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt']
 };
-const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet are added in later phases
+const LIB_TYPES = ['companies', 'technical', 'documents', 'hse', 'reports'];   // reports = offer PDFs (phase 8) + uploads
 // ---- Phase 5: Sales pipeline ----
 const TR_EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_STATUS = ['draft', 'review', 'issued'];
 const OPP_STAGES = ['lead', 'first', 'meeting', 'proposal', 'negotiation', 'won', 'lost', 'hold'];
@@ -68,6 +68,10 @@ function setupSheets() {
     // plain-text columns: stops Sheets turning "0100…" into a number (drops the leading 0) or ISO dates into Date objects
     sh.getRange(1, 1, sh.getMaxRows(), SCHEMA[n].length).setNumberFormat('@');
     if (!sh.getLastRow()) { sh.appendRow(SCHEMA[n]); sh.setFrozenRows(1); }
+    else {   // new columns added to SCHEMA later (e.g. Offers output columns): extend the header row, never reorder existing data
+      const cur = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+      if (cur.length < SCHEMA[n].length && cur.every((h, i) => h === SCHEMA[n][i])) sh.getRange(1, 1, 1, SCHEMA[n].length).setValues([SCHEMA[n]]);
+    }
   });
 }
 // runs setupSheets() once per SCHEMA change (first request after a deploy), so nobody has to run setup() by hand
@@ -287,7 +291,7 @@ function route(d) {
     if (!isFin) return { ok: false, error: 'forbidden' };
     const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
     const J = (s, def) => { try { return JSON.parse(s || ''); } catch (e) { return def; } };
-    return { ok: true, item: Object.assign({}, o, { itemsA: J(o.itemsA, []), itemsB: J(o.itemsB, []), banks: J(o.banks, {}), terms: J(o.terms, {}), clauses: J(o.clauses, {}), signs: J(o.signs, {}), subA: Number(o.subA) || 0, subB: Number(o.subB) || 0, total: Number(o.total) || 0, canDecide: me.role === 'admin' && o.status === 'pending' }) };
+    return { ok: true, item: Object.assign({}, o, { itemsA: J(o.itemsA, []), itemsB: J(o.itemsB, []), banks: J(o.banks, {}), terms: J(o.terms, {}), clauses: J(o.clauses, {}), signs: J(o.signs, {}), subA: Number(o.subA) || 0, subB: Number(o.subB) || 0, total: Number(o.total) || 0, canDecide: me.role === 'admin' && o.status === 'pending', canOutput: o.status === 'approved' }) };
   }
   if (d.action === 'offDefaults') { // last offer's company/bank/terms/clauses/signatures to prefill a new one (bank details never live in the public repo)
     if (!isFin) return { ok: false, error: 'forbidden' };
@@ -333,6 +337,21 @@ function route(d) {
     notify({ toPhone: o.createdBy, type: 'offres', title: o.preparedFor + ' — ' + o.title, body: st, refId: o.id });
     if (st === 'approved') offerApproved(o, me);
     return { ok: true, status: st };
+  }
+  if (d.action === 'offOutput') {   // PDF built in the browser -> Drive + Library > Reports (replaces an earlier output of the same offer)
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    if (o.status !== 'approved') return { ok: false, error: 'forbidden' };
+    if (!d.data || String(d.data).length > 30000000) return { ok: false, error: 'req' };
+    const name = String(d.name || 'Commercial Offer.pdf').replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 140);
+    const f = saveFile(d.data, /\.pdf$/i.test(name) ? name : name + '.pdf', 'application/pdf');
+    if (o.outputId) { try { DriveApp.getFileById(o.outputId).setTrashed(true); } catch (e) {} }
+    if (o.libId) { const old = find('Library', 'id', o.libId); if (old) ss().getSheetByName('Library').deleteRow(old._row); }
+    const libId = Utilities.getUuid();
+    add('Library', { id: libId, type: 'reports', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
+    set('Offers', find('Offers', 'id', o.id)._row, { outputId: f.id, outputUrl: f.url, libId, outputAt: now() });
+    if (String(o.createdBy) !== String(me.phone)) notify({ toPhone: o.createdBy, type: 'offout', title: o.preparedFor + ' — ' + o.title, body: me.name, refId: o.id });
+    return { ok: true, url: f.url, libId };
   }
   if (d.action === 'reqAdd') {      // financial asks the technical team for a report
     if (!isFin) return { ok: false, error: 'forbidden' };

@@ -295,6 +295,15 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .rqh{font-size:.95rem;color:#d9822b;margin:4px 0}
 #trReqs:empty{display:none}#trReqs{margin-bottom:14px}
 #ofTabs{margin-bottom:14px}
+
+/* ===== Phase 8: outputs ===== */
+.outp{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);margin-top:10px}
+.outl{width:96px;height:58px;flex:none;border-radius:10px;border:1px dashed var(--bd);display:grid;place-items:center;overflow:hidden;background:var(--card)}
+.outl.wide{height:64px}.outl img{width:100%;height:100%;object-fit:contain;display:block}.outl span{font-size:.7rem;color:var(--mut);text-align:center;padding:4px}
+.outf{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.outf b{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.outf input{padding:8px 10px;font-size:.85rem}
+.outf .filebtn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;cursor:pointer;margin:0}
+.outbtns{flex-wrap:wrap}.outbtns .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex:1;min-width:140px}
+.outbtns .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -318,6 +327,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
