@@ -376,9 +376,9 @@ function libPaint() {
   const q = LIB.q.trim().toLowerCase(), list = (LIB.tab === 'approved' ? approved : other).filter(x => !q || x.name.toLowerCase().includes(q));
   $('#lList').innerHTML = list.length ? list.map(libRow).join('') : `<div class="empty">${t('libEmpty')}</div>`;
   $('#lList').querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
-    b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true);
+    b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true); const done = busyRow(b.parentNode);
     const r = await api('libDecide', { id: b.dataset.id, approve: b.dataset.dec === '1' });
-    if (!r.ok) return modal(WARN, t('library'), t(r.error) || r.error);
+    if (!r.ok) { done(); return modal(WARN, t('library'), t(r.error) || r.error); }
     libLoad();
   });
   $('#lList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => libConfirmDel(b.dataset.del));
@@ -708,6 +708,12 @@ $('#back').onclick = () => (history.length > 1 ? history.back() : (location.hash
 // ---------- popups (blur + elevation) ----------
 function openOverlay(onClose) { const o = $('#overlay'); o.hidden = false; o.onclick = onClose; }
 function closeAll() { closeDd(); $('#drawer').hidden = true; $('#overlay').hidden = true; $('#notifPanel').hidden = true; $('#modalHost').innerHTML = ''; }
+// inline busy: hide an action row and show green dots in its place; returns a function that restores it
+function busyRow(row) {
+  const d = document.createElement('div'); d.className = 'ldots'; d.setAttribute('role', 'status'); d.innerHTML = '<i></i><i></i><i></i><i></i>';
+  row.hidden = true; row.after(d);
+  return () => { d.remove(); row.hidden = false; row.querySelectorAll('button').forEach(x => x.disabled = false); };
+}
 function modal(icon, title, body) {
   $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${icon}</div><h3>${esc(title)}</h3><p style="color:var(--mut);margin:8px 0 0">${esc(body)}</p><button class="btn" id="mOk">${t('ok')}</button></div>`;
   openOverlay(closeAll); $('#mOk').onclick = closeAll;
@@ -814,9 +820,9 @@ function renderNotifs() {
   }).join('') : `<div class="empty">${t('none')}</div>`);
   p.querySelectorAll('[data-go]').forEach(el => el.onclick = () => { const g = el.dataset.go; if (location.hash === g) render(); else location.hash = g; });
   p.querySelectorAll('[data-d]').forEach(b => b.onclick = async e => {
-    e.stopPropagation(); b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true);
+    e.stopPropagation(); b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true); const done = busyRow(b.parentNode);
     const r = await (b.dataset.l ? api('libDecide', { id: b.dataset.p, approve: b.dataset.d === '1' }) : api('decideUser', { phone: b.dataset.p, approve: b.dataset.d === '1' }));
-    if (!r.ok) { b.parentNode.querySelectorAll('button').forEach(x => x.disabled = false); return modal(WARN, t('notif'), t(r.error) || r.error); }
+    if (!r.ok) { done(); return modal(WARN, t('notif'), t(r.error) || r.error); }
     await loadNotifs(); if (b.dataset.l && libraryOpen()) libLoad();
   });
 }

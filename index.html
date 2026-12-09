@@ -181,6 +181,12 @@ input:disabled{opacity:.6;cursor:not-allowed}
 #modalHost .pop{padding:28px}
 #overlay{background:#0007;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .nitem{transition:background .2s}
+/* inline busy indicator: green dots lighting up left → right (always LTR, also in Arabic) */
+.ldots{display:flex;gap:6px;direction:ltr;justify-content:flex-start;align-items:center;height:18px;margin-top:10px}
+.ldots i{width:7px;height:7px;border-radius:50%;background:var(--g);opacity:.25;animation:ldot 1s infinite ease-in-out}
+.ldots i:nth-child(2){animation-delay:.15s}.ldots i:nth-child(3){animation-delay:.3s}.ldots i:nth-child(4){animation-delay:.45s}
+.lrow .ldots{margin:0 10px;flex-shrink:0}
+@keyframes ldot{0%,100%{opacity:.25;transform:translateX(0) scale(.85)}40%{opacity:1;transform:translateX(3px) scale(1.15);background:var(--g2)}}
 .tile{border:1px solid transparent}.tile:hover{border-color:var(--bd)}
 .dh{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 10%,transparent),transparent);margin:-8px -8px 12px;padding:14px 8px 18px;border-radius:18px}
 .hello{background:linear-gradient(135deg,color-mix(in srgb,var(--g) 10%,var(--card)),var(--card))}
