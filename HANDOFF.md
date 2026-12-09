@@ -90,3 +90,9 @@ Backend: sheet `TechReports(id, ref, rev, client, plant, date, status, equipType
 - `.github/workflows/deploy-apps-script.yml`: on push to `main` touching `Code.gs` → `clasp pull` (keeps live manifest) → replace code with repo `Code.gs` → `clasp push` → `clasp deploy --deploymentId` (same /exec URL). Skips with a warning until repo secrets `CLASPRC_JSON`, `SCRIPT_ID`, `DEPLOYMENT_ID` exist.
 - Secrets left the code: `SALT` and `ADMIN_PASS` are read from Script properties (`SALT` falls back to the old placeholder `change-this-secret-salt`). The repo is public — never put real secrets in Code.gs.
 - `ensureSetup()` runs `setupSheets()` (sheets/headers/text format only, never users) once per SCHEMA change, on the first non-ping request. So new phases need no manual `setup()`. `setup()`/`resetAdmin()` still exist for the admin account and need `ADMIN_PASS`.
+
+## Login polish + installable app (PWA)
+- Login title: "Team Portal" / "بوابة الفريق", subtitle: inspection, sales and offers in one place. Card narrower (max 340px) and tighter.
+- **Install app** button under the login card (hidden when already running as installed app). Uses `beforeinstallprompt` (Android/Chrome/Edge); iOS or unsupported browsers get a popup with manual steps.
+- Files: `manifest.webmanifest`, `sw.js` (network-first for site files, offline fallback, never touches API calls), icons `assets/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (dots + S cut from the logo).
+- Inline busy indicator `busyRow(row)` (green dots) used on approve/reject in the bell and Library.

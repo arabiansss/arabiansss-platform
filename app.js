@@ -6,7 +6,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 window.I18N = {
  en:{
   username:'Username',unPh:'Username or phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, 6–15).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
-  login:'Log in',create:'Create account',welcome:'Welcome back',subLogin:'Sign in to continue to your workspace',subCreate:'Request access — an admin will review it',
+  login:'Log in',create:'Create account',install:'Install app',installSub:'Open it from your home screen',instT:'Install the app',instIos:'In Safari tap the Share button, then "Add to Home Screen".',instOther:'Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".',welcome:'Team Portal',subLogin:'Inspection, sales and offers — all in one place',subCreate:'Request access — an admin will review it',
   phone:'Phone number',pass:'Password',name:'Username',role:'Role',submit:'Submit',signin:'Sign in',
   technical:'Technical',sales:'Sales',financial:'Financial',admin:'Admin',
   sentT:'Request sent',sentB:'Awaiting approval from the administrator.',ok:'OK',
@@ -29,7 +29,7 @@ window.I18N = {
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
   username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، من 6 إلى 15).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
-  login:'تسجيل الدخول',create:'إنشاء حساب',welcome:'أهلاً بعودتك',subLogin:'سجّل الدخول للمتابعة إلى مساحة العمل',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
+  login:'تسجيل الدخول',create:'إنشاء حساب',install:'تثبيت التطبيق',installSub:'افتحه مباشرة من الشاشة الرئيسية',instT:'تثبيت التطبيق',instIos:'في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',instOther:'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',welcome:'بوابة الفريق',subLogin:'التقارير الفنية والمبيعات والعروض في مكان واحد',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
   phone:'رقم التليفون',pass:'كلمة المرور',name:'اسم المستخدم',role:'الوظيفة',submit:'إرسال',signin:'دخول',
   technical:'فني',sales:'مبيعات',financial:'مالي',admin:'أدمن',
   sentT:'تم إرسال الطلب',sentB:'في انتظار موافقة المسؤول.',ok:'تمام',
@@ -754,13 +754,29 @@ function home() {
   <div id="regOnly" ${reg ? '' : 'hidden'}>${field('ph', 'phone', t('phone'), `inputmode="tel" autocomplete="tel" maxlength="15" value="${esc(AUTH.ph)}"`)}
   <label>${t('role')}</label>${ddHTML('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), AUTH.role)}</div>
   ${field('pw', 'lock', t('pass'), `type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" value="${esc(AUTH.pw)}"`, true)}
-  <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>`;
+  <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>${installBtn()}`;
+}
+// ---------- install app (PWA) ----------
+let INSTALL_EVT = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL_EVT = e; });
+addEventListener('appinstalled', () => { INSTALL_EVT = null; const b = $('#inst'); if (b) b.remove(); });
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+function installBtn() {
+  if (isStandalone()) return '';
+  return `<button class="inst" id="inst"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>${t('install')}<small>${t('installSub')}</small></span></button>`;
+}
+async function doInstall() {
+  if (INSTALL_EVT) { INSTALL_EVT.prompt(); const c = await INSTALL_EVT.userChoice; INSTALL_EVT = null; if (c.outcome === 'accepted' && $('#inst')) $('#inst').remove(); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  modal('<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>', t('instT'), t(ios ? 'instIos' : 'instOther'));
 }
 function hub() { return isSalesUser() ? salesPage(false) : isTech() ? techPage() : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
 
 function bindPage(path) {
   if (path === '/' && S.user) $('#out').onclick = logout;
   if (path === '/' && !S.user) {
+    if ($('#inst')) $('#inst').onclick = doInstall;
     ddBind('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), v => AUTH.role = v);
     const nameRe = () => AUTH.mode === 'reg' ? /[^A-Za-z _-]/g : /[^A-Za-z0-9 _+-]/g;
     $('#un').addEventListener('input', e => { const v = e.target.value.replace(nameRe(), ''); if (v !== e.target.value) { e.target.value = v; e.target.classList.remove('shake'); void e.target.offsetWidth; e.target.classList.add('shake'); } });
