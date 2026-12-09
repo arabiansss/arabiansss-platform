@@ -143,3 +143,7 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - sales: active opportunities (mine or unowned) with no contact for 7+ days (Follow up opens that opportunity).
   - admin: offers waiting for approval, pending account / library requests (open the bell), last 5 activity entries.
 - `trList`/`offList` now also return `createdBy`.
+
+## Done — Phase 9.2 ✅ (Bottom nav + smooth gradients)
+- **Bottom nav** `#bnav` (logged-in only): Home / My Hub / Messages. Floating glass bar, a green pill slides to the active tab (spring easing), the active icon bounces, and Messages shows an unread badge (`#bmsg`, from unread `message` notifications). `navPaint(path)` runs in `render()`: report/offer pages count as My Hub, other pages hide the pill. The bar hides while an input is focused (`body.kb`) so it never sits on top of the keyboard. `body.nav main` gets extra bottom padding. Note: don't use the class `pop` for anything else; it is the popup class.
+- **Gradient banding fix**: the background glows use eased multi-stop radial gradients plus a light SVG noise layer (`body::after`, dithering). The hello card and drawer header use the same noise blended with soft-light.

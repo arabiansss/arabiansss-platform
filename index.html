@@ -135,7 +135,9 @@ body.inner #logo{left:50%;right:auto;transform:translate(-50%,-50%)}
 @media(max-width:480px){#lang{width:52px}body.inner #logo{left:56px;transform:translateY(-50%)}}
 
 /* ambient background */
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 88% -6%,color-mix(in srgb,var(--g) 17%,transparent),transparent 70%),radial-gradient(50% 36% at 4% 104%,color-mix(in srgb,var(--g) 11%,transparent),transparent 70%)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 88% -6%,color-mix(in srgb,var(--g) 17.00%,transparent) 0%,color-mix(in srgb,var(--g) 15.64%,transparent) 10%,color-mix(in srgb,var(--g) 13.26%,transparent) 20%,color-mix(in srgb,var(--g) 10.20%,transparent) 30%,color-mix(in srgb,var(--g) 7.14%,transparent) 40%,color-mix(in srgb,var(--g) 4.59%,transparent) 50%,color-mix(in srgb,var(--g) 2.55%,transparent) 60%,color-mix(in srgb,var(--g) 1.19%,transparent) 70%,color-mix(in srgb,var(--g) 0.34%,transparent) 80%,color-mix(in srgb,var(--g) 0.00%,transparent) 90%),radial-gradient(50% 36% at 4% 104%,color-mix(in srgb,var(--g) 11.00%,transparent) 0%,color-mix(in srgb,var(--g) 10.12%,transparent) 10%,color-mix(in srgb,var(--g) 8.58%,transparent) 20%,color-mix(in srgb,var(--g) 6.60%,transparent) 30%,color-mix(in srgb,var(--g) 4.62%,transparent) 40%,color-mix(in srgb,var(--g) 2.97%,transparent) 50%,color-mix(in srgb,var(--g) 1.65%,transparent) 60%,color-mix(in srgb,var(--g) 0.77%,transparent) 70%,color-mix(in srgb,var(--g) 0.22%,transparent) 80%,color-mix(in srgb,var(--g) 0.00%,transparent) 90%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay}
+[data-theme=light] body::after{opacity:.05}
 #bar{box-shadow:0 1px 0 var(--bd),0 8px 24px -16px #0003}
 .icon-btn{transition:background .2s,transform .15s}.icon-btn:active{transform:scale(.94)}
 
@@ -208,8 +210,8 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .lrow .ldots{margin:0 10px;flex-shrink:0}
 @keyframes ldot{0%,100%{opacity:.25;transform:translateX(0) scale(.85)}40%{opacity:1;transform:translateX(3px) scale(1.15);background:var(--g2)}}
 .tile{border:1px solid transparent}.tile:hover{border-color:var(--bd)}
-.dh{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 10%,transparent),transparent);margin:-8px -8px 12px;padding:14px 8px 18px;border-radius:18px}
-.hello{background:linear-gradient(135deg,color-mix(in srgb,var(--g) 10%,var(--card)),var(--card))}
+.dh{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,color-mix(in srgb,var(--g) 10%,transparent),color-mix(in srgb,var(--g) 5%,transparent) 45%,transparent);background-size:160px 160px,100% 100%;background-blend-mode:soft-light,normal;margin:-8px -8px 12px;padding:14px 8px 18px;border-radius:18px}
+.hello{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,color-mix(in srgb,var(--g) 11%,var(--card)) 0%,color-mix(in srgb,var(--g) 7%,var(--card)) 30%,color-mix(in srgb,var(--g) 3.5%,var(--card)) 60%,var(--card) 100%);background-size:160px 160px,100% 100%;background-blend-mode:soft-light,normal}
 .mrow{border-radius:0}
 .mlist{box-shadow:0 14px 40px -24px #00000050}
 .role{border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
@@ -363,6 +365,27 @@ body.dopen #overlay{top:calc(var(--h) + env(safe-area-inset-top))}
 .drest{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#8b5cf6 12%,transparent);margin:0 0 12px}
 .lnk{background:none;border:0;padding:0;color:var(--g);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
 @media(max-width:480px){.wrow{flex-wrap:wrap}.wact{width:100%;justify-content:flex-end}}
+
+/* ---- bottom nav: floating glass bar, sliding pill, icon lift ---- */
+#bnav{position:fixed;z-index:25;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));height:64px;display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;padding:6px;border-radius:22px;
+ background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--bd) 80%,transparent);
+ box-shadow:0 12px 32px -10px #0007,inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;animation:bnIn .6s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes bnIn{from{transform:translate(-50%,120%);opacity:0}}
+#bnav[hidden]{display:grid!important;transform:translate(-50%,140%);opacity:0;pointer-events:none;animation:none}
+body.kb #bnav{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.bpill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:16px;background:linear-gradient(135deg,var(--g),var(--g2));box-shadow:0 8px 20px -8px color-mix(in srgb,var(--g) 90%,transparent);
+ transform:translateX(calc(var(--k,0) * 100%));transition:transform .55s cubic-bezier(.35,1.45,.45,1),opacity .25s,width .3s}
+#bnav[data-k="-1"] .bpill{opacity:0;transform:translateX(calc(var(--k,0) * 100%)) scale(.6)}
+#bnav a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);text-decoration:none;font-size:.7rem;font-weight:600;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:color .3s}
+#bnav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#bnav a span{transition:opacity .3s,transform .3s}
+#bnav a.on{color:#fff}#bnav a.on svg{transform:translateY(-1px) scale(1.08)}
+#bnav a:active svg{transform:scale(.85)}
+#bnav a.on.bump svg{animation:bounce .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:scale(.7) rotate(-8deg)}60%{transform:scale(1.18) rotate(3deg)}100%{transform:translateY(-1px) scale(1.08)}}
+#bmsg{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e5484d;color:#fff;font-size:.6rem;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
+body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){#bnav,.bpill,#bnav a svg{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -381,10 +404,15 @@ body.dopen #overlay{top:calc(var(--h) + env(safe-area-inset-top))}
   </div>
 </header>
 <main id="view"></main>
+<nav id="bnav" hidden><i class="bpill"></i>
+  <a href="#/" data-n="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><span data-t="navHome">Home</span></a>
+  <a href="#/hub" data-n="hub"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span data-t="hub">My Hub</span></a>
+  <a href="#/messages" data-n="msg"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="navMsg">Messages</span><b id="bmsg" hidden></b></a>
+</nav>
 <div id="overlay" hidden></div>
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

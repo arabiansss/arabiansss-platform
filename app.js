@@ -5,6 +5,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  navHome:'Home',navMsg:'Messages',
   wkH:'Continue your work',wkNone:'You\'re all caught up — nothing waiting for you.',wkDraft:'Unsaved draft',wkDraftRep:'Technical report (not submitted)',wkDraftEditRep:'Report edit (not saved)',wkDraftOff:'Commercial offer (not submitted)',wkDraftEditOff:'Offer edit (not saved)',wkSaved:'saved',wkContinue:'Continue',wkDiscard:'Discard',wkDiscardQ:'Discard this draft?',
   wkReq:'Report requested',wkStart:'Start report',wkRepOpen:'Report not finished',wkFinish:'Finish',wkRejected:'Offer rejected — fix and resubmit',wkFix:'Fix',wkPending:'Waiting for approval',wkView:'View',wkNoOffer:'Report without an offer',wkCreate:'Create offer',wkFollow:'Follow up',wkNoContact:'No contact yet',wkDays:'days since last contact',wkApprove:'Needs your approval',wkReview:'Review',wkUsers:'New account requests',wkLibReq:'Library uploads',wkRecent:'Recent activity',wkAll:'See all',wkMore:'more',draftRestored:'Your unsaved draft was restored.',menu:'Menu',
   username:'Username',unPh:'Username or phone number',unLbl:'Username / Phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, max 11).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
@@ -33,6 +34,7 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  navHome:'الرئيسية',navMsg:'الرسائل',
   wkH:'كمّل شغلك',wkNone:'مفيش حاجة مستنياك دلوقتي 👌',wkDraft:'مسودة مش محفوظة',wkDraftRep:'تقرير فني (لسه ما اتبعتش)',wkDraftEditRep:'تعديل تقرير (لسه ما اتحفظش)',wkDraftOff:'عرض سعر (لسه ما اتبعتش)',wkDraftEditOff:'تعديل عرض (لسه ما اتحفظش)',wkSaved:'اتحفظت',wkContinue:'كمّل',wkDiscard:'امسح',wkDiscardQ:'تمسح المسودة دي؟',
   wkReq:'طلب تقرير',wkStart:'ابدأ التقرير',wkRepOpen:'تقرير لسه مخلصش',wkFinish:'كمّله',wkRejected:'عرض مرفوض — عدّله وابعته تاني',wkFix:'عدّل',wkPending:'مستني الموافقة',wkView:'عرض',wkNoOffer:'تقرير من غير عرض سعر',wkCreate:'اعمل عرض',wkFollow:'تابع',wkNoContact:'لسه محصلش تواصل',wkDays:'يوم من آخر تواصل',wkApprove:'محتاج موافقتك',wkReview:'راجع',wkUsers:'طلبات حسابات جديدة',wkLibReq:'رفع ملفات للمكتبة',wkRecent:'آخر النشاط',wkAll:'عرض الكل',wkMore:'كمان',draftRestored:'رجّعنا المسودة اللي ما اتحفظتش.',menu:'القائمة',
   username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unLbl:'اسم المستخدم / رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، 11 رقم كحد أقصى).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
@@ -1150,6 +1152,20 @@ async function homeWork() {
   paint(rows, extra);
 }
 
+/* ===== nav.js ===== */
+// bottom nav (Home / My Hub / Messages): sliding pill follows the active tab; hidden on the login screen and while typing
+let navK = null;
+function navPaint(path) {
+  const n = $('#bnav'), on = !!S.user; n.hidden = !on; document.body.classList.toggle('nav', on); if (!on) return;
+  const k = path === '/' ? 0 : /^\/(hub|report|offer)/.test(path) ? 1 : path.startsWith('/messages') ? 2 : -1;
+  n.dataset.k = k; if (k >= 0) n.style.setProperty('--k', k);
+  n.querySelectorAll('a').forEach((a, i) => { a.classList.toggle('on', i === k); a.classList.toggle('bump', i === k && navK !== k); });
+  n.querySelectorAll('[data-t]').forEach(s => s.textContent = t(s.dataset.t));
+  navK = k;
+}
+document.addEventListener('focusin', e => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')) document.body.classList.add('kb'); });
+document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('input,textarea')) document.body.classList.remove('kb'); }, 50));
+
 /* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
 let lang = localStorage.getItem('sss_lang') || 'en', theme = localStorage.getItem('sss_theme') || 'dark';
@@ -1205,7 +1221,7 @@ function render() {
   const path = location.hash.slice(1) || '/';
   document.body.classList.toggle('inner', path !== '/');
   if (path !== '/' && !S.user) return (location.hash = '#/');
-  refreshAvatarBtn();
+  refreshAvatarBtn(); navPaint(path);
   const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
   bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (path === '/log') logBind();
@@ -1288,7 +1304,7 @@ async function loadNotifs() {
   const sig = notifs.filter(x => x.type === 'message').map(x => x.id).join();   // new message arrived while Messaging Center is open => refresh it
   if (msgSig !== null && sig !== msgSig && location.hash === '#/messages') msgLoad();
   msgSig = sig;
-  setBadge(n); if (!$('#notifPanel').hidden) renderNotifs();
+  setBadge(n); const m = notifs.filter(x => x.type === 'message' && !x.read).length; $('#bmsg').hidden = !m; $('#bmsg').textContent = m; if (!$('#notifPanel').hidden) renderNotifs();
 }
 function renderNotifs() {
   const p = $('#notifPanel'); if (p.hidden) return;
