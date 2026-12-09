@@ -75,7 +75,7 @@ Whole front-end = 2 files: `index.html` (HTML + all CSS inline in `<style>`) and
 - Code.gs: login reads `Users` once (was up to twice); new `ping` action (no sheet access) — the page fires it on load when logged out to wake Apps Script before the user taps Sign in. **Redeploy Code.gs as a new version.**
 
 ## Post phase 5 — theme intro + logo glide fix
-- Default theme is **dark**. On open (when dark), the whole app flips to light for 2s then back to dark (`th-anim` class, smooth colour transitions, nothing saved; tapping the toggle cancels it).
+- Default theme is **dark**. On open (when dark), the whole app flips to light for 1s then back to dark (`th-anim` class, smooth colour transitions, nothing saved; tapping the toggle cancels it).
 - Logo glide fixed: header is always LTR so logo uses physical `left` (14px → 50% + translateX(-50%)) with `right:auto`; previously `inset-inline-start:auto` after `left:14px` reset `left` to auto in LTR → wrong/no animation. Same motion in Arabic and English; back button stays left.
 
 ## Done — Phase 6 ✅ (Technical reports)
@@ -103,3 +103,4 @@ Backend: sheet `TechReports(id, ref, rev, client, plant, date, status, equipType
 - Login: install button has no subtitle; login card fonts are smaller (`.auth` font rules in index.html).
 - Caching: GitHub Pages sends `max-age=600`. `sw.js` fetches site files with `cache:'no-cache'` (revalidate each time) — bump `CACHE` in sw.js when changing it. `index.html` loads `app.js?v=N`: **bump N on every app.js change** so browsers without the service worker don't keep an old copy for 10 min.
 - Theme intro waits for `load` + page visible (`waitIntro`/`themeIntro` in app.js).
+- Install button: compact (auto width), pinned to the bottom of the login screen (`.authwrap` flex column, `.inst{margin-top:auto}`).

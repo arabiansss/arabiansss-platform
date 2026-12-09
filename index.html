@@ -148,7 +148,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .auth h1{font-size:1.25rem}.auth{font-size:.85rem}.auth p.sub{font-size:.8rem}.auth input,.auth .tabs button{font-size:.84rem}.auth label{font-size:.72rem}.auth .btn{font-size:.88rem}.inst{font-size:.9rem}.auth .tabs{margin-bottom:12px}.auth .tabs button{padding:8px}
 .auth label{margin:10px 0 4px}.auth input{padding-block:11px}.auth .err{margin-top:6px}
 /* install app button under the login card */
-.inst{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;max-width:340px;width:100%;padding:10px 14px;border-radius:14px;
+/* login page = column filling the screen; install button sits at the bottom */
+.authwrap{display:flex;flex-direction:column;min-height:calc(100dvh - var(--h) - env(safe-area-inset-top) - 64px)}
+.authwrap .auth{width:100%}
+.inst{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto auto 0;width:auto;padding:9px 20px;border-radius:14px;
   border:1px solid color-mix(in srgb,var(--g) 45%,var(--bd));background:color-mix(in srgb,var(--g) 8%,var(--card));color:var(--tx);font-weight:600;
   transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 8px 20px -14px var(--g)}
 .inst:hover{background:color-mix(in srgb,var(--g) 15%,var(--card))}.inst:active{transform:scale(.98)}
@@ -295,6 +298,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

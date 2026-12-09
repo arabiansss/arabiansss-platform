@@ -754,14 +754,14 @@ function home() {
   if (S.user) return `<div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
     <div style="display:flex;gap:8px"><a class="btn sm" href="#/hub" style="text-decoration:none">${t('hub')}</a><button class="btn sm no" id="out">${t('logout')}</button></div></div>`;
   const reg = AUTH.mode === 'reg';
-  return `<div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
+  return `<div class="authwrap"><div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
   <div class="tabs"><button class="${reg ? '' : 'on'}" data-m="login">${t('login')}</button><button class="${reg ? 'on' : ''}" data-m="reg">${t('create')}</button></div>
   ${field('un', 'user', t('username'), `placeholder="${t(reg ? 'username' : 'unPh')}" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(AUTH.un)}"`)}
   <div class="hint" id="unHint" ${reg ? '' : 'hidden'}>${t('unRule')}</div>
   <div id="regOnly" ${reg ? '' : 'hidden'}>${field('ph', 'phone', t('phone'), `inputmode="tel" autocomplete="tel" maxlength="11" value="${esc(AUTH.ph)}"`)}
   <label>${t('role')}</label>${ddHTML('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), AUTH.role)}</div>
   ${field('pw', 'lock', t('pass'), `type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" value="${esc(AUTH.pw)}"`, true)}
-  <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>${installBtn()}`;
+  <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>${installBtn()}</div>`;
 }
 // ---------- install app (PWA) ----------
 let INSTALL_EVT = null;
@@ -857,7 +857,7 @@ $('#bell').onclick = async () => {
 function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
 
 initDrawer(); applyPrefs(); start(); render();
-// intro: opens dark, flips the whole app to light for 2s, then back to dark — shows that a light mode exists.
+// intro: opens dark, flips the whole app to light for 1s, then back to dark — shows that a light mode exists.
 // Visual only (nothing saved); tapping the theme toggle during the intro cancels it.
 // Starts only after the page has fully loaded AND is visible on screen (slow phones / app splash screen otherwise hide it).
 function themeIntro() {
@@ -866,8 +866,8 @@ function themeIntro() {
   const stop = () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); if (H.dataset.theme !== theme) H.dataset.theme = theme; };
   H.classList.add('th-anim');
   T.push(setTimeout(() => { H.dataset.theme = 'light'; }, 700));
-  T.push(setTimeout(() => { H.dataset.theme = theme; }, 2700));
-  T.push(setTimeout(stop, 3400));
+  T.push(setTimeout(() => { H.dataset.theme = theme; }, 1700));   // light for 1s
+  T.push(setTimeout(stop, 2400));
   $('#theme').addEventListener('click', () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); }, { once: true });
 }
 (function waitIntro() {
