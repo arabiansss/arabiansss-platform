@@ -30,7 +30,7 @@ const isSales = u => u.role === 'sales' || u.role === 'admin';
 // Rows created from approved reports/offers (phases 6-7) call this: one row per sourceRef, locked for sales (they keep editing contact/stage/notes only).
 function upsertOpportunity(src) {
   const ex = src.sourceRef ? all('Opportunities').filter(o => o.source === src.source && o.sourceRef === src.sourceRef)[0] : null;
-  const rec = { company: oppTxt(src.company, 120), keyPerson: oppTxt(src.keyPerson, 80), phone: oppTxt(src.phone, 30), email: oppTxt(src.email, 80), service: oppTxt(src.service, 200), notes: oppTxt(src.notes, 600), updatedAt: now() };
+  const rec = { company: oppTxt(src.company, 120), keyPerson: oppTxt(src.keyPerson, 80), phone: oppPhone(src.phone), email: oppTxt(src.email, 80), service: oppTxt(src.service, 200), notes: oppTxt(src.notes, 600), updatedAt: now() };
   if (ex) { set('Opportunities', ex._row, rec); return ex.id; }
   const stage = OPP_STAGES.includes(src.stage) ? src.stage : 'lead', id = Utilities.getUuid();
   add('Opportunities', Object.assign(rec, { id, stage, priority: autoPri(stage), priorityManual: '', lastContact: oppDay(src.lastContact), source: src.source || 'report', sourceRef: src.sourceRef || '', locked: 'yes', ownerPhone: src.ownerPhone || '', ownerName: src.ownerName || '', createdAt: now() }));
@@ -70,6 +70,8 @@ const nameTaken = (name, exceptPhone) => all('Users').some(u => normName(u.name)
 // ---- sheet helpers (row objects) ----
 function all(n) { const v = ss().getSheetByName(n).getDataRange().getValues(), h = v.shift(); return v.map((r, i) => { const o = { _row: i + 2 }; h.forEach((k, j) => o[k] = r[j]); return o; }); }
 // phones may lose their leading 0 if a cell was ever formatted as a number (and refId can come back as a Number)
+// PHONE RULE: every phone value saved anywhere = digits only, max 11 (use oppPhone/cleanPhone for new fields too)
+const cleanPhone = v => String(v || '').replace(/\D/g, '').slice(0, 11), oppPhone = cleanPhone;
 const samePhone = (a, b) => String(a).trim().replace(/^0+/, '') === String(b).trim().replace(/^0+/, '');
 function find(n, k, val) { return all(n).filter(o => String(o[k]) === String(val))[0]; }
 function add(n, o) { ss().getSheetByName(n).appendRow(SCHEMA[n].map(k => o[k] === undefined ? '' : o[k])); }
@@ -121,7 +123,7 @@ function route(d) {
     d.name = String(d.name || '').trim().replace(/\s+/g, ' ');
     if (!d.passHash || !d.name || !d.phone) return { ok: false, error: 'req' };
     if (!NAME_RE.test(d.name)) return { ok: false, error: 'badName' };
-    if (!/^\+?\d{6,15}$/.test(d.phone)) return { ok: false, error: 'badPhone' };
+    if (!/^\d{6,11}$/.test(d.phone)) return { ok: false, error: 'badPhone' };
     if (!['technical', 'sales', 'financial', 'admin'].includes(d.role)) return { ok: false, error: 'req' };
     const ex = find('Users', 'phone', d.phone); if (ex && ex.status !== 'rejected') return { ok: false, error: 'exists' };
     if (nameTaken(d.name, d.phone)) return { ok: false, error: 'nameTaken' };
@@ -269,7 +271,7 @@ function route(d) {
     const company = oppTxt(d.company, 120); if (!company) return { ok: false, error: 'req' };
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : 'lead', man = OPP_PRI.includes(d.priority);
     const id = Utilities.getUuid();
-    add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppTxt(d.phone, 30), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now() });
+    add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppPhone(d.phone), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now() });
     return { ok: true, id };
   }
   if (d.action === 'oppUpdate') {
@@ -277,7 +279,8 @@ function route(d) {
     const adm = me.role === 'admin', own = me.role === 'sales' && String(o.ownerPhone) === String(me.phone);
     if (!adm && !own) return { ok: false, error: 'forbidden' };
     const full = adm || o.locked !== 'yes', patch = {};
-    ['keyPerson:80', 'phone:30', 'email:80', 'notes:600'].forEach(f => { const [k, n] = f.split(':'); if (d[k] !== undefined) patch[k] = oppTxt(d[k], n); });
+    ['keyPerson:80', 'email:80', 'notes:600'].forEach(f => { const [k, n] = f.split(':'); if (d[k] !== undefined) patch[k] = oppTxt(d[k], n); });
+    if (d.phone !== undefined) patch.phone = oppPhone(d.phone);
     if (full) { if (d.company !== undefined) { const c = oppTxt(d.company, 120); if (!c) return { ok: false, error: 'req' }; patch.company = c; } if (d.service !== undefined) patch.service = oppTxt(d.service, 200); }
     if (d.lastContact !== undefined) patch.lastContact = oppDay(d.lastContact);
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : o.stage; patch.stage = stage;

@@ -96,3 +96,8 @@ Backend: sheet `TechReports(id, ref, rev, client, plant, date, status, equipType
 - **Install app** button under the login card (hidden when already running as installed app). Uses `beforeinstallprompt` (Android/Chrome/Edge); iOS or unsupported browsers get a popup with manual steps.
 - Files: `manifest.webmanifest`, `sw.js` (network-first for site files, offline fallback, never touches API calls), icons `assets/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (dots + S cut from the logo).
 - Inline busy indicator `busyRow(row)` (green dots) used on approve/reject in the bell and Library.
+
+## Rules from owner (apply to every future phase)
+- **Phone fields: digits only, max 11** — everywhere, current and future. Front-end: any `<input inputmode="tel">` (or `type="tel"`) is enforced automatically by the global listener in app.js (`PHONE_MAX`, `PHONE_RE = /^\d{6,11}$/`); just give new phone inputs `inputmode="tel" maxlength="11"`. Back-end: save phones through `cleanPhone()` (alias `oppPhone`) in Code.gs; register validates `/^\d{6,11}$/`.
+- **Default language = English** (saved choice still wins).
+- Login: install button has no subtitle; login card fonts are smaller (`.auth` font rules in index.html).

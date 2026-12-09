@@ -5,8 +5,8 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
-  username:'Username',unPh:'Username or phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, 6–15).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
-  login:'Log in',create:'Create account',install:'Install app',installSub:'Open it from your home screen',instT:'Install the app',instIos:'In Safari tap the Share button, then "Add to Home Screen".',instOther:'Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".',welcome:'Team Portal',subLogin:'Inspection, sales and offers — all in one place',subCreate:'Request access — an admin will review it',
+  username:'Username',unPh:'Username or phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, max 11).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
+  login:'Log in',create:'Create account',install:'Install app',instT:'Install the app',instIos:'In Safari tap the Share button, then "Add to Home Screen".',instOther:'Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".',welcome:'Team Portal',subLogin:'Inspection, sales and offers — all in one place',subCreate:'Request access — an admin will review it',
   phone:'Phone number',pass:'Password',name:'Username',role:'Role',submit:'Submit',signin:'Sign in',
   technical:'Technical',sales:'Sales',financial:'Financial',admin:'Admin',
   sentT:'Request sent',sentB:'Awaiting approval from the administrator.',ok:'OK',
@@ -28,8 +28,8 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
-  username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، من 6 إلى 15).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
-  login:'تسجيل الدخول',create:'إنشاء حساب',install:'تثبيت التطبيق',installSub:'افتحه مباشرة من الشاشة الرئيسية',instT:'تثبيت التطبيق',instIos:'في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',instOther:'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',welcome:'بوابة الفريق',subLogin:'التقارير الفنية والمبيعات والعروض في مكان واحد',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
+  username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، 11 رقم كحد أقصى).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
+  login:'تسجيل الدخول',create:'إنشاء حساب',install:'تثبيت التطبيق',instT:'تثبيت التطبيق',instIos:'في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',instOther:'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',welcome:'بوابة الفريق',subLogin:'التقارير الفنية والمبيعات والعروض في مكان واحد',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
   phone:'رقم التليفون',pass:'كلمة المرور',name:'اسم المستخدم',role:'الوظيفة',submit:'إرسال',signin:'دخول',
   technical:'فني',sales:'مبيعات',financial:'مالي',admin:'أدمن',
   sentT:'تم إرسال الطلب',sentB:'في انتظار موافقة المسؤول.',ok:'تمام',
@@ -213,6 +213,14 @@ function bindEyes() {
 }
 // username filter: English letters + space + _ + - only
 const NAME_RE = /^[A-Za-z][A-Za-z _-]{1,39}$/;
+// PHONE RULE (all current and future fields): every phone input = digits only, max 11.
+// Any <input inputmode="tel"> or type="tel" is enforced here automatically (no per-field code needed).
+const PHONE_MAX = 11, PHONE_RE = /^\d{6,11}$/;
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.matches || !el.matches('input[inputmode="tel"],input[type="tel"]')) return;
+  const v = el.value.replace(/\D/g, '').slice(0, PHONE_MAX);
+  if (v !== el.value) { el.value = v; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+}, true);
 function limitInput(el, re) { el.addEventListener('input', () => { const v = el.value.replace(re, ''); if (v !== el.value) { el.value = v; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } }); }
 
 /* ================= messages.js ================= */
@@ -517,7 +525,7 @@ function oppPop(o) {
     ${!isNew && o.source !== 'manual' ? `<div class="chip wait" style="margin-top:6px">${LOCK} ${t('oLockedHint')}</div>` : ''}
     ${inp('oCo', t('oCompany'), o && o.company, 'maxlength="120" autocomplete="off"', ro || !full)}
     ${inp('oKp', t('oKey'), o && o.keyPerson, 'maxlength="80" autocomplete="off"', ro)}
-    ${inp('oPh', t('phone'), o && o.phone, 'inputmode="tel" maxlength="30"', ro)}
+    ${inp('oPh', t('phone'), o && o.phone, 'inputmode="tel" maxlength="11"', ro)}
     ${inp('oEm', t('oEmail'), o && o.email, 'type="email" maxlength="80" autocapitalize="off"', ro)}
     ${inp('oSv', t('oService'), o && o.service, 'maxlength="200" autocomplete="off"', ro || !full)}
     <label>${t('oStage')}</label>${ddHTML('oSt', stOpts, stage)}
@@ -530,7 +538,6 @@ function oppPop(o) {
   openOverlay(closeAll); $('#oC').onclick = closeAll;
   ddBind('oSt', stOpts); ddBind('oPr', prOpts);
   if (ro) { $('#oSt').disabled = $('#oPr').disabled = true; return; }
-  limitInput($('#oPh'), /[^\d+\-\s()]/g);
   $('#oS').onclick = async () => {
     const data = { company: $('#oCo').value, keyPerson: $('#oKp').value, phone: $('#oPh').value, email: $('#oEm').value, service: $('#oSv').value, stage: $('#oSt').dataset.v, priority: $('#oPr').dataset.v, lastContact: $('#oLc').value, notes: $('#oNt').value };
     if (!data.company.trim()) return ($('#oEr').textContent = t('oNeedCo'));
@@ -686,7 +693,7 @@ async function trViewLoad(id) {
 
 /* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
-let lang = localStorage.getItem('sss_lang') || 'ar', theme = localStorage.getItem('sss_theme') || 'dark';
+let lang = localStorage.getItem('sss_lang') || 'en', theme = localStorage.getItem('sss_theme') || 'dark';
 let notifs = [], poll, msgSig = null;
 const t = k => I18N[lang][k] || k;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -751,7 +758,7 @@ function home() {
   <div class="tabs"><button class="${reg ? '' : 'on'}" data-m="login">${t('login')}</button><button class="${reg ? 'on' : ''}" data-m="reg">${t('create')}</button></div>
   ${field('un', 'user', t('username'), `placeholder="${t(reg ? 'username' : 'unPh')}" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(AUTH.un)}"`)}
   <div class="hint" id="unHint" ${reg ? '' : 'hidden'}>${t('unRule')}</div>
-  <div id="regOnly" ${reg ? '' : 'hidden'}>${field('ph', 'phone', t('phone'), `inputmode="tel" autocomplete="tel" maxlength="15" value="${esc(AUTH.ph)}"`)}
+  <div id="regOnly" ${reg ? '' : 'hidden'}>${field('ph', 'phone', t('phone'), `inputmode="tel" autocomplete="tel" maxlength="11" value="${esc(AUTH.ph)}"`)}
   <label>${t('role')}</label>${ddHTML('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), AUTH.role)}</div>
   ${field('pw', 'lock', t('pass'), `type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" value="${esc(AUTH.pw)}"`, true)}
   <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>${installBtn()}`;
@@ -764,7 +771,7 @@ addEventListener('appinstalled', () => { INSTALL_EVT = null; const b = $('#inst'
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 function installBtn() {
   if (isStandalone()) return '';
-  return `<button class="inst" id="inst"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>${t('install')}<small>${t('installSub')}</small></span></button>`;
+  return `<button class="inst" id="inst"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>${t('install')}</span></button>`;
 }
 async function doInstall() {
   if (INSTALL_EVT) { INSTALL_EVT.prompt(); const c = await INSTALL_EVT.userChoice; INSTALL_EVT = null; if (c.outcome === 'accepted' && $('#inst')) $('#inst').remove(); return; }
@@ -780,7 +787,6 @@ function bindPage(path) {
     ddBind('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), v => AUTH.role = v);
     const nameRe = () => AUTH.mode === 'reg' ? /[^A-Za-z _-]/g : /[^A-Za-z0-9 _+-]/g;
     $('#un').addEventListener('input', e => { const v = e.target.value.replace(nameRe(), ''); if (v !== e.target.value) { e.target.value = v; e.target.classList.remove('shake'); void e.target.offsetWidth; e.target.classList.add('shake'); } });
-    limitInput($('#ph'), /[^\d+]/g);
     document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
       AUTH.mode = b.dataset.m; const reg = AUTH.mode === 'reg';
       document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
@@ -793,7 +799,7 @@ function bindPage(path) {
       const reg = AUTH.mode === 'reg', un = $('#un').value.trim().replace(/\s+/g, ' '), phone = $('#ph').value.trim(), pw = $('#pw').value;
       if (!un || !pw || (reg && !phone)) return ($('#er').textContent = t('req'));
       if (reg && !NAME_RE.test(un)) return ($('#er').textContent = t('badName'));
-      if (reg && !/^\+?\d{6,15}$/.test(phone)) return ($('#er').textContent = t('badPhone'));
+      if (reg && !PHONE_RE.test(phone)) return ($('#er').textContent = t('badPhone'));
       $('#go').disabled = true; $('#er').textContent = '';
       loading(true);
       let r;
