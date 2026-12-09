@@ -132,3 +132,14 @@ Tested in headless browser (mocked API): popup, PDF generation (3 pages, ~140 KB
 **Header migration fix:** `setupSheets()` trims trailing empty header cells before comparing, so old sheets whose data rows were wider than the header (e.g. Offers v13→v14) now migrate.
 **QA:** on phones ≤480px the inner-page logo sits next to the back button instead of the center, so it never overlaps the header tools.
 Tested with a Node fake of Apps Script (25 checks, permissions included) plus a headless browser running the real Code.gs (edit report, fin edit → re-approval, history, activity log). Not tested against the live Sheet.
+
+## Done — Phase 9.1 ✅ (Home dashboard, menu, bell)
+- **App bar**: avatar removed → **burger menu** button `#menuBtn` (3 lines morph into an X). The drawer always slides in from the **right** in both languages, just under the app bar (so the X stays reachable), with a spring slide, profile pop and staggered tiles; it slides out on close (`closeAll`, `drawerT`).
+- **Bell** moved out of the app bar onto the **home page**, as a pill above the "Hello" card (`.nbar #bell`, ringing while unread). The panel opens right under it (`openNotifs`). `setBadge(n)`/`unreadN` keep the count when the home page re-renders.
+- **Continue your work** (`homeWork()` in the `work.js` section) under the hello card:
+  - everyone: **unsaved drafts**. The report and offer forms autosave to localStorage per user (`sss_drafts_<phone>`, `draftWatch`) on every change; a draft is restored when the same form opens again (with a "Discard" line) and is cleared after a successful submit. Keys: `report:new[:reqId]`, `report:edit:<id>`, `offer:new:<reportId>`, `offer:edit:<id>`. Photos are dropped from a draft if storage is full.
+  - technical: open report requests (Start report) + my reports not issued yet (Finish → edit).
+  - financial: my rejected offers (Fix), reports without an offer (Create offer), my offers awaiting approval.
+  - sales: active opportunities (mine or unowned) with no contact for 7+ days (Follow up opens that opportunity).
+  - admin: offers waiting for approval, pending account / library requests (open the bell), last 5 activity entries.
+- `trList`/`offList` now also return `createdBy`.

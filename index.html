@@ -317,6 +317,52 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .lgc del{color:#e5484d;text-decoration:line-through;overflow-wrap:anywhere}.lgc ins{color:var(--g);text-decoration:none;overflow-wrap:anywhere}
 @media(max-width:480px){.lgc{grid-template-columns:1fr}}
 #lgF{margin-bottom:12px}
+
+/* ---- Home: bell above the hello card, burger menu, drawer animation, "continue your work" ---- */
+.nbar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.nbell{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:999px;background:var(--card);border:1px solid var(--bd);color:var(--tx);font:inherit;font-size:.85rem;font-weight:600;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,border-color .2s}
+.nbell:hover{border-color:var(--g)}.nbell:active{transform:scale(.96)}
+.nbell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 4px}
+.nbell:has(#badge:not([hidden])) svg{animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(14deg)}80%{transform:rotate(-12deg)}86%{transform:rotate(8deg)}92%{transform:rotate(-4deg)}}
+.nbell #badge{position:static;margin-inline-start:2px}
+/* burger -> X */
+.burger{flex-direction:column;gap:5px!important;width:42px;padding:0!important}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--tx);transition:transform .35s cubic-bezier(.6,-0.4,.3,1.4),opacity .2s,width .3s}
+.burger span:nth-child(2){width:14px;margin-inline-start:6px}
+.burger:hover span:nth-child(2){width:20px;margin-inline-start:0}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger.on{background:color-mix(in srgb,var(--g) 14%,transparent)}
+/* drawer: always slides in from the right (any language), under the app bar so the X stays reachable */
+#drawer{top:calc(var(--h) + env(safe-area-inset-top));right:0;left:auto;border-radius:24px 0 0 24px;padding-top:22px;animation:dIn2 .45s cubic-bezier(.2,.9,.25,1.08) both;transform-origin:100% 0}
+[dir=rtl] #drawer{animation-name:dIn2}
+@keyframes dIn2{from{transform:translateX(105%);opacity:.4}to{transform:none;opacity:1}}
+#drawer.out{animation:dOut .28s cubic-bezier(.5,0,.75,0) both}
+@keyframes dOut{to{transform:translateX(105%);opacity:.3}}
+#drawer .dh{animation:pop .45s .08s cubic-bezier(.3,1.5,.5,1) both}
+#drawer .tile{animation:tIn .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.12s + var(--i,0) * .045s)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes tIn{from{transform:translateX(40px);opacity:0}}
+body.dopen #overlay{top:calc(var(--h) + env(safe-area-inset-top))}
+@media(prefers-reduced-motion:reduce){#drawer,#drawer .dh,#drawer .tile,#drawer.out,.nbell svg{animation:none!important}}
+/* continue your work */
+#homeWork .wk{margin-top:12px}
+.wk h3{font-size:1rem;margin:0 0 10px}.wk .mhead{margin-bottom:6px}.wk .mhead h3{margin:0}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bd);border-inline-start:3px solid var(--sc);border-radius:14px;background:var(--bg);animation:tIn .35s ease both}
+.wic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc)}
+.wic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wtx{flex:1;min-width:0}.wtx b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtx small{display:block;color:var(--mut);font-size:.76rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wact{display:flex;gap:6px;flex:none}.wact .btn{text-decoration:none;white-space:nowrap}
+.wdel.sure{color:#e5484d;border-color:#e5484d}
+.wkmore{display:block;text-align:center;margin-top:10px;color:var(--g);font-size:.85rem}
+.wk .ldots{margin:10px auto 0}
+.drest{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#8b5cf6 12%,transparent);margin:0 0 12px}
+.lnk{background:none;border:0;padding:0;color:var(--g);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+@media(max-width:480px){.wrow{flex-wrap:wrap}.wact{width:100%;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -331,8 +377,7 @@ input:disabled{opacity:.6;cursor:not-allowed}
   <div id="tools">
     <button id="lang" class="icon-btn" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langTxt">ع</span></button>
     <button id="theme" class="toggle" role="switch" aria-label="Theme"><i></i></button>
-    <button id="bell" class="icon-btn" aria-label="Notifications" hidden><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><b id="badge" hidden>0</b></button>
-    <button id="avBtn" class="avatar sm" aria-label="Menu" hidden></button>
+    <button id="menuBtn" class="icon-btn burger" aria-label="Menu" aria-expanded="false" hidden><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="view"></main>
@@ -340,6 +385,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

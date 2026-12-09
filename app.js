@@ -5,6 +5,8 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  wkH:'Continue your work',wkNone:'You\'re all caught up — nothing waiting for you.',wkDraft:'Unsaved draft',wkDraftRep:'Technical report (not submitted)',wkDraftEditRep:'Report edit (not saved)',wkDraftOff:'Commercial offer (not submitted)',wkDraftEditOff:'Offer edit (not saved)',wkSaved:'saved',wkContinue:'Continue',wkDiscard:'Discard',wkDiscardQ:'Discard this draft?',
+  wkReq:'Report requested',wkStart:'Start report',wkRepOpen:'Report not finished',wkFinish:'Finish',wkRejected:'Offer rejected — fix and resubmit',wkFix:'Fix',wkPending:'Waiting for approval',wkView:'View',wkNoOffer:'Report without an offer',wkCreate:'Create offer',wkFollow:'Follow up',wkNoContact:'No contact yet',wkDays:'days since last contact',wkApprove:'Needs your approval',wkReview:'Review',wkUsers:'New account requests',wkLibReq:'Library uploads',wkRecent:'Recent activity',wkAll:'See all',wkMore:'more',draftRestored:'Your unsaved draft was restored.',menu:'Menu',
   username:'Username',unPh:'Username or phone number',unLbl:'Username / Phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, max 11).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
   login:'Log in',create:'Create account',install:'Install app',instT:'Install the app',instIos:'In Safari tap the Share button, then "Add to Home Screen".',instOther:'Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".',welcome:'Team Portal',subLogin:'Inspection, sales and offers — all in one place',subCreate:'Request access — an admin will review it',
   phone:'Phone number',pass:'Password',name:'Username',role:'Role',submit:'Submit',signin:'Sign in',
@@ -31,6 +33,8 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  wkH:'كمّل شغلك',wkNone:'مفيش حاجة مستنياك دلوقتي 👌',wkDraft:'مسودة مش محفوظة',wkDraftRep:'تقرير فني (لسه ما اتبعتش)',wkDraftEditRep:'تعديل تقرير (لسه ما اتحفظش)',wkDraftOff:'عرض سعر (لسه ما اتبعتش)',wkDraftEditOff:'تعديل عرض (لسه ما اتحفظش)',wkSaved:'اتحفظت',wkContinue:'كمّل',wkDiscard:'امسح',wkDiscardQ:'تمسح المسودة دي؟',
+  wkReq:'طلب تقرير',wkStart:'ابدأ التقرير',wkRepOpen:'تقرير لسه مخلصش',wkFinish:'كمّله',wkRejected:'عرض مرفوض — عدّله وابعته تاني',wkFix:'عدّل',wkPending:'مستني الموافقة',wkView:'عرض',wkNoOffer:'تقرير من غير عرض سعر',wkCreate:'اعمل عرض',wkFollow:'تابع',wkNoContact:'لسه محصلش تواصل',wkDays:'يوم من آخر تواصل',wkApprove:'محتاج موافقتك',wkReview:'راجع',wkUsers:'طلبات حسابات جديدة',wkLibReq:'رفع ملفات للمكتبة',wkRecent:'آخر النشاط',wkAll:'عرض الكل',wkMore:'كمان',draftRestored:'رجّعنا المسودة اللي ما اتحفظتش.',menu:'القائمة',
   username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unLbl:'اسم المستخدم / رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، 11 رقم كحد أقصى).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
   login:'تسجيل الدخول',create:'إنشاء حساب',install:'تثبيت التطبيق',instT:'تثبيت التطبيق',instIos:'في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',instOther:'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',welcome:'بوابة الفريق',subLogin:'التقارير الفنية والمبيعات والعروض في مكان واحد',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
   phone:'رقم التليفون',pass:'كلمة المرور',name:'اسم المستخدم',role:'الوظيفة',submit:'إرسال',signin:'دخول',
@@ -93,19 +97,22 @@ function avatarHTML(u, cls = '') {
   const ini = esc((u.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
   return u.avatar ? `<img class="av-img" src="${esc(u.avatar)}" referrerpolicy="no-referrer" alt="">` : `<span class="av-ini">${ini}</span>`;
 }
-function refreshAvatarBtn() { const b = $('#avBtn'); b.hidden = !S.user; if (S.user) b.innerHTML = avatarHTML(S.user); }
+function refreshAvatarBtn() { $('#menuBtn').hidden = !S.user; }
 function soonPage(k) { return `<div class="card"><h1>${t(k)}</h1><p class="soon">${t('soonPage')}</p></div>`; }
 
 function initDrawer() {
-  $('#avBtn').onclick = openDrawer;
+  $('#menuBtn').onclick = () => ($('#drawer').hidden || $('#drawer').classList.contains('out') ? openDrawer() : closeAll());
 }
+let drawerT = 0;
 function openDrawer() {
   const d = $('#drawer'), u = S.user; if (!u) return;
   d.innerHTML = `<div class="dh"><button class="avatar lg" id="dAv" aria-label="${t('changePhoto')}">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
     <h3>${esc(u.name)}</h3><span class="role">${t(u.role)}</span><small>${esc(u.phone)}</small></div>
     <nav>${[['hub', '#/hub'], ['library', '#/library'], ['account', '#/account'], ['messages', '#/messages']].concat(u.role === 'admin' ? [['activity', '#/log']] : []).map(([k, h]) => `<a class="tile" href="${h}" data-k="${k}">${ico(k)}<span>${t(k)}</span></a>`).join('')}
     <button class="tile out" id="dOut">${ico('logout')}<span>${t('logout')}</span></button></nav>`;
-  d.hidden = false; openOverlay(closeAll);
+  clearTimeout(drawerT); d.classList.remove('out'); d.hidden = false; openOverlay(closeAll);
+  document.body.classList.add('dopen'); $('#menuBtn').classList.add('on'); $('#menuBtn').setAttribute('aria-expanded', 'true');
+  d.querySelectorAll('.tile').forEach((a, i) => a.style.setProperty('--i', i));
   d.querySelectorAll('a.tile').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
   $('#dOut').onclick = logout; $('#dAv').onclick = () => pickPhoto();
 }
@@ -502,6 +509,7 @@ async function oppLoad() {
   if (!$('#oList')) return;
   if (!r.ok) { if (r.error === 'auth') return logout(); $('#oList').innerHTML = `<div class="empty card">${esc(t(r.error) || r.error)}</div>`; return; }
   OPP.items = r.items; OPP.loaded = true; oppPaint();
+  if (OPP.openId) { const o = OPP.items.find(x => x.id === OPP.openId); OPP.openId = ''; if (o) oppPop(o); }
 }
 function oppPaint() {
   if (!OPP.loaded || !$('#oList')) return;
@@ -636,29 +644,31 @@ function trPaint() {
 // ---------- report page: new form / read-only view ----------
 function reportPage() {
   const id = location.hash.split('/')[2];
-  if (id === 'new') return (isTech() || S.user.role === 'admin') ? trForm() : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
+  if (id === 'new') return (isTech() || S.user.role === 'admin') ? trForm((draftGet(trKey()) || {}).data) : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
   if (id === 'edit') return `<div id="trEditBox"><div class="card"><div class="empty">${t('loading')}</div></div></div>`;
   return `<div class="card" id="trView"><div class="empty">${t('loading')}</div></div>`;
 }
 function reportBind() {
   const id = location.hash.split('/')[2];
-  if (id === 'new') { TR.reqId = location.hash.split('/')[3] || ''; return $('#trSend') && trFormBind(); }
+  if (id === 'new') { TR.reqId = location.hash.split('/')[3] || ''; return $('#trSend') && trFormBind(); }   // trFormBind handles drafts
   if (id === 'edit') return trEditLoad(location.hash.split('/')[3]);
   trViewLoad(id);
 }
 async function trEditLoad(id) {
   const r = await api('trGet', { id }); if (!$('#trEditBox')) return;
   if (!r.ok || !r.item.canEdit) { if (r.error === 'auth') return logout(); $('#trEditBox').innerHTML = `<div class="card"><div class="empty">${esc(t(r.ok ? 'forbidden' : r.error) || r.error)}</div></div>`; return; }
-  $('#trEditBox').innerHTML = trForm(r.item); TR.reqId = ''; trFormBind();
+  const dr = draftGet('report:edit:' + id); $('#trEditBox').innerHTML = trForm(dr ? { ...dr.data, id: r.item.id } : r.item); TR.reqId = ''; trFormBind();
 }
 // x = existing report when editing (#/report/edit/<id>), undefined for a new one
+// draft key of the report form on screen: report:new[:<reqId>] or report:edit:<id>
+const trKey = () => { const p = location.hash.split('/'); return p[2] === 'edit' ? 'report:edit:' + p[3] : 'report:new' + (p[3] ? ':' + p[3] : ''); };
 function trForm(x) {
-  TR.photos = x ? (x.photos || []).map(p => ({ url: p.url, desc: p.desc || '' })) : []; TR.editId = x ? x.id : '';
+  TR.photos = x ? (x.photos || []).map(p => p.b64 ? { b64: p.b64, desc: p.desc || '' } : { url: p.url, desc: p.desc || '' }) : []; TR.editId = x && x.id ? x.id : '';
   const V = k => x ? esc(x[k] || '') : '';
   const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
   const f = (id, l, extra = '', val = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="120" autocomplete="off" value="${val}" ${extra}>`;
   const ta = (id, l, n = 3000, val = '') => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}">${val}</textarea>`;
-  return `<div class="card trf"><h1>${t(x ? 'trEdit' : 'trNew')}</h1>
+  return `<div class="card trf"><h1>${t(TR.editId ? 'trEdit' : 'trNew')}</h1>
     ${f('trCl', 'trClient', '', V('client'))}${f('trPl', 'trPlant', '', V('plant'))}${f('trRf', 'trRef', '', V('ref'))}${f('trRv', 'trRev', '', x ? V('rev') : '00')}
     <label for="trDt">${t('trDate')}</label><input id="trDt" type="date" value="${x ? V('date') : new Date().toISOString().slice(0, 10)}">
     <label>${t('trStatus')}</label>${ddHTML('trSt', st, x ? x.status : 'draft')}
@@ -673,7 +683,7 @@ function trForm(x) {
     <div class="trsec"><h3>${t('trItp')}</h3>${trRowsHTML('trIt', IT_COLS, x && x.itp)}</div>
     <div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid" id="trPh"></div><input type="file" id="trFile" accept="image/*" multiple hidden>
       <button type="button" class="btn ghost sm tradd" id="trAddPh">${lico('plus')} ${t('trAddPhoto')}</button></div>
-    <div class="err" id="trEr"></div><button class="btn" id="trSend">${t(x ? 'saveChanges' : 'trSubmit')}</button></div>`;
+    <div class="err" id="trEr"></div><button class="btn" id="trSend">${t(TR.editId ? 'saveChanges' : 'trSubmit')}</button></div>`;
 }
 function trFormBind() {
   const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
@@ -688,18 +698,22 @@ function trFormBind() {
   };
   if (TR.reqId) api('reqList').then(r => { const q = r.ok && r.items.find(x => x.id === TR.reqId); if (!q || !$('#trCl')) return;   // report requested by financial: prefill
     if (!$('#trCl').value) $('#trCl').value = q.company; if (!$('#trPl').value) $('#trPl').value = q.plant || ''; if (!$('#trOb').value) $('#trOb').value = q.work; });
+  const v = id => $('#' + id).value.trim(), key = trKey();
+  const collect = () => ({ client: v('trCl'), plant: v('trPl'), ref: v('trRf'), rev: v('trRv'), date: v('trDt'), status: $('#trSt').dataset.v, equipType: $('#trEq').dataset.v, equipOther: v('trOt'),
+    objective: v('trOb'), inputs: trRowsGet('trIn'), hypotheses: v('trHy'), wps: trRowsGet('trWp'), optional: v('trOp'),
+    methods: [...document.querySelectorAll('.tchk input:checked')].map(i => i.value), methNotes: v('trMn'), disp: trRowsGet('trDi'), itp: trRowsGet('trIt'), photos: TR.photos.map(p => ({ ...p })) });
+  const route = location.hash;
+  if (draftGet(key)) draftNote($('.trf'), key);
+  draftWatch($('.trf'), key, d => ({ label: d.client || t('trNew'), route }), collect);
   $('#trSend').onclick = async () => {
-    const v = id => $('#' + id).value.trim(), er = $('#trEr');
+    const er = $('#trEr');
     if (!v('trCl') || !v('trOb') || !$('#trEq').dataset.v) return (er.textContent = t('trNeed'));
     er.textContent = ''; $('#trSend').disabled = true; loading(true);
-    const data = { client: v('trCl'), plant: v('trPl'), ref: v('trRf'), rev: v('trRv'), date: v('trDt'), status: $('#trSt').dataset.v, equipType: $('#trEq').dataset.v, equipOther: v('trOt'),
-      objective: v('trOb'), inputs: trRowsGet('trIn'), hypotheses: v('trHy'), wps: trRowsGet('trWp'), optional: v('trOp'),
-      methods: [...document.querySelectorAll('.tchk input:checked')].map(i => i.value), methNotes: v('trMn'), disp: trRowsGet('trDi'), itp: trRowsGet('trIt'),
-      photos: TR.photos.filter(p => p.b64).map(p => ({ data: p.b64, desc: p.desc })), keep: TR.photos.filter(p => p.url).map(p => ({ url: p.url, desc: p.desc })), reqId: TR.reqId || '' };
+    const data = { ...collect(), photos: TR.photos.filter(p => p.b64).map(p => ({ data: p.b64, desc: p.desc })), keep: TR.photos.filter(p => p.url).map(p => ({ url: p.url, desc: p.desc })), reqId: TR.reqId || '' };
     const editing = TR.editId; if (editing) data.id = editing;
     const r = await api(editing ? 'trUpdate' : 'trAdd', data); loading(false);
     if (!r.ok) { $('#trSend').disabled = false; return (er.textContent = t(r.error) || r.error); }
-    TR.photos = []; TR.editId = ''; location.hash = editing ? '#/report/' + editing : '#/hub';
+    draftDel(key); TR.photos = []; TR.editId = ''; location.hash = editing ? '#/report/' + editing : '#/hub';
   };
 }
 async function trViewLoad(id) {
@@ -798,9 +812,10 @@ async function ofFormLoad(reportId, editId) {
   if (!dr.ok || !rr.ok) { const e = !dr.ok ? dr : rr; if (e.error === 'auth') return logout(); $('#ofForm').innerHTML = `<div class="empty">${esc(t(e.error) || e.error)}</div>`; return; }
   const E = editId ? dr.item : null;
   if (E && !E.canEdit) { $('#ofForm').innerHTML = `<div class="empty">${t('forbidden')}</div>`; return; }
-  const D = dr.item || {}, R = rr.item || null, T = D.terms || {}, C = D.clauses || {}, G = D.signs || {}, B = D.banks || {};
-  const A0 = E ? (E.itemsA.length ? E.itemsA : [{}]) : R && R.wps && R.wps.length ? R.wps.map(w => ({ desc: w.title + (w.desc ? ' — ' + w.desc : ''), basis: 'LS' })) : [{}];
-  const ev = (k, def) => E ? (E[k] || '') : def;
+  const key = editId ? 'offer:edit:' + editId : 'offer:new:' + (reportId || ''), DR = (draftGet(key) || {}).data, P = DR || E;   // P = what fills the form: unsaved draft, else the offer being edited
+  const D = DR ? { ...(dr.item || {}), ...DR } : dr.item || {}, R = rr.item || null, T = D.terms || {}, C = D.clauses || {}, G = D.signs || {}, B = D.banks || {};
+  const A0 = P ? (P.itemsA.length ? P.itemsA : [{}]) : R && R.wps && R.wps.length ? R.wps.map(w => ({ desc: w.title + (w.desc ? ' — ' + w.desc : ''), basis: 'LS' })) : [{}];
+  const ev = (k, def) => P ? (P[k] || '') : def;
   const bankRows = arr => (arr && arr.length ? arr : BANK_KEYS.map(k => ({ k: t(k) }))).map(kvRow).join('');
   const f = (id, l, val = '', extra = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="160" autocomplete="off" value="${esc(val)}" ${extra}>`;
   const ta = (id, l, val = '', n = 2000) => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}">${esc(val)}</textarea>`;
@@ -811,8 +826,8 @@ async function ofFormLoad(reportId, editId) {
       <label for="ofDt">${t('trDate')}</label><input id="ofDt" type="date" value="${esc(ev('date', new Date().toISOString().slice(0, 10)))}">${f('ofDs', 'ofDocSt', ev('docStatus', t('ofDocStDef')))}
       <div class="row2"><div style="flex:1"><label>${t('ofCur')}</label>${ddHTML('ofCu', CUR.map(c => ({ v: c, l: c })), D.currency || 'EGP')}</div><div style="flex:1"><label>${t('ofVat')}</label>${ddHTML('ofVa', [{ v: 'excl', l: t('vat_excl') }, { v: 'incl', l: t('vat_incl') }], D.vat || 'excl')}</div></div>
       ${f('ofBs', 'ofBasisH', ev('basis', R ? `Technical report ${R.ref || ''} / Rev. ${R.rev || '00'}` : ''))}${ta('ofSm', 'ofSummary', ev('summary', ''), 3000)}</div>
-    <div class="trsec"><h3>A · ${t('ofItemsA')}</h3>${rowsBox('ofA', A0.map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSa">${t('ofSubManual')}</label><input id="ofSa" inputmode="decimal" maxlength="14" value="${E && !E.itemsA.some(i => i.price) && E.subA ? E.subA : ''}"></div></div>
-    <div class="trsec"><h3>B · ${t('ofItemsB')}</h3>${rowsBox('ofB', (E && E.itemsB.length ? E.itemsB : [{}]).map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSb">${t('ofSubManual')}</label><input id="ofSb" inputmode="decimal" maxlength="14" value="${E && !E.itemsB.some(i => i.price) && E.subB ? E.subB : ''}"></div></div>
+    <div class="trsec"><h3>A · ${t('ofItemsA')}</h3>${rowsBox('ofA', A0.map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSa">${t('ofSubManual')}</label><input id="ofSa" inputmode="decimal" maxlength="14" value="${P && !P.itemsA.some(i => i.price) && P.subA ? P.subA : ''}"></div></div>
+    <div class="trsec"><h3>B · ${t('ofItemsB')}</h3>${rowsBox('ofB', (P && P.itemsB.length ? P.itemsB : [{}]).map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSb">${t('ofSubManual')}</label><input id="ofSb" inputmode="decimal" maxlength="14" value="${P && !P.itemsB.some(i => i.price) && P.subB ? P.subB : ''}"></div></div>
     <div class="ototal" id="ofTot"></div>
     <div class="trsec"><h3>${t('ofBankInsp')}</h3>${rowsBox('ofBi', bankRows(B.insp), 'kv')}</div>
     <div class="trsec"><h3>${t('ofBankRep')}</h3>${rowsBox('ofBr', bankRows(B.repair), 'kv')}</div>
@@ -828,21 +843,26 @@ async function ofFormLoad(reportId, editId) {
     if (e.target.closest('#ofA,#ofB') || e.target.matches('#ofSa,#ofSb')) ofTotal();
   });
   ofTotal();
+  const v = id => $('#' + id).value.trim();
+  const items = id => rowsGet(id).filter(r => r.desc).map(r => ({ desc: r.desc, basis: r.basis || 'LS', price: num(r.price) }));
+  const kvs = id => rowsGet(id).filter(r => r.k && r.v);
+  const collect = () => ({ id: E ? E.id : '', reportId: R ? R.id : '', preparedFor: v('ofPf'), attention: v('ofAt'), inspCo: v('ofIc'), repairCo: v('ofRc'), title: v('ofTi'), subtitle: v('ofSt'),
+    ref: v('ofRf'), rev: v('ofRv'), date: v('ofDt'), docStatus: v('ofDs'), currency: $('#ofCu').dataset.v, vat: $('#ofVa').dataset.v, basis: v('ofBs'), summary: v('ofSm'),
+    itemsA: items('ofA'), itemsB: items('ofB'), subA: num(v('ofSa')), subB: num(v('ofSb')), banks: { insp: kvs('ofBi'), repair: kvs('ofBr') },
+    terms: { validity: v('ofTv'), payment: v('ofTp'), mobilization: v('ofTm'), execution: v('ofTe') },
+    clauses: { scope: v('ofCs'), authorization: v('ofCa'), provisions: v('ofCp'), exclusions: v('ofCx'), deliverables: v('ofCd') }, signs: { insp: v('ofGi'), repair: v('ofGr') } });
+  const route = location.hash;
+  if (DR) draftNote($('#ofForm'), key);
+  draftWatch($('#ofForm'), key, d => ({ label: d.preparedFor || d.title || t('ofNew'), route }), collect);
   $('#ofSend').onclick = async () => {
-    const v = id => $('#' + id).value.trim(), er = $('#ofEr');
-    const items = id => rowsGet(id).filter(r => r.desc).map(r => ({ desc: r.desc, basis: r.basis || 'LS', price: num(r.price) }));
-    const kvs = id => rowsGet(id).filter(r => r.k && r.v);
-    const A = items('ofA'), B2 = items('ofB'), tot = ofTotal();
-    if (!v('ofPf') || !v('ofTi') || !(A.length || B2.length)) return (er.textContent = t('offNeed'));
+    const er = $('#ofEr'), data = collect(), tot = ofTotal();
+    if (!data.preparedFor || !data.title || !(data.itemsA.length || data.itemsB.length)) return (er.textContent = t('offNeed'));
     if (!tot) return (er.textContent = t('offPrice'));
     er.textContent = ''; $('#ofSend').disabled = true; loading(true);
-    const r = await api(E ? 'offUpdate' : 'offAdd', { id: E ? E.id : '', reportId: R ? R.id : '', preparedFor: v('ofPf'), attention: v('ofAt'), inspCo: v('ofIc'), repairCo: v('ofRc'), title: v('ofTi'), subtitle: v('ofSt'),
-      ref: v('ofRf'), rev: v('ofRv'), date: v('ofDt'), docStatus: v('ofDs'), currency: $('#ofCu').dataset.v, vat: $('#ofVa').dataset.v, basis: v('ofBs'), summary: v('ofSm'),
-      itemsA: A, itemsB: B2, subA: num(v('ofSa')), subB: num(v('ofSb')), banks: { insp: kvs('ofBi'), repair: kvs('ofBr') },
-      terms: { validity: v('ofTv'), payment: v('ofTp'), mobilization: v('ofTm'), execution: v('ofTe') },
-      clauses: { scope: v('ofCs'), authorization: v('ofCa'), provisions: v('ofCp'), exclusions: v('ofCx'), deliverables: v('ofCd') }, signs: { insp: v('ofGi'), repair: v('ofGr') } });
+    const r = await api(E ? 'offUpdate' : 'offAdd', data);
     loading(false);
     if (!r.ok) { $('#ofSend').disabled = false; return (er.textContent = t(r.error) || r.error); }
+    draftDel(key);
     if (E) location.hash = '#/offer/' + r.id; else { modal(CHECK, t(r.status === 'approved' ? 'ofOkAdmT' : 'ofOkT'), t(r.status === 'approved' ? 'ofOkAdmB' : 'ofOkB')); OF.tab = 'offers'; location.hash = '#/offer/' + r.id; }
   };
 }
@@ -1047,6 +1067,89 @@ function logPaint() {
   $('#lgList').innerHTML = L.length ? L.map(x => logItemHTML(x, true)).join('') : `<div class="empty">${t('logEmpty')}</div>`;
 }
 
+/* ===== work.js ===== */
+// Home "Continue your work": local drafts of unfinished forms + per-department to-do items.
+// Drafts: report/offer forms autosave to localStorage (per user) on every real change; cleared on successful submit.
+const draftsKey = () => 'sss_drafts_' + (S.user ? S.user.phone : '');
+const draftsAll = () => { try { return JSON.parse(localStorage.getItem(draftsKey()) || '{}'); } catch (e) { return {}; } };
+const draftGet = k => draftsAll()[k] || null;
+function draftPut(k, rec) { const a = draftsAll(); a[k] = rec; try { localStorage.setItem(draftsKey(), JSON.stringify(a)); return true; } catch (e) { return false; } }
+function draftDel(k) { const a = draftsAll(); if (!(k in a)) return; delete a[k]; localStorage.setItem(draftsKey(), JSON.stringify(a)); }
+// watch a form: typing, dropdown picks, rows/photos added or removed => save 700ms later
+function draftWatch(root, k, meta, collect) {
+  if (!root) return; let tm = 0;
+  const save = () => { clearTimeout(tm); tm = setTimeout(() => {
+    if (!document.body.contains(root)) return;
+    const data = collect(), rec = { ...meta(data), at: Date.now(), data };
+    if (!draftPut(k, rec) && data.photos) { data.photos = data.photos.filter(p => p.url); draftPut(k, rec); }   // too big for storage: keep text, drop new photos
+  }, 700); };
+  root.addEventListener('input', save); root.addEventListener('change', save);
+  new MutationObserver(save).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-v'] });
+}
+function draftNote(root, k) {   // "draft restored · Discard" line on top of a restored form
+  if (!root) return;
+  root.insertAdjacentHTML('afterbegin', `<p class="hint drest">${t('draftRestored')} <button type="button" class="lnk" id="drDel">${t('wkDiscard')}</button></p>`);
+  $('#drDel').onclick = () => { draftDel(k); render(); };
+}
+const sameP = (a, b) => String(a || '').replace(/^0+/, '') === String(b || '').replace(/^0+/, '');
+function ago(ms) {
+  const s = Math.round((ms - Date.now()) / 1000), rtf = new Intl.RelativeTimeFormat(lang === 'ar' ? 'ar-EG' : 'en', { numeric: 'auto' });
+  for (const [u, n] of [['day', 86400], ['hour', 3600], ['minute', 60]]) if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
+  return rtf.format(0, 'minute');
+}
+const WK_IC = {
+  draft: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', req: '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M13 11v6"/>',
+  rep: LI.technical, off: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>', opp: '<path d="M4 18l5-5 4 4 7-8M15 9h5v5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', lib: LI.documents
+};
+// one row: colored icon, title, sub line, action buttons [{l, href} | {l, on:fn} | {l, del:key}]
+function wkRow(c, ic, title, sub, acts) {
+  return `<div class="wrow" style="--sc:${c}"><i class="wic"><svg viewBox="0 0 24 24">${WK_IC[ic]}</svg></i><div class="wtx"><b>${esc(title)}</b><small>${sub}</small></div><span class="wact">${acts.map(a =>
+    a.href ? `<a class="btn sm ${a.ghost ? 'ghost' : ''}" href="${a.href}">${a.l}</a>` : a.del ? `<button class="btn sm ghost wdel" data-dk="${esc(a.del)}">${a.l}</button>` : `<button class="btn sm" data-fn="${a.fn}">${a.l}</button>`).join('')}</span></div>`;
+}
+const DRAFT_LBL = { 'report:new': 'wkDraftRep', 'report:edit': 'wkDraftEditRep', 'offer:new': 'wkDraftOff', 'offer:edit': 'wkDraftEditOff' };
+async function homeWork() {
+  const box = $('#homeWork'), u = S.user; if (!box || !u) return;
+  const drafts = Object.entries(draftsAll()).sort((a, b) => b[1].at - a[1].at).map(([k, d]) => wkRow('#8b5cf6', 'draft', d.label || t('wkDraft'),
+    `${t(DRAFT_LBL[k.split(':').slice(0, 2).join(':')] || 'wkDraft')} · ${t('wkSaved')} ${ago(d.at)}`, [{ l: t('wkDiscard'), del: k }, { l: t('wkContinue'), href: d.route }]));
+  const fns = {}, paint = (rows, extra = '', loading) => {
+    if (!$('#homeWork')) return;
+    box.innerHTML = `<div class="card wk"><h3>${t('wkH')}</h3>${rows.length ? `<div class="wlist">${rows.slice(0, 10).join('')}</div>` : loading ? '' : `<div class="empty">${t('wkNone')}</div>`}
+      ${rows.length > 10 ? `<a class="wkmore" href="#/hub">+${rows.length - 10} ${t('wkMore')}</a>` : ''}${loading ? '<div class="ldots" role="status"><i></i><i></i><i></i><i></i></div>' : ''}</div>${extra}`;
+    box.querySelectorAll('.wdel').forEach(b => b.onclick = () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('wkDiscardQ'); return; } draftDel(b.dataset.dk); homeWork(); });
+    box.querySelectorAll('[data-fn]').forEach(b => b.onclick = () => fns[b.dataset.fn]());
+  };
+  paint(drafts, '', true);
+  const role = u.role, rows = [...drafts]; let extra = '';
+  const calls = role === 'technical' ? ['reqList', 'trList'] : role === 'financial' ? ['offList', 'trList'] : role === 'sales' ? ['oppList'] : role === 'admin' ? ['offList', 'notifications', 'logList'] : [];
+  const res = await Promise.all(calls.map(a => api(a))); if (!$('#homeWork')) return;
+  const bad = res.find(r => !r.ok); if (bad && bad.error === 'auth') return logout();
+  const R = Object.fromEntries(calls.map((a, i) => [a, res[i].ok ? res[i].items : []]));
+  if (role === 'technical') {
+    R.reqList.filter(q => q.status === 'open').forEach(q => rows.push(wkRow('#d9822b', 'req', q.company, `${t('wkReq')} · ${esc(q.work)} · ${esc(q.createdByName)}`, [{ l: t('wkStart'), href: '#/report/new/' + encodeURIComponent(q.id) }])));
+    R.trList.filter(r => sameP(r.createdBy, u.phone) && r.status !== 'issued').forEach(r => rows.push(wkRow('#3b82c4', 'rep', r.client, `${t('wkRepOpen')} · ${t('stat_' + r.status)} · ${esc(eqLabel(r))}`, [{ l: t('wkView'), href: '#/report/' + r.id, ghost: 1 }, { l: t('wkFinish'), href: '#/report/edit/' + r.id }])));
+  } else if (role === 'financial') {
+    const mine = R.offList.filter(o => sameP(o.createdBy, u.phone));
+    mine.filter(o => o.status === 'rejected').forEach(o => rows.push(wkRow('#e5484d', 'off', o.preparedFor, `${t('wkRejected')} · ${esc(o.title)}`, [{ l: t('wkFix'), href: '#/offer/edit/' + o.id }])));
+    const has = new Set(R.offList.map(o => o.reportId).filter(Boolean));
+    R.trList.filter(r => !has.has(r.id)).forEach(r => rows.push(wkRow('#3f9d1f', 'rep', r.client, `${t('wkNoOffer')} · ${esc(r.ref || eqLabel(r))}`, [{ l: t('wkView'), href: '#/report/' + r.id, ghost: 1 }, { l: t('wkCreate'), href: '#/offer/new/' + r.id }])));
+    mine.filter(o => o.status === 'pending').forEach(o => rows.push(wkRow('#d9822b', 'off', o.preparedFor, `${t('wkPending')} · ${money(o.total)} ${esc(o.currency)}`, [{ l: t('wkView'), href: '#/offer/' + o.id, ghost: 1 }])));
+  } else if (role === 'sales') {
+    const days = o => o.lastContact ? Math.floor((Date.now() - new Date(o.lastContact + 'T12:00:00')) / 864e5) : 1e9;
+    R.oppList.filter(o => !['won', 'lost', 'hold'].includes(o.stage) && (!o.ownerPhone || sameP(o.ownerPhone, u.phone)) && days(o) >= 7).sort((a, b) => days(b) - days(a))
+      .forEach(o => { fns['o' + o.id] = () => { OPP.openId = o.id; location.hash = '#/hub'; };
+        rows.push(wkRow(STAGE_COLOR[o.stage] || '#888', 'opp', o.company, `${t('st_' + o.stage)} · ${days(o) >= 1e9 ? t('wkNoContact') : days(o) + ' ' + t('wkDays')}`, [{ l: t('wkFollow'), fn: 'o' + o.id }])); });
+  } else if (role === 'admin') {
+    R.offList.filter(o => o.status === 'pending').forEach(o => rows.push(wkRow('#d9822b', 'off', o.preparedFor, `${t('wkApprove')} · ${esc(o.title)} · ${money(o.total)} ${esc(o.currency)}`, [{ l: t('wkReview'), href: '#/offer/' + o.id }])));
+    const pend = ty => R.notifications.filter(n => n.type === ty && n.status === 'pending').length;
+    fns.bell = openNotifs;
+    if (pend('registration')) rows.push(wkRow('#3b82c4', 'user', t('wkUsers'), `${pend('registration')} · ${t('wkApprove')}`, [{ l: t('wkReview'), fn: 'bell' }]));
+    if (pend('library')) rows.push(wkRow('#8b5cf6', 'lib', t('wkLibReq'), `${pend('library')} · ${t('wkApprove')}`, [{ l: t('wkReview'), fn: 'bell' }]));
+    if (R.logList.length) extra = `<div class="card wk"><div class="mhead"><h3>${t('wkRecent')}</h3><a class="btn ghost sm" href="#/log">${t('wkAll')}</a></div><div class="lgl">${R.logList.slice(0, 5).map(x => logItemHTML(x, true)).join('')}</div></div>`;
+  }
+  paint(rows, extra);
+}
+
 /* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
 let lang = localStorage.getItem('sss_lang') || 'en', theme = localStorage.getItem('sss_theme') || 'dark';
@@ -1070,7 +1173,11 @@ $('#back').onclick = () => (history.length > 1 ? history.back() : (location.hash
 
 // ---------- popups (blur + elevation) ----------
 function openOverlay(onClose) { const o = $('#overlay'); o.hidden = false; o.onclick = onClose; }
-function closeAll() { closeDd(); $('#drawer').hidden = true; $('#overlay').hidden = true; $('#notifPanel').hidden = true; $('#modalHost').innerHTML = ''; }
+function closeAll() {
+  closeDd(); const d = $('#drawer');
+  if (!d.hidden && !d.classList.contains('out')) { d.classList.add('out'); drawerT = setTimeout(() => { d.hidden = true; d.classList.remove('out'); }, 280); }
+  document.body.classList.remove('dopen'); $('#menuBtn').classList.remove('on'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  $('#overlay').hidden = true; $('#notifPanel').hidden = true; $('#modalHost').innerHTML = ''; }
 // inline busy: hide an action row and show green dots in its place; returns a function that restores it
 function busyRow(row) {
   const d = document.createElement('div'); d.className = 'ldots'; d.setAttribute('role', 'status'); d.innerHTML = '<i></i><i></i><i></i><i></i>';
@@ -1098,7 +1205,7 @@ function render() {
   const path = location.hash.slice(1) || '/';
   document.body.classList.toggle('inner', path !== '/');
   if (path !== '/' && !S.user) return (location.hash = '#/');
-  $('#bell').hidden = !S.user; refreshAvatarBtn();
+  refreshAvatarBtn();
   const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
   bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (path === '/log') logBind();
@@ -1107,8 +1214,8 @@ function render() {
 window.addEventListener('hashchange', render);
 
 function home() {
-  if (S.user) return `<div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
-    <div style="display:flex;gap:8px"><a class="btn sm" href="#/hub" style="text-decoration:none">${t('hub')}</a><button class="btn sm no" id="out">${t('logout')}</button></div></div>`;
+  if (S.user) return `<div class="nbar"><button id="bell" class="nbell" aria-label="${t('notif')}"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span>${t('notif')}</span><b id="badge" ${unreadN ? '' : 'hidden'}>${unreadN}</b></button></div><div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
+    <div style="display:flex;gap:8px"><a class="btn sm" href="#/hub" style="text-decoration:none">${t('hub')}</a><button class="btn sm no" id="out">${t('logout')}</button></div></div><div id="homeWork"></div>`;
   const reg = AUTH.mode === 'reg';
   return `<div class="authwrap"><div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
   <div class="tabs"><button class="${reg ? '' : 'on'}" data-m="login">${t('login')}</button><button class="${reg ? 'on' : ''}" data-m="reg">${t('create')}</button></div>
@@ -1137,7 +1244,7 @@ async function doInstall() {
 function hub() { return isSalesUser() ? salesPage(false) : isTech() ? techPage() : isFin() ? finPage() : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
 
 function bindPage(path) {
-  if (path === '/' && S.user) $('#out').onclick = logout;
+  if (path === '/' && S.user) { $('#out').onclick = logout; $('#bell').onclick = openNotifs; homeWork(); }
   if (path === '/' && !S.user) {
     if ($('#inst')) $('#inst').onclick = doInstall;
     ddBind('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), v => AUTH.role = v);
@@ -1171,7 +1278,7 @@ function bindPage(path) {
     [$('#un'), $('#ph'), $('#pw')].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && $('#go').click()));
   }
 }
-function logout() { closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; $('#badge').hidden = true; location.hash = '#/'; render(); }
+function logout() { closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
 
 // ---------- notifications ----------
 async function loadNotifs() {
@@ -1181,7 +1288,7 @@ async function loadNotifs() {
   const sig = notifs.filter(x => x.type === 'message').map(x => x.id).join();   // new message arrived while Messaging Center is open => refresh it
   if (msgSig !== null && sig !== msgSig && location.hash === '#/messages') msgLoad();
   msgSig = sig;
-  $('#badge').hidden = !n; $('#badge').textContent = n; if (!$('#notifPanel').hidden) renderNotifs();
+  setBadge(n); if (!$('#notifPanel').hidden) renderNotifs();
 }
 function renderNotifs() {
   const p = $('#notifPanel'); if (p.hidden) return;
@@ -1211,12 +1318,18 @@ function renderNotifs() {
     await loadNotifs(); if (b.dataset.l && libraryOpen()) libLoad();
   });
 }
-$('#bell').onclick = async () => {
-  const p = $('#notifPanel'); if (!p.hidden) return closeAll();
+// bell lives on the home page (above the hello card); the panel opens right under it
+let unreadN = 0;
+function setBadge(n) { unreadN = n; const b = $('#badge'); if (b) { b.hidden = !n; b.textContent = n; } }
+async function openNotifs() {
+  const p = $('#notifPanel'), bell = $('#bell'); if (!p.hidden) return closeAll();
+  const r = bell ? bell.getBoundingClientRect() : { bottom: 70, left: innerWidth };
+  p.style.top = Math.round(r.bottom + 8) + 'px';
+  if (r.left + r.width / 2 > innerWidth / 2) { p.style.right = '12px'; p.style.left = 'auto'; } else { p.style.left = '12px'; p.style.right = 'auto'; }
   p.hidden = false; openOverlay(closeAll); renderNotifs();
   const ids = notifs.filter(x => !x.read).map(x => x.id);
-  if (ids.length) { await api('markRead', { ids }); notifs.forEach(x => x.read = true); $('#badge').hidden = true; }
-};
+  if (ids.length) { await api('markRead', { ids }); notifs.forEach(x => x.read = true); setBadge(0); }
+}
 function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
 
 initDrawer(); applyPrefs(); start(); render();

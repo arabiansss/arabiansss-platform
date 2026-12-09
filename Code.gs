@@ -302,7 +302,7 @@ function route(d) {
   }
   // ---- Phase 5: Sales (opportunities) ----
   if (d.action === 'trList') {      // everyone can read reports
-    return { ok: true, items: all('TechReports').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(r => ({ id: r.id, ref: r.ref, rev: r.rev, client: r.client, plant: r.plant, date: r.date, status: r.status, equipType: r.equipType, equipOther: r.equipOther, createdByName: r.createdByName })) };
+    return { ok: true, items: all('TechReports').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(r => ({ id: r.id, ref: r.ref, rev: r.rev, client: r.client, plant: r.plant, date: r.date, status: r.status, equipType: r.equipType, equipOther: r.equipOther, createdBy: r.createdBy, createdByName: r.createdByName })) };
   }
   if (d.action === 'trGet') {
     const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
@@ -344,7 +344,7 @@ function route(d) {
   const isFin = me.role === 'financial' || me.role === 'admin';
   if (d.action === 'offList') {     // financial + admin
     if (!isFin) return { ok: false, error: 'forbidden' };
-    return { ok: true, items: all('Offers').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(o => ({ id: o.id, reportId: o.reportId, ref: o.ref, rev: o.rev, date: o.date, status: o.status, preparedFor: o.preparedFor, title: o.title, currency: o.currency, total: Number(o.total) || 0, createdByName: o.createdByName, createdAt: o.createdAt })) };
+    return { ok: true, items: all('Offers').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(o => ({ id: o.id, reportId: o.reportId, ref: o.ref, rev: o.rev, date: o.date, status: o.status, preparedFor: o.preparedFor, title: o.title, currency: o.currency, total: Number(o.total) || 0, createdBy: o.createdBy, createdByName: o.createdByName, createdAt: o.createdAt })) };
   }
   if (d.action === 'offGet') {
     if (!isFin) return { ok: false, error: 'forbidden' };
