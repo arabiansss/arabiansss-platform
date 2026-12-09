@@ -193,7 +193,11 @@ function ddHTML(id, opts, val, ph) {
 function closeDd() { const c = $('#ddCatch'), m = $('#ddMenu'); c && c.remove(); m && m.remove(); const b = document.querySelector('.dd-btn.open'); b && b.classList.remove('open'); }
 function ddBind(id, opts, cb) {
   const btn = $('#' + id); if (!btn) return;
-  btn.onclick = () => {
+  btn.onclick = () => ddOpen(btn, opts, cb);
+}
+// opens our dropdown menu under/over any .dd-btn (also used for dropdowns inside repeatable rows)
+function ddOpen(btn, opts, cb) {
+  {
     closeDd(); btn.classList.add('open');
     const c = document.createElement('div'); c.id = 'ddCatch'; c.className = 'dd-catch';
     const m = document.createElement('div'); m.id = 'ddMenu'; m.className = 'pop dd'; m.setAttribute('role', 'listbox');
@@ -586,16 +590,18 @@ const WP_COLS = [['title', 'wp_title'], ['desc', 'wp_desc']], DI_COLS = [['findi
 
 function trRow(cols, v = {}) {
   return `<div class="trow"><button type="button" class="trx" aria-label="x">×</button>${cols.map(([k, l, sel]) => sel
-    ? `<select data-k="${k}">${sel.map(o => `<option value="${o}" ${v[k] === o ? 'selected' : ''}>${t('itp_' + o)}</option>`).join('')}</select>`
+    ? ddHTML('', sel.map(o => ({ v: o, l: t('itp_' + o) })), v[k] || sel[0]).replace('id=""', `data-k="${k}"`)
     : `<input data-k="${k}" maxlength="200" placeholder="${esc(t(l))}" value="${esc(v[k] || '')}">`).join('')}</div>`;
 }
 function trRowsHTML(id, cols, rows) { return `<div class="trows" id="${id}">${(rows && rows.length ? rows : [{}]).map(v => trRow(cols, v)).join('')}</div><button type="button" class="btn ghost sm tradd" data-for="${id}">+ ${t('trAddRow')}</button>`; }
 function trRowsBind(id, cols) {
   const box = $('#' + id);
-  box.onclick = e => { if (e.target.classList.contains('trx')) { e.target.closest('.trow').remove(); if (!box.children.length) box.insertAdjacentHTML('beforeend', trRow(cols)); } };
+  box.onclick = e => {
+    const dd = e.target.closest('.dd-btn[data-k]'); if (dd) { const c = cols.find(x => x[0] === dd.dataset.k); return ddOpen(dd, c[2].map(o => ({ v: o, l: t('itp_' + o) }))); }
+    if (e.target.classList.contains('trx')) { e.target.closest('.trow').remove(); if (!box.children.length) box.insertAdjacentHTML('beforeend', trRow(cols)); } };
   document.querySelector(`.tradd[data-for="${id}"]`).onclick = () => { if (box.children.length < 20) box.insertAdjacentHTML('beforeend', trRow(cols)); };
 }
-const trRowsGet = id => [...$('#' + id).children].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]))).filter(o => Object.entries(o).some(([k, v]) => k !== 'type' && v));
+const trRowsGet = id => [...$('#' + id).children].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, (i.dataset.v ?? i.value).trim()]))).filter(o => Object.entries(o).some(([k, v]) => k !== 'type' && v));
 
 // photo ≤ ~480KB (JPEG, shrinks size/quality until it fits)
 function shrinkTo500(f) {
