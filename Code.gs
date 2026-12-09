@@ -16,7 +16,10 @@ const SCHEMA = {
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
-  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt']
+  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt'],
+  Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
+    'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt'],
+  ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt']
 };
 const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet are added in later phases
 // ---- Phase 5: Sales pipeline ----
@@ -31,10 +34,24 @@ const isSales = u => u.role === 'sales' || u.role === 'admin';
 function upsertOpportunity(src) {
   const ex = src.sourceRef ? all('Opportunities').filter(o => o.source === src.source && o.sourceRef === src.sourceRef)[0] : null;
   const rec = { company: oppTxt(src.company, 120), keyPerson: oppTxt(src.keyPerson, 80), phone: oppPhone(src.phone), email: oppTxt(src.email, 80), service: oppTxt(src.service, 200), notes: oppTxt(src.notes, 600), updatedAt: now() };
-  if (ex) { set('Opportunities', ex._row, rec); return ex.id; }
+  if (ex) {
+    // stageUp: move the row forward (e.g. offer approved -> proposal), never backwards and never out of won/lost/hold
+    const i = OPP_STAGES.indexOf(src.stageUp);
+    if (i >= 0 && OPP_STAGES.indexOf(ex.stage) < i && ['won', 'lost', 'hold'].indexOf(ex.stage) < 0) { rec.stage = src.stageUp; if (ex.priorityManual !== 'yes') rec.priority = autoPri(src.stageUp); }
+    if (!rec.keyPerson) delete rec.keyPerson; if (!rec.phone) delete rec.phone; if (!rec.email) delete rec.email;   // don't wipe contact data sales already entered
+    set('Opportunities', ex._row, rec); return ex.id;
+  }
   const stage = OPP_STAGES.includes(src.stage) ? src.stage : 'lead', id = Utilities.getUuid();
   add('Opportunities', Object.assign(rec, { id, stage, priority: autoPri(stage), priorityManual: '', lastContact: oppDay(src.lastContact), source: src.source || 'report', sourceRef: src.sourceRef || '', locked: 'yes', ownerPhone: src.ownerPhone || '', ownerName: src.ownerName || '', createdAt: now() }));
   return id;
+}
+// approved offer -> Track Sheet: moves the report's row (or a new offer row) to stage "proposal"
+function offerApproved(o, me) {
+  const rep = o.reportId ? all('Opportunities').filter(x => x.source === 'report' && x.sourceRef === o.reportId)[0] : null;
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
+  const base = { company: o.preparedFor, service: o.title, notes: 'Offer ' + (o.ref || '') + ' — ' + fmt(o.total) + ' ' + o.currency, stageUp: 'proposal', stage: 'proposal' };
+  if (rep) upsertOpportunity(Object.assign(base, { source: 'report', sourceRef: o.reportId }));
+  else upsertOpportunity(Object.assign(base, { source: 'offer', sourceRef: o.id, ownerName: o.createdByName }));
 }
 const ss = () => SpreadsheetApp.getActive();
 const sha = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + SALT).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
@@ -254,9 +271,83 @@ function route(d) {
       disp: JSON.stringify(rows(d.disp, ['finding', 'action'])), itp: JSON.stringify(rows(d.itp, ['point', 'type'])), photos: JSON.stringify(photos), createdBy: me.phone, createdByName: me.name, createdAt: now() };
     add('TechReports', rec);
     notify({ toRole: 'all', type: 'report', title: client + (rec.ref ? ' — ' + rec.ref : ''), body: me.name, refId: id });
+    const rq = d.reqId ? find('ReportRequests', 'id', d.reqId) : null;   // report made for a financial request -> close it and tell the requester
+    if (rq && rq.status === 'open') { set('ReportRequests', rq._row, { status: 'done', reportId: id }); notify({ toPhone: rq.createdBy, type: 'reqdone', title: client + (rec.ref ? ' — ' + rec.ref : ''), body: me.name, refId: id }); }
     // feeds the Track Sheet (locked row, stage = lead); owner left empty so only admin edits it fully, sales edit contact/stage/notes only if they own it
     upsertOpportunity({ source: 'report', sourceRef: id, company: client, service: d.equipType === 'other' ? rec.equipOther : d.equipType, notes: 'Technical report ' + rec.ref, ownerName: me.name });
     return { ok: true, id };
+  }
+  // ---------- Phase 7: financial — commercial offers + technical report requests ----------
+  const isFin = me.role === 'financial' || me.role === 'admin';
+  if (d.action === 'offList') {     // financial + admin
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    return { ok: true, items: all('Offers').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(o => ({ id: o.id, reportId: o.reportId, ref: o.ref, rev: o.rev, date: o.date, status: o.status, preparedFor: o.preparedFor, title: o.title, currency: o.currency, total: Number(o.total) || 0, createdByName: o.createdByName, createdAt: o.createdAt })) };
+  }
+  if (d.action === 'offGet') {
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    const J = (s, def) => { try { return JSON.parse(s || ''); } catch (e) { return def; } };
+    return { ok: true, item: Object.assign({}, o, { itemsA: J(o.itemsA, []), itemsB: J(o.itemsB, []), banks: J(o.banks, {}), terms: J(o.terms, {}), clauses: J(o.clauses, {}), signs: J(o.signs, {}), subA: Number(o.subA) || 0, subB: Number(o.subB) || 0, total: Number(o.total) || 0, canDecide: me.role === 'admin' && o.status === 'pending' }) };
+  }
+  if (d.action === 'offDefaults') { // last offer's company/bank/terms/clauses/signatures to prefill a new one (bank details never live in the public repo)
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    const last = all('Offers').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1))[0];
+    if (!last) return { ok: true, item: null };
+    const J = (s, def) => { try { return JSON.parse(s || ''); } catch (e) { return def; } };
+    return { ok: true, item: { inspCo: last.inspCo, repairCo: last.repairCo, currency: last.currency, vat: last.vat, banks: J(last.banks, {}), terms: J(last.terms, {}), clauses: J(last.clauses, {}), signs: J(last.signs, {}) } };
+  }
+  if (d.action === 'offAdd') {
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    const tx = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
+    const money = v => { const n = Math.round(Number(String(v === undefined || v === null ? '' : v).replace(/[^\d.]/g, '')) * 100) / 100; return isFinite(n) && n > 0 ? n : 0; };
+    const items = arr => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => ({ desc: tx(r && r.desc, 400), basis: tx(r && r.basis, 20) || 'LS', price: money(r && r.price) })).filter(r => r.desc);
+    const kv = arr => (Array.isArray(arr) ? arr : []).slice(0, 12).map(r => ({ k: tx(r && r.k, 60), v: tx(r && r.v, 120) })).filter(r => r.k && r.v);
+    const preparedFor = tx(d.preparedFor, 160), title = tx(d.title, 160);
+    const A = items(d.itemsA), B = items(d.itemsB);
+    if (!preparedFor || !title || !(A.length || B.length)) return { ok: false, error: 'offNeed' };
+    const sum = (arr, manual) => arr.some(r => r.price) ? arr.reduce((t, r) => t + r.price, 0) : money(manual);
+    const subA = A.length ? sum(A, d.subA) : 0, subB = B.length ? sum(B, d.subB) : 0;
+    if (!(subA + subB)) return { ok: false, error: 'offPrice' };
+    const rep = d.reportId ? find('TechReports', 'id', d.reportId) : null;
+    const adm = me.role === 'admin', id = Utilities.getUuid(), T = d.terms || {}, C = d.clauses || {}, G = d.signs || {}, BK = d.banks || {};
+    add('Offers', { id, reportId: rep ? rep.id : '', ref: tx(d.ref, 60), rev: tx(d.rev, 10), date: oppDay(d.date), docStatus: tx(d.docStatus, 80), status: adm ? 'approved' : 'pending',
+      preparedFor, attention: tx(d.attention, 120), title, subtitle: tx(d.subtitle, 200), inspCo: tx(d.inspCo, 160), repairCo: tx(d.repairCo, 160),
+      currency: ['EGP', 'SAR', 'USD', 'EUR', 'AED'].includes(d.currency) ? d.currency : 'EGP', vat: d.vat === 'incl' ? 'incl' : 'excl', basis: tx(d.basis, 300), summary: tx(d.summary, 3000),
+      itemsA: JSON.stringify(A), itemsB: JSON.stringify(B), subA, subB, total: subA + subB,
+      banks: JSON.stringify({ insp: kv(BK.insp), repair: kv(BK.repair) }),
+      terms: JSON.stringify({ validity: tx(T.validity, 120), payment: tx(T.payment, 400), mobilization: tx(T.mobilization, 120), execution: tx(T.execution, 120) }),
+      clauses: JSON.stringify({ scope: tx(C.scope, 2000), authorization: tx(C.authorization, 2000), provisions: tx(C.provisions, 2000), exclusions: tx(C.exclusions, 2000), deliverables: tx(C.deliverables, 2000) }),
+      signs: JSON.stringify({ insp: tx(G.insp, 120), repair: tx(G.repair, 120) }),
+      createdBy: me.phone, createdByName: me.name, createdAt: now(), decidedBy: adm ? me.phone : '', decidedAt: adm ? now() : '' });
+    if (adm) offerApproved(find('Offers', 'id', id), me);
+    else notify({ toRole: 'admin', type: 'offer', title: preparedFor + ' — ' + title, body: me.name, refId: id, status: 'pending' });
+    return { ok: true, id, status: adm ? 'approved' : 'pending' };
+  }
+  if (d.action === 'offDecide') {
+    if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    if (o.status !== 'pending') return { ok: true, status: o.status };
+    const st = d.approve ? 'approved' : 'rejected';
+    set('Offers', o._row, { status: st, decidedBy: me.phone, decidedAt: now() });
+    all('Notifications').filter(n => n.type === 'offer' && n.refId === o.id).forEach(n => set('Notifications', n._row, { status: st }));
+    notify({ toPhone: o.createdBy, type: 'offres', title: o.preparedFor + ' — ' + o.title, body: st, refId: o.id });
+    if (st === 'approved') offerApproved(o, me);
+    return { ok: true, status: st };
+  }
+  if (d.action === 'reqAdd') {      // financial asks the technical team for a report
+    if (!isFin) return { ok: false, error: 'forbidden' };
+    const tx = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
+    const company = tx(d.company, 120), work = tx(d.work, 1000);
+    if (!company || !work) return { ok: false, error: 'req' };
+    const id = Utilities.getUuid();
+    add('ReportRequests', { id, company, plant: tx(d.plant, 120), work, notes: tx(d.notes, 1000), status: 'open', reportId: '', createdBy: me.phone, createdByName: me.name, createdAt: now() });
+    notify({ toRole: 'technical', type: 'reqrep', title: company, body: me.name, refId: id });
+    return { ok: true, id };
+  }
+  if (d.action === 'reqList') {     // technical sees open requests; financial/admin see all
+    if (!isFin && me.role !== 'technical') return { ok: false, error: 'forbidden' };
+    return { ok: true, items: all('ReportRequests').filter(r => isFin || r.status === 'open').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1))
+      .map(r => ({ id: r.id, company: r.company, plant: r.plant, work: r.work, notes: r.notes, status: r.status, reportId: r.reportId, createdByName: r.createdByName, createdAt: r.createdAt })) };
   }
   if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
     const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {

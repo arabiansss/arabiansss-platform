@@ -275,6 +275,26 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .tph input{border-radius:0;border:0;border-top:1px solid var(--bd);font-size:.8rem}
 .tchk{display:flex;gap:16px;flex-wrap:wrap}.tchk label{display:flex;align-items:center;gap:6px;margin:0}.tchk input{width:auto}
 .tv dt{color:var(--mut);font-size:.8rem}.tv dd{margin:0 0 10px;white-space:pre-wrap}
+
+/* ===== Phase 7: offers ===== */
+.oact{display:flex;gap:6px;flex:none}.oact .btn.sm{text-decoration:none;padding:6px 12px}
+.ometa b{color:var(--tx);white-space:nowrap}
+.trow.oi{grid-template-columns:1fr 70px 110px}.trow.oi textarea{grid-column:1/-1;resize:vertical}
+.trow.kv{grid-template-columns:minmax(110px,.6fr) 1fr}
+@media(max-width:480px){.trow.oi{grid-template-columns:1fr 1fr}}
+.osumrow{margin-top:8px}.osumrow label{margin-top:0}
+.ototal{margin-top:18px;border:1px solid color-mix(in srgb,var(--g) 40%,var(--bd));border-radius:16px;overflow:hidden}
+.ototal div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bd);font-size:.9rem}
+.ototal div:last-child{border-bottom:0}.ototal .g{background:color-mix(in srgb,var(--g) 14%,var(--card));font-weight:700}.ototal .g b{color:var(--g2)}
+.otbl{overflow-x:auto;border:1px solid var(--bd);border-radius:14px}
+.otbl table{width:100%;border-collapse:collapse;font-size:.82rem}
+.otbl th{background:color-mix(in srgb,var(--g) 16%,var(--card));text-align:start;padding:9px 8px;font-weight:700;font-size:.75rem}
+.otbl td{padding:9px 8px;border-top:1px solid var(--bd);vertical-align:top}.otbl td:first-child,.otbl td:nth-child(3){white-space:nowrap}.otbl td:last-child,.otbl th:last-child{text-align:end;white-space:nowrap}
+.otbl tr.sub td{font-weight:700;background:var(--bg)}
+.opara{white-space:pre-wrap;line-height:1.7;font-size:.9rem}
+.rqh{font-size:.95rem;color:#d9822b;margin:4px 0}
+#trReqs:empty{display:none}#trReqs{margin-bottom:14px}
+#ofTabs{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -298,6 +318,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
