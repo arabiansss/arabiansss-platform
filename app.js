@@ -5,7 +5,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
-  username:'Username',unPh:'Username or phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, max 11).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
+  username:'Username',unPh:'Username or phone number',unLbl:'Username / Phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, max 11).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
   login:'Log in',create:'Create account',install:'Install app',instT:'Install the app',instIos:'In Safari tap the Share button, then "Add to Home Screen".',instOther:'Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".',welcome:'Team Portal',subLogin:'Inspection, sales and offers — all in one place',subCreate:'Request access — an admin will review it',
   phone:'Phone number',pass:'Password',name:'Username',role:'Role',submit:'Submit',signin:'Sign in',
   technical:'Technical',sales:'Sales',financial:'Financial',admin:'Admin',
@@ -28,7 +28,7 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
-  username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، 11 رقم كحد أقصى).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
+  username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unLbl:'اسم المستخدم / رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، 11 رقم كحد أقصى).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
   login:'تسجيل الدخول',create:'إنشاء حساب',install:'تثبيت التطبيق',instT:'تثبيت التطبيق',instIos:'في Safari اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',instOther:'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',welcome:'بوابة الفريق',subLogin:'التقارير الفنية والمبيعات والعروض في مكان واحد',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
   phone:'رقم التليفون',pass:'كلمة المرور',name:'اسم المستخدم',role:'الوظيفة',submit:'إرسال',signin:'دخول',
   technical:'فني',sales:'مبيعات',financial:'مالي',admin:'أدمن',
@@ -756,7 +756,7 @@ function home() {
   const reg = AUTH.mode === 'reg';
   return `<div class="authwrap"><div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
   <div class="tabs"><button class="${reg ? '' : 'on'}" data-m="login">${t('login')}</button><button class="${reg ? 'on' : ''}" data-m="reg">${t('create')}</button></div>
-  ${field('un', 'user', t('username'), `placeholder="${t(reg ? 'username' : 'unPh')}" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(AUTH.un)}"`)}
+  ${field('un', 'user', t(reg ? 'username' : 'unLbl'), `placeholder="${t(reg ? 'username' : 'unPh')}" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(AUTH.un)}"`)}
   <div class="hint" id="unHint" ${reg ? '' : 'hidden'}>${t('unRule')}</div>
   <div id="regOnly" ${reg ? '' : 'hidden'}>${field('ph', 'phone', t('phone'), `inputmode="tel" autocomplete="tel" maxlength="11" value="${esc(AUTH.ph)}"`)}
   <label>${t('role')}</label>${ddHTML('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), AUTH.role)}</div>
@@ -791,7 +791,7 @@ function bindPage(path) {
       AUTH.mode = b.dataset.m; const reg = AUTH.mode === 'reg';
       document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
       $('#regOnly').hidden = $('#unHint').hidden = !reg; $('#go').textContent = t(reg ? 'submit' : 'signin');
-      $('#un').placeholder = t(reg ? 'username' : 'unPh'); $('#un').value = $('#un').value.replace(nameRe(), '');
+      $('#un').placeholder = t(reg ? 'username' : 'unPh'); document.querySelector('label[for="un"]').textContent = t(reg ? 'username' : 'unLbl'); $('#un').value = $('#un').value.replace(nameRe(), '');
       $('#pw').autocomplete = reg ? 'new-password' : 'current-password';
       $('#aT').textContent = t(reg ? 'create' : 'welcome'); $('#aS').textContent = t(reg ? 'subCreate' : 'subLogin'); $('#er').textContent = '';
     });
