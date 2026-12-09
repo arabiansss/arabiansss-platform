@@ -147,3 +147,21 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
 ## Done — Phase 9.2 ✅ (Bottom nav + smooth gradients)
 - **Bottom nav** `#bnav` (logged-in only): Home / My Hub / Messages. Floating glass bar, a green pill slides to the active tab (spring easing), the active icon bounces, and Messages shows an unread badge (`#bmsg`, from unread `message` notifications). `navPaint(path)` runs in `render()`: report/offer pages count as My Hub, other pages hide the pill. The bar hides while an input is focused (`body.kb`) so it never sits on top of the keyboard. `body.nav main` gets extra bottom padding. Note: don't use the class `pop` for anything else; it is the popup class.
 - **Gradient banding fix**: the background glows use eased multi-stop radial gradients plus a light SVG noise layer (`body::after`, dithering). The hello card and drawer header use eased multi-stop gradients only (no noise: on phones the noise rendered as a heavy grain on the semi-transparent drawer header).
+
+## Done — Phase 9.3 ✅ (Technical report PDF)
+- Report page `#/report/<id>` has an **Outputs** section. Technical + admin (`canEdit`) get **Create report PDF** / **Re-create PDF**; everyone sees **Open PDF / Share** once a PDF exists.
+- The popup (`trOutputsPopup`, `trout.js` section) asks for a role label + logo for the Client and the Inspection company (Arabian logo preloaded), optional *Reviewed by* / *Approved by* names, and two options: include photos, and use the first photo on the cover.
+- `techPdf()` (pdfmake, same look as the offer PDF) builds:
+  - **01** logo band, title, cover photo, report details table and service objective box;
+  - **02** reported inputs + damage hypotheses;
+  - **03** work packages, optional services and methodology;
+  - **04** disposition + ITP with an H/W/R legend;
+  - **05** a 2-column photo record with captions;
+  - an authorization block (prepared / reviewed / approved) and the footer.
+  Sections 03 and 04 flow on the same page as 02.
+- Backend:
+  - `trPhotos` returns the report photos as base64, because Drive images can't be read cross-origin.
+  - `trOutput` saves the PDF to Drive and adds a Library row of type **`technical`** (approved). A newer PDF replaces the old one.
+  - Logged as `output`; the report's creator is notified (`type:'trout'`).
+  - TechReports gained `outputId, outputUrl, libId, outputAt` (header migration adds them).
+- Same limit as the offer PDF: Arabic text does not shape (Roboto font).

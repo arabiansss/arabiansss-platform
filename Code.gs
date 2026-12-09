@@ -16,7 +16,7 @@ const SCHEMA = {
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
-  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt'],
+  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
     'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'updatedBy', 'updatedByName', 'updatedAt'],
   ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt'],
@@ -394,6 +394,28 @@ function route(d) {
     notify({ toPhone: o.createdBy, type: 'offres', title: o.preparedFor + ' — ' + o.title, body: st, refId: o.id });
     if (st === 'approved') offerApproved(o, me);
     return { ok: true, status: st };
+  }
+  if (d.action === 'trPhotos') {    // report photos as base64, so the browser can put them in the PDF (Drive images are not readable cross-origin)
+    if (!canEditReport(me)) return { ok: false, error: 'forbidden' };
+    const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
+    let ph = []; try { ph = JSON.parse(r.photos || '[]'); } catch (e) {}
+    return { ok: true, items: ph.map(p => { const m = String(p.url || '').match(/\/d\/([\w-]+)/); if (!m) return null;
+      try { const b = DriveApp.getFileById(m[1]).getBlob(); return { data: Utilities.base64Encode(b.getBytes()), mime: b.getContentType() || 'image/jpeg', desc: p.desc || '' }; } catch (e) { return null; } }).filter(Boolean) };
+  }
+  if (d.action === 'trOutput') {    // technical report PDF built in the browser -> Drive + Library > Technical (replaces an earlier output of the same report)
+    if (!canEditReport(me)) return { ok: false, error: 'forbidden' };
+    const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
+    if (!d.data || String(d.data).length > 30000000) return { ok: false, error: 'req' };
+    const name = String(d.name || 'Technical Report.pdf').replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 140);
+    const f = saveFile(d.data, /\.pdf$/i.test(name) ? name : name + '.pdf', 'application/pdf');
+    if (r.outputId) { try { DriveApp.getFileById(r.outputId).setTrashed(true); } catch (e) {} }
+    if (r.libId) { const old = find('Library', 'id', r.libId); if (old) ss().getSheetByName('Library').deleteRow(old._row); }
+    const libId = Utilities.getUuid();
+    add('Library', { id: libId, type: 'technical', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
+    set('TechReports', find('TechReports', 'id', r.id)._row, { outputId: f.id, outputUrl: f.url, libId, outputAt: now() });
+    logEdit(me, 'report', r.id, r.client, 'output');
+    if (!samePhone(r.createdBy, me.phone)) notify({ toPhone: r.createdBy, type: 'trout', title: r.client, body: me.name, refId: r.id });
+    return { ok: true, url: f.url, libId };
   }
   if (d.action === 'offOutput') {   // PDF built in the browser -> Drive + Library > Reports (replaces an earlier output of the same offer)
     if (!isFin) return { ok: false, error: 'forbidden' };

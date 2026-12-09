@@ -5,6 +5,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  trOutCreate:'Create report PDF',trOutHint:'Set the logos and the sign-off names. The PDF is saved to Drive and Library › Technical.',trRoleClient:'Client',trReviewedBy:'Reviewed by (optional)',trApprovedBy:'Approved by (optional)',trIncPhotos:'Include photos',trCoverPhoto:'Use the first photo on the cover',trOutDoneB:'Saved to Drive and Library › Technical.',trOutReady:'Report PDF ready',
   navHome:'Home',navMsg:'Messages',
   wkH:'Continue your work',wkNone:'You\'re all caught up — nothing waiting for you.',wkDraft:'Unsaved draft',wkDraftRep:'Technical report (not submitted)',wkDraftEditRep:'Report edit (not saved)',wkDraftOff:'Commercial offer (not submitted)',wkDraftEditOff:'Offer edit (not saved)',wkSaved:'saved',wkContinue:'Continue',wkDiscard:'Discard',wkDiscardQ:'Discard this draft?',
   wkReq:'Report requested',wkStart:'Start report',wkRepOpen:'Report not finished',wkFinish:'Finish',wkRejected:'Offer rejected — fix and resubmit',wkFix:'Fix',wkPending:'Waiting for approval',wkView:'View',wkNoOffer:'Report without an offer',wkCreate:'Create offer',wkFollow:'Follow up',wkNoContact:'No contact yet',wkDays:'days since last contact',wkApprove:'Needs your approval',wkReview:'Review',wkUsers:'New account requests',wkLibReq:'Library uploads',wkRecent:'Recent activity',wkAll:'See all',wkMore:'more',draftRestored:'Your unsaved draft was restored.',menu:'Menu',
@@ -34,6 +35,7 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  trOutCreate:'إنشاء PDF للتقرير',trOutHint:'حدد اللوجوهات وأسماء التوقيع. الملف هيتحفظ في Drive وفي المكتبة › الفني.',trRoleClient:'العميل',trReviewedBy:'راجعه (اختياري)',trApprovedBy:'اعتمده (اختياري)',trIncPhotos:'ضيف الصور',trCoverPhoto:'استخدم أول صورة في الغلاف',trOutDoneB:'اتحفظ في Drive وفي المكتبة › الفني.',trOutReady:'ملف التقرير جاهز',
   navHome:'الرئيسية',navMsg:'الرسائل',
   wkH:'كمّل شغلك',wkNone:'مفيش حاجة مستنياك دلوقتي 👌',wkDraft:'مسودة مش محفوظة',wkDraftRep:'تقرير فني (لسه ما اتبعتش)',wkDraftEditRep:'تعديل تقرير (لسه ما اتحفظش)',wkDraftOff:'عرض سعر (لسه ما اتبعتش)',wkDraftEditOff:'تعديل عرض (لسه ما اتحفظش)',wkSaved:'اتحفظت',wkContinue:'كمّل',wkDiscard:'امسح',wkDiscardQ:'تمسح المسودة دي؟',
   wkReq:'طلب تقرير',wkStart:'ابدأ التقرير',wkRepOpen:'تقرير لسه مخلصش',wkFinish:'كمّله',wkRejected:'عرض مرفوض — عدّله وابعته تاني',wkFix:'عدّل',wkPending:'مستني الموافقة',wkView:'عرض',wkNoOffer:'تقرير من غير عرض سعر',wkCreate:'اعمل عرض',wkFollow:'تابع',wkNoContact:'لسه محصلش تواصل',wkDays:'يوم من آخر تواصل',wkApprove:'محتاج موافقتك',wkReview:'راجع',wkUsers:'طلبات حسابات جديدة',wkLibReq:'رفع ملفات للمكتبة',wkRecent:'آخر النشاط',wkAll:'عرض الكل',wkMore:'كمان',draftRestored:'رجّعنا المسودة اللي ما اتحفظتش.',menu:'القائمة',
@@ -738,7 +740,11 @@ async function trViewLoad(id) {
     ${(x.methods && x.methods.length) || x.methNotes ? `<div class="trsec"><h3>${t('trMeth')}</h3><dd class="tv">${esc((x.methods || []).join(' · '))}${x.methNotes ? '\n' + esc(x.methNotes) : ''}</dd></div>` : ''}
     ${tbl('trDisp', x.disp, DI_COLS)}${tbl('trItp', x.itp, IT_COLS)}
     ${x.photos && x.photos.length ? `<div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid">${x.photos.map(p => `<a class="tph" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"><small style="display:block;padding:6px 8px">${esc(p.desc)}</small></a>`).join('')}</div></div>` : ''}
+    ${x.outputUrl || x.canEdit ? `<div class="trsec"><h3>${t('outH')}</h3><div class="row2 outbtns">${x.outputUrl ? `<a class="btn ghost" href="${esc(x.outputUrl)}" target="_blank" rel="noopener">${lico('file')} ${t('outOpen')}</a><button class="btn ghost" id="trShare">${lico('share')} ${t('share')}</button>` : ''}
+      ${x.canEdit ? `<button class="btn" id="trOut">${t(x.outputUrl ? 'outRecreate' : 'trOutCreate')}</button>` : ''}</div></div>` : ''}
     ${x.updatedAt ? `<p class="hint" style="margin-top:14px">${t('lastEdit')}: ${esc(x.updatedByName)} · ${fmtDate(x.updatedAt)}</p>` : ''}<div id="histBox"></div>`;
+  if ($('#trOut')) $('#trOut').onclick = () => trOutputsPopup(x);
+  if ($('#trShare')) $('#trShare').onclick = () => shareLink(x.client + ' — ' + eqLabel(x), x.outputUrl);
   histLoad('report', x.id);
 }
 
@@ -1042,6 +1048,103 @@ function offerPdf(o, { roles, logos, photo, caption }) {
 const fmtDayEn = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 
 
+/* ===== trout.js ===== */
+// Technical report -> PDF (same pdfmake setup and look as the commercial offer) -> Drive + Library > Technical, with Share.
+const INSP_CO = 'Arabian SSS – Steam System Solutions';
+function trOutputsPopup(x) {
+  const parts = [{ k: 'client', role: t('trRoleClient'), name: x.client }, { k: 'insp', role: t('outRoleInsp'), name: INSP_CO }];
+  const st = { logos: {} }, nPh = (x.photos || []).length;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('trOutCreate')}</h3><p class="hint">${t('trOutHint')}</p>
+    ${parts.map(p => `<div class="outp"><div class="outl" id="ol_${p.k}"><span>${t('outNoLogo')}</span></div><div class="outf"><b>${esc(p.name || '—')}</b>
+      <input id="or_${p.k}" maxlength="40" value="${esc(p.role)}" aria-label="${t('outRole')}"><label class="btn ghost sm filebtn">${lico('clip')} ${t('outLogo')}<input type="file" accept="image/*" data-k="${p.k}" hidden></label></div></div>`).join('')}
+    <label for="trRb">${t('trReviewedBy')}</label><input id="trRb" maxlength="80">
+    <label for="trAb">${t('trApprovedBy')}</label><input id="trAb" maxlength="80">
+    ${nPh ? `<label class="chkrow"><input type="checkbox" id="trInPh" checked> ${t('trIncPhotos')} (${nPh})</label><label class="chkrow"><input type="checkbox" id="trCov" checked> ${t('trCoverPhoto')}</label>` : ''}
+    <div class="err" id="oEr"></div><div class="row2"><button class="btn ghost" id="oC">${t('cancel')}</button><button class="btn" id="oGo">${t('outGen')}</button></div></div>`;
+  openOverlay(closeAll); $('#oC').onclick = closeAll;
+  const paint = k => { $('#ol_' + k).innerHTML = st.logos[k] ? `<img src="${st.logos[k]}" alt="">` : `<span>${t('outNoLogo')}</span>`; };
+  defaultLogo().then(d => { if (d && !st.logos.insp) { st.logos.insp = d; if ($('#ol_insp')) paint('insp'); } });
+  document.querySelectorAll('#modalHost input[type=file]').forEach(i => i.onchange = async () => {
+    const f = i.files[0]; i.value = ''; if (!f) return; const b = await shrinkTo500(f); if (!b) return; st.logos[i.dataset.k] = 'data:image/jpeg;base64,' + b; paint(i.dataset.k);
+  });
+  $('#oGo').onclick = async () => {
+    const roles = Object.fromEntries(parts.map(p => [p.k, $('#or_' + p.k).value.trim() || p.role]));
+    const withPh = nPh && $('#trInPh').checked, cover = nPh && $('#trCov').checked;
+    $('#oGo').disabled = true; $('#oEr').textContent = ''; loading(true);
+    try {
+      const [pm, ph] = await Promise.all([pdfLib(), withPh || cover ? api('trPhotos', { id: x.id }) : Promise.resolve({ ok: true, items: [] })]);
+      if (!ph.ok) throw new Error(ph.error);
+      const photos = ph.items.map(p => ({ img: 'data:' + p.mime + ';base64,' + p.data, desc: p.desc }));
+      const dd = techPdf(x, { roles, logos: st.logos, photos: withPh ? photos : [], cover: cover ? photos[0] : null, reviewed: $('#trRb').value.trim(), approved: $('#trAb').value.trim() });
+      const b64 = await new Promise(ok => pm.createPdf(dd).getBase64(ok));
+      const name = ('Technical Report ' + [x.ref, x.client, eqLabelEn(x)].filter(Boolean).join(' - ')).replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 120) + '.pdf';
+      const r = await api('trOutput', { id: x.id, data: b64, name });
+      loading(false);
+      if (!r.ok) { $('#oGo').disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
+      closeAll(); trOutputDone(x, r.url); trViewLoad(x.id);
+    } catch (e) { loading(false); $('#oGo').disabled = false; $('#oEr').textContent = t('outFail'); }
+  };
+}
+function trOutputDone(x, url) {
+  $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${CHECK}</div><h3>${t('outDoneT')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('trOutDoneB')}</p>
+    <div class="row2"><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">${t('open')}</a><button class="btn" id="oSh">${t('share')}</button></div></div>`;
+  openOverlay(closeAll); $('#oSh').onclick = () => shareLink(x.client + ' — ' + eqLabelEn(x), url);
+}
+const EQ_EN = { piping: 'Piping', vessels: 'Pressure vessels', hx: 'Heat exchangers', psv: 'PSVs', other: 'Other' };
+const eqLabelEn = r => r.equipType === 'other' && r.equipOther ? r.equipOther : EQ_EN[r.equipType] || '';
+const ST_EN = { draft: 'Draft', review: 'For review', issued: 'Issued' };
+// ---------- the PDF ----------
+function techPdf(x, { roles, logos, photos, cover, reviewed, approved }) {
+  const ref = [x.ref, x.rev && 'Rev. ' + x.rev].filter(Boolean).join(' / ');
+  const hdr = txt => ({ text: txt, bold: true, color: '#fff', fillColor: PDF_G, fontSize: 8.5, margin: [4, 3, 4, 3] });
+  const cell = (txt, o = {}) => Object.assign({ text: txt == null ? '' : String(txt), fontSize: 9, margin: [4, 4, 4, 4], color: PDF_TX }, o);
+  const grid = { hLineWidth: () => .6, vLineWidth: () => .6, hLineColor: () => PDF_BD, vLineColor: () => PDF_BD };
+  let sec = 0; const kicker = (brk) => Object.assign({ text: 'TECHNICAL REPORT / ' + String(++sec).padStart(2, '0'), color: PDF_G, bold: true, fontSize: 9, characterSpacing: 1.5, margin: [0, 0, 0, 4] }, brk === 'gap' ? { margin: [0, 22, 0, 4] } : brk ? { pageBreak: 'before' } : {});
+  const h2 = txt => ({ text: txt, fontSize: 17, bold: true, color: PDF_TX, margin: [0, 0, 0, 8] });
+  const h3 = txt => ({ text: txt, fontSize: 11, bold: true, color: PDF_G, margin: [0, 12, 0, 6] });
+  const para = txt => ({ text: txt, fontSize: 9.5, lineHeight: 1.3, color: PDF_TX });
+  const box = (title, txt) => ({ table: { widths: ['*'], body: [[{ stack: [{ text: title, bold: true, color: PDF_G, fontSize: 8.5, characterSpacing: 1.2, margin: [0, 0, 0, 5] }, para(txt)], fillColor: PDF_BG, margin: [10, 9, 10, 9] }]] },
+    layout: { hLineWidth: () => 0, vLineWidth: i => (i === 0 ? 3 : 0), vLineColor: () => PDF_G }, margin: [0, 0, 0, 6] });
+  const table = (cols, rows, widths) => ({ table: { headerRows: 1, widths, body: [cols.map(hdr)].concat(rows.map(r => r.map(v => cell(v)))) }, layout: grid });
+  const logoCell = k => logos[k] ? { image: logos[k], fit: [150, 58], alignment: 'center', margin: [0, 6, 0, 6] } : { text: k === 'client' ? x.client : INSP_CO, alignment: 'center', bold: true, fontSize: 10, margin: [0, 24, 0, 24], color: PDF_TX };
+  const band = { table: { widths: ['*', '*'], body: [['client', 'insp'].map(k => ({ text: (roles[k] || '').toUpperCase(), bold: true, fontSize: 8, color: PDF_G, alignment: 'center', characterSpacing: 1, margin: [0, 6, 0, 2] })), ['client', 'insp'].map(logoCell)] },
+    layout: { hLineWidth: i => (i === 0 ? 2 : i === 2 ? .6 : 0), vLineWidth: () => 0, hLineColor: i => (i === 0 ? PDF_G : PDF_BD) }, margin: [0, 0, 0, 22] };
+  const details = { table: { widths: [130, '*'], body: [[hdr('REPORT DETAILS'), hdr('')],
+    [cell('Client', { bold: true }), cell(x.client)], [cell('Plant / site', { bold: true }), cell(x.plant || '—')], [cell('Reference / revision', { bold: true }), cell(ref || '—')],
+    [cell('Date / status', { bold: true }), cell([x.date && fmtDayEn(x.date), ST_EN[x.status]].filter(Boolean).join(' / '))], [cell('Equipment', { bold: true }), cell(eqLabelEn(x))],
+    [cell('Inspection company', { bold: true }), cell(INSP_CO)], [cell('Prepared by', { bold: true }), cell(x.createdByName)]] }, layout: grid, margin: [0, 14, 0, 14] };
+  const IN = (x.inputs || []), WP = (x.wps || []), DI = (x.disp || []), IT = (x.itp || []), M = x.methods || [];
+  const ITP_EN = { hold: 'Hold (H)', witness: 'Witness (W)', review: 'Review (R)' };
+  const s2 = IN.length || x.hypotheses, s3 = WP.length || x.optional || M.length || x.methNotes, s4 = DI.length || IT.length;
+  const sig = (role, who) => ({ stack: [{ text: role.toUpperCase(), bold: true, color: PDF_G, fontSize: 8.5 }, { text: 'Name: ' + (who || '_____________________'), fontSize: 9, margin: [0, 10, 0, 0] }, { text: 'Signature / date:', fontSize: 9, margin: [0, 10, 0, 36] }], margin: [6, 6, 6, 6] });
+  const phRows = []; for (let i = 0; i < photos.length; i += 2) phRows.push([0, 1].map(j => photos[i + j] ? { stack: [{ image: photos[i + j].img, fit: [245, 190], alignment: 'center' }, { text: 'Photo ' + (i + j + 1) + (photos[i + j].desc ? ' — ' + photos[i + j].desc : ''), fontSize: 8, italics: true, color: PDF_MUT, alignment: 'center', margin: [0, 4, 0, 0] }], margin: [4, 6, 4, 6] } : ''));
+  return {
+    pageSize: 'A4', pageMargins: [40, 40, 40, 50], info: { title: 'Technical Report ' + (x.ref || ''), author: INSP_CO }, defaultStyle: { fontSize: 10, color: PDF_TX },
+    footer: (cur, cnt) => ({ margin: [40, 18, 40, 0], columns: [{ text: [INSP_CO, ref].filter(Boolean).join('  ·  '), fontSize: 7.5, color: PDF_MUT }, { text: cur + ' / ' + cnt, alignment: 'right', fontSize: 7.5, color: PDF_MUT }] }),
+    content: [
+      band, kicker(),
+      { text: eqLabelEn(x) + ' — Technical Report', fontSize: 24, bold: true, color: PDF_TX },
+      { text: [x.client, x.plant].filter(Boolean).join(' · '), fontSize: 13, color: PDF_G, margin: [0, 4, 0, 0] },
+      cover ? { image: cover.img, fit: [515, 230], alignment: 'center', margin: [0, 16, 0, 4] } : '',
+      cover && cover.desc ? { text: cover.desc, italics: true, fontSize: 8, color: PDF_MUT, alignment: 'center' } : '',
+      details, x.objective ? box('SERVICE OBJECTIVE', x.objective) : '',
+      s2 ? [kicker(true), h2('Reported inputs & damage assessment'),
+        IN.length ? [h3('Reported inputs'), table(['#', 'Component', 'Material', 'Diameter / thickness', 'Visible indication', 'Service history'], IN.map((r, i) => [i + 1, r.component, r.material, r.dim, r.indication, r.history]), [16, '*', '*', '*', '*', '*'])] : '',
+        x.hypotheses ? [h3('Damage hypotheses'), para(x.hypotheses)] : ''] : '',
+      s3 ? [kicker(s2 ? 'gap' : true), h2('Scope of work & methodology'),
+        WP.length ? [h3('Scope work packages'), table(['WP', 'Work package', 'Description'], WP.map((w, i) => ['WP' + String(i + 1).padStart(2, '0'), w.title, w.desc]), [36, 150, '*'])] : '',
+        x.optional ? [h3('Optional services'), para(x.optional)] : '',
+        M.length || x.methNotes ? [h3('Inspection methodology'), M.length ? { text: [{ text: 'Methods: ', bold: true }, M.join(' · ')], fontSize: 9.5, margin: [0, 0, 0, 6] } : '', x.methNotes ? para(x.methNotes) : ''] : ''] : '',
+      s4 ? [kicker(s2 || s3 ? 'gap' : true), h2('Disposition & inspection test plan'),
+        DI.length ? [h3('Disposition'), table(['#', 'Finding / condition', 'Disposition / action'], DI.map((d, i) => [i + 1, d.finding, d.action]), [16, '*', '*'])] : '',
+        IT.length ? [h3('Inspection test plan (ITP)'), table(['#', 'Inspection point', 'Type'], IT.map((r, i) => [i + 1, r.point, ITP_EN[r.type] || r.type]), [16, '*', 90]),
+          { text: 'H = hold point (work stops until released) · W = witness point · R = document review.', fontSize: 8, color: PDF_MUT, margin: [0, 6, 0, 0] }] : ''] : '',
+      photos.length ? [kicker(true), h2('Photo record'), { table: { widths: ['*', '*'], body: phRows }, layout: { hLineWidth: () => 0, vLineWidth: () => 0 } }] : '',
+      { stack: [h3('Report authorization'), { table: { widths: ['*', '*', '*'], body: [[sig('Prepared by', x.createdByName), sig('Reviewed by', reviewed), sig('Approved by', approved)]] }, layout: grid }], unbreakable: true, margin: [0, 10, 0, 0] }
+    ]
+  };
+}
+
 /* ===== log.js ===== */
 // Phase 9: edit history (report / offer pages) + admin Activity log (#/log)
 const LOG_ENT = ['report', 'offer', 'opportunity', 'library', 'user'];
@@ -1325,6 +1428,7 @@ function renderNotifs() {
     if (of) { title = t('newOffer'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/offer/' + n.refId; }
     if (n.type === 'offres') { title = t(n.body === 'approved' ? 'offerApproved' : 'offerRejected'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'repedit') { title = t('repEdited'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
+    if (n.type === 'trout') { title = t('trOutReady'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
     if (n.type === 'offout') { title = t('outReady'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'reqrep') { title = t('newReqRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/hub'; }
     if (n.type === 'reqdone') { title = t('reqDone'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
