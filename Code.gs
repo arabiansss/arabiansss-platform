@@ -69,6 +69,8 @@ const nameTaken = (name, exceptPhone) => all('Users').some(u => normName(u.name)
 
 // ---- sheet helpers (row objects) ----
 function all(n) { const v = ss().getSheetByName(n).getDataRange().getValues(), h = v.shift(); return v.map((r, i) => { const o = { _row: i + 2 }; h.forEach((k, j) => o[k] = r[j]); return o; }); }
+// phones may lose their leading 0 if a cell was ever formatted as a number (and refId can come back as a Number)
+const samePhone = (a, b) => String(a).trim().replace(/^0+/, '') === String(b).trim().replace(/^0+/, '');
 function find(n, k, val) { return all(n).filter(o => String(o[k]) === String(val))[0]; }
 function add(n, o) { ss().getSheetByName(n).appendRow(SCHEMA[n].map(k => o[k] === undefined ? '' : o[k])); }
 function set(n, row, patch) { const h = SCHEMA[n]; Object.keys(patch).forEach(k => ss().getSheetByName(n).getRange(row, h.indexOf(k) + 1).setValue(patch[k])); }
@@ -293,9 +295,9 @@ function route(d) {
   }
   if (d.action === 'decideUser') {
     if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
-    const u = find('Users', 'phone', d.phone); if (!u) return { ok: false, error: 'notfound' };
+    const u = all('Users').filter(x => samePhone(x.phone, d.phone))[0]; if (!u) return { ok: false, error: 'notfound' };
     set('Users', u._row, { status: d.approve ? 'approved' : 'rejected', approvedAt: now() });
-    all('Notifications').filter(n => n.type === 'registration' && n.refId === d.phone).forEach(n => set('Notifications', n._row, { status: d.approve ? 'approved' : 'rejected' }));
+    all('Notifications').filter(n => n.type === 'registration' && samePhone(n.refId, d.phone)).forEach(n => set('Notifications', n._row, { status: d.approve ? 'approved' : 'rejected' }));
     return { ok: true };
   }
   return { ok: false, error: 'unknown' };

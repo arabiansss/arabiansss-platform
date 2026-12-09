@@ -815,7 +815,9 @@ function renderNotifs() {
   p.querySelectorAll('[data-go]').forEach(el => el.onclick = () => { const g = el.dataset.go; if (location.hash === g) render(); else location.hash = g; });
   p.querySelectorAll('[data-d]').forEach(b => b.onclick = async e => {
     e.stopPropagation(); b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true);
-    await (b.dataset.l ? api('libDecide', { id: b.dataset.p, approve: b.dataset.d === '1' }) : api('decideUser', { phone: b.dataset.p, approve: b.dataset.d === '1' })); await loadNotifs(); if (b.dataset.l && libraryOpen()) libLoad();
+    const r = await (b.dataset.l ? api('libDecide', { id: b.dataset.p, approve: b.dataset.d === '1' }) : api('decideUser', { phone: b.dataset.p, approve: b.dataset.d === '1' }));
+    if (!r.ok) { b.parentNode.querySelectorAll('button').forEach(x => x.disabled = false); return modal(WARN, t('notif'), t(r.error) || r.error); }
+    await loadNotifs(); if (b.dataset.l && libraryOpen()) libLoad();
   });
 }
 $('#bell').onclick = async () => {
