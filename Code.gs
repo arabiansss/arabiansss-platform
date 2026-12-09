@@ -72,8 +72,8 @@ function all(n) { const v = ss().getSheetByName(n).getDataRange().getValues(), h
 // phones may lose their leading 0 if a cell was ever formatted as a number (and refId can come back as a Number)
 // PHONE RULE: every phone value saved anywhere = digits only, max 11 (use oppPhone/cleanPhone for new fields too)
 const cleanPhone = v => String(v || '').replace(/\D/g, '').slice(0, 11), oppPhone = cleanPhone;
-const samePhone = (a, b) => String(a).trim().replace(/^0+/, '') === String(b).trim().replace(/^0+/, '');
-function find(n, k, val) { return all(n).filter(o => String(o[k]) === String(val))[0]; }
+const samePhone = (a, b) => { const x = String(a == null ? '' : a).trim().replace(/^0+/, ''), y = String(b == null ? '' : b).trim().replace(/^0+/, ''); return x !== '' && x === y; };
+function find(n, k, val) { const ph = /phone$/i.test(k); return all(n).filter(o => ph ? samePhone(o[k], val) : String(o[k]) === String(val))[0]; }
 function add(n, o) { ss().getSheetByName(n).appendRow(SCHEMA[n].map(k => o[k] === undefined ? '' : o[k])); }
 function set(n, row, patch) { const h = SCHEMA[n]; Object.keys(patch).forEach(k => ss().getSheetByName(n).getRange(row, h.indexOf(k) + 1).setValue(patch[k])); }
 function notify(o) { add('Notifications', Object.assign({ id: Utilities.getUuid(), status: '', createdAt: now(), readBy: '' }, o)); }
@@ -135,7 +135,7 @@ function route(d) {
   if (d.action === 'login') {
     const id = String(d.ident || d.phone || '').trim();
     const users = all('Users');   // single sheet read (was up to two)
-    let u = users.filter(x => String(x.phone) === id)[0];
+    let u = /^\d{6,11}$/.test(id) ? users.filter(x => samePhone(x.phone, id))[0] : null;   // phone login tolerates a lost leading 0 in the sheet
     if (!u) { const n = normName(id), m = users.filter(x => normName(x.name) === n); u = m.filter(x => x.status !== 'rejected')[0] || m[0]; }
     if (!u || u.passHash !== sha(d.passHash || '')) return { ok: false, error: 'bad' };
     if (u.status === 'pending') return { ok: false, error: 'pending' };
