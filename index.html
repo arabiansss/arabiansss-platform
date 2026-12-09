@@ -132,7 +132,7 @@ body.inner #logo{left:50%;right:auto;transform:translate(-50%,-50%)}
 #notifPanel{right:12px;left:auto;inset-inline-end:auto;direction:inherit}
 #drawer{right:0;left:auto;inset-inline-end:auto;border-radius:24px 0 0 24px}
 [dir=rtl] #drawer{animation-name:dIn}
-@media(max-width:480px){#lang{width:52px}}
+@media(max-width:480px){#lang{width:52px}body.inner #logo{left:56px;transform:translateY(-50%)}}
 
 /* ambient background */
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 88% -6%,color-mix(in srgb,var(--g) 17%,transparent),transparent 70%),radial-gradient(50% 36% at 4% 104%,color-mix(in srgb,var(--g) 11%,transparent),transparent 70%)}
@@ -304,6 +304,19 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .outf .filebtn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;cursor:pointer;margin:0}
 .outbtns{flex-wrap:wrap}.outbtns .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex:1;min-width:140px}
 .outbtns .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Phase 9: edit + history + activity log ===== */
+.vhead{display:flex;align-items:center;gap:8px;flex:none}.vhead .btn.sm{text-decoration:none}
+.warnline{color:#d9822b;margin:-4px 0 10px}
+.lgl{display:flex;flex-direction:column;gap:0}.card.lgl{padding:4px 16px}
+.lgi{padding:11px 0 11px 12px;border-bottom:1px solid var(--bd);border-inline-start:3px solid var(--bd);padding-inline-start:12px;margin:6px 0}
+.lgi:last-child{border-bottom:0}.lgi.a_create{border-inline-start-color:var(--g)}.lgi.a_update{border-inline-start-color:#3b82f6}.lgi.a_delete,.lgi.a_reject{border-inline-start-color:#e5484d}.lgi.a_approve{border-inline-start-color:var(--g2)}.lgi.a_output{border-inline-start-color:#a855f7}
+.lgt{font-size:.88rem}.lgt a{color:var(--g)}.lge{color:var(--mut)}.lgi small{color:var(--mut);font-size:.75rem}
+.lgi details{margin-top:6px;font-size:.8rem}.lgi summary{cursor:pointer;color:var(--mut)}
+.lgc{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;padding:5px 0;border-top:1px dashed var(--bd)}.lgc span{color:var(--mut)}
+.lgc del{color:#e5484d;text-decoration:line-through;overflow-wrap:anywhere}.lgc ins{color:var(--g);text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:480px){.lgc{grid-template-columns:1fr}}
+#lgF{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -327,6 +340,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

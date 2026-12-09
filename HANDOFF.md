@@ -122,3 +122,13 @@ Backend: Offers gained `outputId, outputUrl, libId, outputAt`; `setupSheets()` n
 Logos are not stored — they are picked each time a PDF is generated.
 Tested in headless browser (mocked API): popup, PDF generation (3 pages, ~140 KB), upload payload; PDF rendered and checked visually. Not tested against the live Sheet/Drive.
 **Next: #9** edit rules (same-department edit, admin edits all) + `EditLog`, final QA/permissions.
+
+## Done — Phase 9 ✅ (Edit rules + EditLog + QA)
+**Who can edit:** technical reports → `technical` + `admin` (`canEditReport`); offers → `financial` + `admin` (`canEditOffer`). Everyone else is read-only (server checks; the UI hides the Edit button using `canEdit` from `trGet`/`offGet`).
+**Report edit** `#/report/edit/<id>`: the form is prefilled (`trForm(x)`, `trEditLoad`); existing photos can be kept/removed (`keep:[{url,desc}]`) plus new uploads (max 8 total) → `trUpdate`; the creator is notified (`type:'repedit'`) when someone else edits.
+**Offer edit** `#/offer/edit/<id>` (`ofFormLoad(reportId, editId)`) → `offUpdate`. A non-admin edit sends the offer back to **pending** (the user gets a warning first), old offer notifications are marked `superseded`, and admin is notified again. When admin edits an approved offer, it stays approved and `offerApproved()` runs again (Track Sheet). Existing PDF outputs stay until they are regenerated.
+**EditLog** sheet `(id, at, byPhone, byName, byRole, entity, entityId, label, action, changes)`. `logEdit()` stores a field diff `{field:[old,new]}` and skips no-op updates. Logged actions: trAdd/trUpdate, offAdd/offUpdate/offDecide/offOutput, libDecide/libDelete, oppAdd/oppUpdate/oppDelete, decideUser. TechReports and Offers gained `updatedBy, updatedByName, updatedAt`.
+**History:** report and offer pages show an **Edit history** box (`histLoad` → `logList{entity,id}`). **Admin Activity log** `#/log` (drawer tile) shows the latest 300 entries with entity filters (`logPage/logPaint`).
+**Header migration fix:** `setupSheets()` trims trailing empty header cells before comparing, so old sheets whose data rows were wider than the header (e.g. Offers v13→v14) now migrate.
+**QA:** on phones ≤480px the inner-page logo sits next to the back button instead of the center, so it never overlaps the header tools.
+Tested with a Node fake of Apps Script (25 checks, permissions included) plus a headless browser running the real Code.gs (edit report, fin edit → re-approval, history, activity log). Not tested against the live Sheet.

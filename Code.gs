@@ -16,10 +16,11 @@ const SCHEMA = {
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
-  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt'],
+  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
-    'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt'],
-  ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt']
+    'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'updatedBy', 'updatedByName', 'updatedAt'],
+  ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt'],
+  EditLog: ['id', 'at', 'byPhone', 'byName', 'byRole', 'entity', 'entityId', 'label', 'action', 'changes']
 };
 const LIB_TYPES = ['companies', 'technical', 'documents', 'hse', 'reports'];   // reports = offer PDFs (phase 8) + uploads
 // ---- Phase 5: Sales pipeline ----
@@ -44,6 +45,51 @@ function upsertOpportunity(src) {
   const stage = OPP_STAGES.includes(src.stage) ? src.stage : 'lead', id = Utilities.getUuid();
   add('Opportunities', Object.assign(rec, { id, stage, priority: autoPri(stage), priorityManual: '', lastContact: oppDay(src.lastContact), source: src.source || 'report', sourceRef: src.sourceRef || '', locked: 'yes', ownerPhone: src.ownerPhone || '', ownerName: src.ownerName || '', createdAt: now() }));
   return id;
+}
+
+// ---------- Phase 9: edit log + edit rules ----------
+// Every create / update / delete / decision is written to EditLog (who, when, what changed: {field: [old, new]}).
+const LOG_SKIP = ['updatedAt', 'updatedBy', 'updatedByName', '_row'];
+function logEdit(me, entity, entityId, label, action, before, after) {
+  const ch = {};
+  if (before && after) Object.keys(after).forEach(k => { if (LOG_SKIP.indexOf(k) >= 0) return; const a = String(before[k] === undefined || before[k] === null ? '' : before[k]), b = String(after[k] === undefined || after[k] === null ? '' : after[k]); if (a !== b) ch[k] = [a.slice(0, 300), b.slice(0, 300)]; });
+  if (action === 'update' && before && after && !Object.keys(ch).length) return;   // nothing really changed
+  add('EditLog', { id: Utilities.getUuid(), at: now(), byPhone: me.phone, byName: me.name, byRole: me.role, entity, entityId, label: String(label || '').slice(0, 160), action, changes: Object.keys(ch).length ? JSON.stringify(ch).slice(0, 20000) : '' });
+}
+// edit rule: same department edits its own documents, admin edits everything
+const canEditReport = me => me.role === 'technical' || me.role === 'admin';
+const canEditOffer = me => me.role === 'financial' || me.role === 'admin';
+const txt = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
+
+// technical report fields from the form (shared by trAdd / trUpdate); photos handled by the caller
+function trFields(d) {
+  const rows = (arr, keys) => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => { const o = {}; keys.forEach(k => o[k] = txt(r && r[k], 200)); return o; }).filter(o => keys.some(k => o[k] && !(k === 'type')));
+  const client = txt(d.client, 120), objective = txt(d.objective, 3000);
+  if (!client || !objective || !TR_EQ.includes(d.equipType)) return null;
+  return { ref: txt(d.ref, 60), rev: txt(d.rev, 10), client, plant: txt(d.plant, 120), date: oppDay(d.date), status: TR_STATUS.includes(d.status) ? d.status : 'draft', equipType: d.equipType, equipOther: txt(d.equipOther, 100),
+    objective, inputs: JSON.stringify(rows(d.inputs, ['component', 'material', 'dim', 'indication', 'history'])), hypotheses: txt(d.hypotheses, 3000), wps: JSON.stringify(rows(d.wps, ['title', 'desc'])), optional: txt(d.optional, 2000),
+    methods: JSON.stringify((Array.isArray(d.methods) ? d.methods : []).filter(m => ['VT', 'MT', 'UT'].includes(m))), methNotes: txt(d.methNotes, 1000),
+    disp: JSON.stringify(rows(d.disp, ['finding', 'action'])), itp: JSON.stringify(rows(d.itp, ['point', 'type'])) };
+}
+// commercial offer fields from the form (shared by offAdd / offUpdate); returns { error } or the fields
+function offFields(d) {
+  const money = v => { const n = Math.round(Number(String(v === undefined || v === null ? '' : v).replace(/[^\d.]/g, '')) * 100) / 100; return isFinite(n) && n > 0 ? n : 0; };
+  const items = arr => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => ({ desc: txt(r && r.desc, 400), basis: txt(r && r.basis, 20) || 'LS', price: money(r && r.price) })).filter(r => r.desc);
+  const kv = arr => (Array.isArray(arr) ? arr : []).slice(0, 12).map(r => ({ k: txt(r && r.k, 60), v: txt(r && r.v, 120) })).filter(r => r.k && r.v);
+  const preparedFor = txt(d.preparedFor, 160), title = txt(d.title, 160), A = items(d.itemsA), B = items(d.itemsB);
+  if (!preparedFor || !title || !(A.length || B.length)) return { error: 'offNeed' };
+  const sum = (arr, manual) => arr.some(r => r.price) ? arr.reduce((t, r) => t + r.price, 0) : money(manual);
+  const subA = A.length ? sum(A, d.subA) : 0, subB = B.length ? sum(B, d.subB) : 0;
+  if (!(subA + subB)) return { error: 'offPrice' };
+  const T = d.terms || {}, C = d.clauses || {}, G = d.signs || {}, BK = d.banks || {};
+  return { ref: txt(d.ref, 60), rev: txt(d.rev, 10), date: oppDay(d.date), docStatus: txt(d.docStatus, 80),
+    preparedFor, attention: txt(d.attention, 120), title, subtitle: txt(d.subtitle, 200), inspCo: txt(d.inspCo, 160), repairCo: txt(d.repairCo, 160),
+    currency: ['EGP', 'SAR', 'USD', 'EUR', 'AED'].includes(d.currency) ? d.currency : 'EGP', vat: d.vat === 'incl' ? 'incl' : 'excl', basis: txt(d.basis, 300), summary: txt(d.summary, 3000),
+    itemsA: JSON.stringify(A), itemsB: JSON.stringify(B), subA, subB, total: subA + subB,
+    banks: JSON.stringify({ insp: kv(BK.insp), repair: kv(BK.repair) }),
+    terms: JSON.stringify({ validity: txt(T.validity, 120), payment: txt(T.payment, 400), mobilization: txt(T.mobilization, 120), execution: txt(T.execution, 120) }),
+    clauses: JSON.stringify({ scope: txt(C.scope, 2000), authorization: txt(C.authorization, 2000), provisions: txt(C.provisions, 2000), exclusions: txt(C.exclusions, 2000), deliverables: txt(C.deliverables, 2000) }),
+    signs: JSON.stringify({ insp: txt(G.insp, 120), repair: txt(G.repair, 120) }) };
 }
 // approved offer -> Track Sheet: moves the report's row (or a new offer row) to stage "proposal"
 function offerApproved(o, me) {
@@ -70,6 +116,7 @@ function setupSheets() {
     if (!sh.getLastRow()) { sh.appendRow(SCHEMA[n]); sh.setFrozenRows(1); }
     else {   // new columns added to SCHEMA later (e.g. Offers output columns): extend the header row, never reorder existing data
       const cur = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+      while (cur.length && cur[cur.length - 1] === '') cur.pop();   // data rows may already be wider than the old header
       if (cur.length < SCHEMA[n].length && cur.every((h, i) => h === SCHEMA[n][i])) sh.getRange(1, 1, 1, SCHEMA[n].length).setValues([SCHEMA[n]]);
     }
   });
@@ -240,6 +287,7 @@ function route(d) {
     const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
     const st = d.approve ? 'approved' : 'rejected';
     set('Library', it._row, { status: st, approvedBy: me.phone, approvedAt: now() });
+    logEdit(me, 'library', it.id, it.name, st === 'approved' ? 'approve' : 'reject');
     all('Notifications').filter(n => n.type === 'library' && n.refId === d.id).forEach(n => set('Notifications', n._row, { status: st }));
     if (String(it.addedBy) !== String(me.phone)) notify({ toPhone: it.addedBy, type: 'libres', title: it.name, body: st + '|' + it.type, refId: it.id });
     return { ok: true };
@@ -249,6 +297,7 @@ function route(d) {
     if (me.role !== 'admin' && !(String(it.addedBy) === String(me.phone) && it.status !== 'approved')) return { ok: false, error: 'forbidden' };
     try { DriveApp.getFileById(it.fileId).setTrashed(true); } catch (x) {}
     ss().getSheetByName('Library').deleteRow(it._row);
+    logEdit(me, 'library', it.id, it.name, 'delete');
     return { ok: true };
   }
   // ---- Phase 5: Sales (opportunities) ----
@@ -258,28 +307,38 @@ function route(d) {
   if (d.action === 'trGet') {
     const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
     const J = s => { try { return JSON.parse(s || '[]'); } catch (e) { return []; } };
-    return { ok: true, item: Object.assign({}, r, { inputs: J(r.inputs), wps: J(r.wps), methods: J(r.methods), disp: J(r.disp), itp: J(r.itp), photos: J(r.photos) }) };
+    return { ok: true, item: Object.assign({}, r, { inputs: J(r.inputs), wps: J(r.wps), methods: J(r.methods), disp: J(r.disp), itp: J(r.itp), photos: J(r.photos), canEdit: canEditReport(me) }) };
   }
   if (d.action === 'trAdd') {
-    if (me.role !== 'technical' && me.role !== 'admin') return { ok: false, error: 'forbidden' };
-    const tx = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
-    const rows = (arr, keys) => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => { const o = {}; keys.forEach(k => o[k] = tx(r && r[k], 200)); return o; }).filter(o => keys.some(k => o[k] && !(k === 'type')));
-    const client = tx(d.client, 120), objective = tx(d.objective, 3000);
-    if (!client || !objective || !TR_EQ.includes(d.equipType)) return { ok: false, error: 'req' };
+    if (!canEditReport(me)) return { ok: false, error: 'forbidden' };
+    const F = trFields(d); if (!F) return { ok: false, error: 'req' };
     const id = Utilities.getUuid(), photos = [];
-    try { (Array.isArray(d.photos) ? d.photos : []).slice(0, 8).forEach((p, i) => { if (p && p.data) photos.push({ url: saveImage(p.data, 'report_' + id + '_' + (i + 1) + '.jpg').url, desc: tx(p.desc, 200) }); }); }
+    try { (Array.isArray(d.photos) ? d.photos : []).slice(0, 8).forEach((p, i) => { if (p && p.data) photos.push({ url: saveImage(p.data, 'report_' + id + '_' + (i + 1) + '.jpg').url, desc: txt(p.desc, 200) }); }); }
     catch (e) { return { ok: false, error: 'photoBig' }; }
-    const rec = { id, ref: tx(d.ref, 60), rev: tx(d.rev, 10), client, plant: tx(d.plant, 120), date: oppDay(d.date), status: TR_STATUS.includes(d.status) ? d.status : 'draft', equipType: d.equipType, equipOther: tx(d.equipOther, 100),
-      objective, inputs: JSON.stringify(rows(d.inputs, ['component', 'material', 'dim', 'indication', 'history'])), hypotheses: tx(d.hypotheses, 3000), wps: JSON.stringify(rows(d.wps, ['title', 'desc'])), optional: tx(d.optional, 2000),
-      methods: JSON.stringify((Array.isArray(d.methods) ? d.methods : []).filter(m => ['VT', 'MT', 'UT'].includes(m))), methNotes: tx(d.methNotes, 1000),
-      disp: JSON.stringify(rows(d.disp, ['finding', 'action'])), itp: JSON.stringify(rows(d.itp, ['point', 'type'])), photos: JSON.stringify(photos), createdBy: me.phone, createdByName: me.name, createdAt: now() };
+    const rec = Object.assign({ id }, F, { photos: JSON.stringify(photos), createdBy: me.phone, createdByName: me.name, createdAt: now() }), client = F.client;
     add('TechReports', rec);
+    logEdit(me, 'report', id, client + (rec.ref ? ' — ' + rec.ref : ''), 'create');
     notify({ toRole: 'all', type: 'report', title: client + (rec.ref ? ' — ' + rec.ref : ''), body: me.name, refId: id });
     const rq = d.reqId ? find('ReportRequests', 'id', d.reqId) : null;   // report made for a financial request -> close it and tell the requester
     if (rq && rq.status === 'open') { set('ReportRequests', rq._row, { status: 'done', reportId: id }); notify({ toPhone: rq.createdBy, type: 'reqdone', title: client + (rec.ref ? ' — ' + rec.ref : ''), body: me.name, refId: id }); }
     // feeds the Track Sheet (locked row, stage = lead); owner left empty so only admin edits it fully, sales edit contact/stage/notes only if they own it
     upsertOpportunity({ source: 'report', sourceRef: id, company: client, service: d.equipType === 'other' ? rec.equipOther : d.equipType, notes: 'Technical report ' + rec.ref, ownerName: me.name });
     return { ok: true, id };
+  }
+  if (d.action === 'trUpdate') {    // technical (same department) or admin; every change logged
+    if (!canEditReport(me)) return { ok: false, error: 'forbidden' };
+    const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
+    const F = trFields(d); if (!F) return { ok: false, error: 'req' };
+    let old = []; try { old = JSON.parse(r.photos || '[]'); } catch (e) {}
+    const keep = (Array.isArray(d.keep) ? d.keep : []).map(k => { const o = old.filter(p => p.url === (k && k.url))[0]; return o ? { url: o.url, desc: txt(k.desc, 200) } : null; }).filter(Boolean);
+    const photos = keep.slice(0, 8);
+    try { (Array.isArray(d.photos) ? d.photos : []).forEach((p, i) => { if (p && p.data && photos.length < 8) photos.push({ url: saveImage(p.data, 'report_' + r.id + '_e' + Date.now() + '_' + (i + 1) + '.jpg').url, desc: txt(p.desc, 200) }); }); }
+    catch (e) { return { ok: false, error: 'photoBig' }; }
+    const patch = Object.assign({}, F, { photos: JSON.stringify(photos), updatedBy: me.phone, updatedByName: me.name, updatedAt: now() });
+    logEdit(me, 'report', r.id, F.client + (F.ref ? ' — ' + F.ref : ''), 'update', r, patch);
+    set('TechReports', r._row, patch);
+    if (String(r.createdBy) !== String(me.phone)) notify({ toPhone: r.createdBy, type: 'repedit', title: F.client + (F.ref ? ' — ' + F.ref : ''), body: me.name, refId: r.id });
+    return { ok: true, id: r.id };
   }
   // ---------- Phase 7: financial — commercial offers + technical report requests ----------
   const isFin = me.role === 'financial' || me.role === 'admin';
@@ -291,7 +350,7 @@ function route(d) {
     if (!isFin) return { ok: false, error: 'forbidden' };
     const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
     const J = (s, def) => { try { return JSON.parse(s || ''); } catch (e) { return def; } };
-    return { ok: true, item: Object.assign({}, o, { itemsA: J(o.itemsA, []), itemsB: J(o.itemsB, []), banks: J(o.banks, {}), terms: J(o.terms, {}), clauses: J(o.clauses, {}), signs: J(o.signs, {}), subA: Number(o.subA) || 0, subB: Number(o.subB) || 0, total: Number(o.total) || 0, canDecide: me.role === 'admin' && o.status === 'pending', canOutput: o.status === 'approved' }) };
+    return { ok: true, item: Object.assign({}, o, { itemsA: J(o.itemsA, []), itemsB: J(o.itemsB, []), banks: J(o.banks, {}), terms: J(o.terms, {}), clauses: J(o.clauses, {}), signs: J(o.signs, {}), subA: Number(o.subA) || 0, subB: Number(o.subB) || 0, total: Number(o.total) || 0, canDecide: me.role === 'admin' && o.status === 'pending', canOutput: o.status === 'approved', canEdit: canEditOffer(me) }) };
   }
   if (d.action === 'offDefaults') { // last offer's company/bank/terms/clauses/signatures to prefill a new one (bank details never live in the public repo)
     if (!isFin) return { ok: false, error: 'forbidden' };
@@ -302,30 +361,27 @@ function route(d) {
   }
   if (d.action === 'offAdd') {
     if (!isFin) return { ok: false, error: 'forbidden' };
-    const tx = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
-    const money = v => { const n = Math.round(Number(String(v === undefined || v === null ? '' : v).replace(/[^\d.]/g, '')) * 100) / 100; return isFinite(n) && n > 0 ? n : 0; };
-    const items = arr => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => ({ desc: tx(r && r.desc, 400), basis: tx(r && r.basis, 20) || 'LS', price: money(r && r.price) })).filter(r => r.desc);
-    const kv = arr => (Array.isArray(arr) ? arr : []).slice(0, 12).map(r => ({ k: tx(r && r.k, 60), v: tx(r && r.v, 120) })).filter(r => r.k && r.v);
-    const preparedFor = tx(d.preparedFor, 160), title = tx(d.title, 160);
-    const A = items(d.itemsA), B = items(d.itemsB);
-    if (!preparedFor || !title || !(A.length || B.length)) return { ok: false, error: 'offNeed' };
-    const sum = (arr, manual) => arr.some(r => r.price) ? arr.reduce((t, r) => t + r.price, 0) : money(manual);
-    const subA = A.length ? sum(A, d.subA) : 0, subB = B.length ? sum(B, d.subB) : 0;
-    if (!(subA + subB)) return { ok: false, error: 'offPrice' };
+    const F = offFields(d); if (F.error) return { ok: false, error: F.error };
     const rep = d.reportId ? find('TechReports', 'id', d.reportId) : null;
-    const adm = me.role === 'admin', id = Utilities.getUuid(), T = d.terms || {}, C = d.clauses || {}, G = d.signs || {}, BK = d.banks || {};
-    add('Offers', { id, reportId: rep ? rep.id : '', ref: tx(d.ref, 60), rev: tx(d.rev, 10), date: oppDay(d.date), docStatus: tx(d.docStatus, 80), status: adm ? 'approved' : 'pending',
-      preparedFor, attention: tx(d.attention, 120), title, subtitle: tx(d.subtitle, 200), inspCo: tx(d.inspCo, 160), repairCo: tx(d.repairCo, 160),
-      currency: ['EGP', 'SAR', 'USD', 'EUR', 'AED'].includes(d.currency) ? d.currency : 'EGP', vat: d.vat === 'incl' ? 'incl' : 'excl', basis: tx(d.basis, 300), summary: tx(d.summary, 3000),
-      itemsA: JSON.stringify(A), itemsB: JSON.stringify(B), subA, subB, total: subA + subB,
-      banks: JSON.stringify({ insp: kv(BK.insp), repair: kv(BK.repair) }),
-      terms: JSON.stringify({ validity: tx(T.validity, 120), payment: tx(T.payment, 400), mobilization: tx(T.mobilization, 120), execution: tx(T.execution, 120) }),
-      clauses: JSON.stringify({ scope: tx(C.scope, 2000), authorization: tx(C.authorization, 2000), provisions: tx(C.provisions, 2000), exclusions: tx(C.exclusions, 2000), deliverables: tx(C.deliverables, 2000) }),
-      signs: JSON.stringify({ insp: tx(G.insp, 120), repair: tx(G.repair, 120) }),
-      createdBy: me.phone, createdByName: me.name, createdAt: now(), decidedBy: adm ? me.phone : '', decidedAt: adm ? now() : '' });
+    const adm = me.role === 'admin', id = Utilities.getUuid();
+    add('Offers', Object.assign({ id, reportId: rep ? rep.id : '', status: adm ? 'approved' : 'pending' }, F, { createdBy: me.phone, createdByName: me.name, createdAt: now(), decidedBy: adm ? me.phone : '', decidedAt: adm ? now() : '' }));
+    logEdit(me, 'offer', id, F.preparedFor + ' — ' + F.title, 'create');
     if (adm) offerApproved(find('Offers', 'id', id), me);
-    else notify({ toRole: 'admin', type: 'offer', title: preparedFor + ' — ' + title, body: me.name, refId: id, status: 'pending' });
+    else notify({ toRole: 'admin', type: 'offer', title: F.preparedFor + ' — ' + F.title, body: me.name, refId: id, status: 'pending' });
     return { ok: true, id, status: adm ? 'approved' : 'pending' };
+  }
+  if (d.action === 'offUpdate') {   // financial (same department) or admin. A non-admin edit sends the offer back to the admin for approval.
+    if (!canEditOffer(me)) return { ok: false, error: 'forbidden' };
+    const o = find('Offers', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    const F = offFields(d); if (F.error) return { ok: false, error: F.error };
+    const adm = me.role === 'admin', patch = Object.assign({}, F, { updatedBy: me.phone, updatedByName: me.name, updatedAt: now() });
+    if (!adm && o.status !== 'pending') Object.assign(patch, { status: 'pending', decidedBy: '', decidedAt: '' });
+    logEdit(me, 'offer', o.id, F.preparedFor + ' — ' + F.title, 'update', o, patch);
+    set('Offers', o._row, patch);
+    if (!adm) { all('Notifications').filter(n => n.type === 'offer' && n.refId === o.id && n.status === 'pending').forEach(n => set('Notifications', n._row, { status: 'superseded' }));
+      notify({ toRole: 'admin', type: 'offer', title: F.preparedFor + ' — ' + F.title, body: me.name, refId: o.id, status: 'pending' }); }
+    else if (o.status === 'approved') offerApproved(find('Offers', 'id', o.id), me);
+    return { ok: true, id: o.id, status: patch.status || o.status };
   }
   if (d.action === 'offDecide') {
     if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
@@ -333,6 +389,7 @@ function route(d) {
     if (o.status !== 'pending') return { ok: true, status: o.status };
     const st = d.approve ? 'approved' : 'rejected';
     set('Offers', o._row, { status: st, decidedBy: me.phone, decidedAt: now() });
+    logEdit(me, 'offer', o.id, o.preparedFor + ' — ' + o.title, st === 'approved' ? 'approve' : 'reject');
     all('Notifications').filter(n => n.type === 'offer' && n.refId === o.id).forEach(n => set('Notifications', n._row, { status: st }));
     notify({ toPhone: o.createdBy, type: 'offres', title: o.preparedFor + ' — ' + o.title, body: st, refId: o.id });
     if (st === 'approved') offerApproved(o, me);
@@ -350,6 +407,7 @@ function route(d) {
     const libId = Utilities.getUuid();
     add('Library', { id: libId, type: 'reports', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
     set('Offers', find('Offers', 'id', o.id)._row, { outputId: f.id, outputUrl: f.url, libId, outputAt: now() });
+    logEdit(me, 'offer', o.id, o.preparedFor + ' — ' + o.title, 'output');
     if (String(o.createdBy) !== String(me.phone)) notify({ toPhone: o.createdBy, type: 'offout', title: o.preparedFor + ' — ' + o.title, body: me.name, refId: o.id });
     return { ok: true, url: f.url, libId };
   }
@@ -382,6 +440,7 @@ function route(d) {
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : 'lead', man = OPP_PRI.includes(d.priority);
     const id = Utilities.getUuid();
     add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppPhone(d.phone), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now() });
+    logEdit(me, 'opportunity', id, company, 'create');
     return { ok: true, id };
   }
   if (d.action === 'oppUpdate') {
@@ -397,21 +456,32 @@ function route(d) {
     if (d.priority === 'auto') { patch.priority = autoPri(stage); patch.priorityManual = ''; }
     else if (OPP_PRI.includes(d.priority)) { patch.priority = d.priority; patch.priorityManual = 'yes'; }
     else if (o.priorityManual !== 'yes') patch.priority = autoPri(stage);
-    patch.updatedAt = now(); set('Opportunities', o._row, patch);
+    patch.updatedAt = now(); logEdit(me, 'opportunity', o.id, patch.company || o.company, 'update', o, patch); set('Opportunities', o._row, patch);
     return { ok: true };
   }
   if (d.action === 'oppDelete') {
     const o = find('Opportunities', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
     const adm = me.role === 'admin', own = me.role === 'sales' && String(o.ownerPhone) === String(me.phone) && o.locked !== 'yes';
     if (!adm && !own) return { ok: false, error: 'forbidden' };
-    ss().getSheetByName('Opportunities').deleteRow(o._row); return { ok: true };
+    logEdit(me, 'opportunity', o.id, o.company, 'delete'); ss().getSheetByName('Opportunities').deleteRow(o._row); return { ok: true };
   }
   if (d.action === 'decideUser') {
     if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
     const u = all('Users').filter(x => samePhone(x.phone, d.phone))[0]; if (!u) return { ok: false, error: 'notfound' };
     set('Users', u._row, { status: d.approve ? 'approved' : 'rejected', approvedAt: now() });
+    logEdit(me, 'user', String(u.phone), u.name + ' (' + u.role + ')', d.approve ? 'approve' : 'reject');
     all('Notifications').filter(n => n.type === 'registration' && samePhone(n.refId, d.phone)).forEach(n => set('Notifications', n._row, { status: d.approve ? 'approved' : 'rejected' }));
     return { ok: true };
+  }
+  if (d.action === 'logList') {     // admin: whole log (latest 300, optional entity filter); others: history of one report/offer they can open
+    const one = d.entity && d.entityId;
+    if (!one && me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    if (one && d.entity === 'offer' && !isFin) return { ok: false, error: 'forbidden' };
+    if (one && ['report', 'offer'].indexOf(d.entity) < 0 && me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    const items = all('EditLog').filter(x => one ? x.entity === d.entity && String(x.entityId) === String(d.entityId) : (!d.entity || x.entity === d.entity))
+      .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 300)
+      .map(x => { let ch = null; try { ch = x.changes ? JSON.parse(x.changes) : null; } catch (e) {} return { at: x.at, byName: x.byName, byRole: x.byRole, entity: x.entity, entityId: x.entityId, label: x.label, action: x.action, changes: ch }; });
+    return { ok: true, items };
   }
   return { ok: false, error: 'unknown' };
 }

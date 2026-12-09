@@ -14,6 +14,7 @@ window.I18N = {
   newReq:'New account request',pending:'Your account is awaiting approval.',rej:'Your request was rejected.',bad:'Wrong phone or password.',
   req:'Please fill all fields.',noApi:'API URL is not configured (js/config.js).',net:'Network error.',exists:'This phone is already registered.',
   library:'Library',account:'My Account',messages:'Messaging Center',changePhoto:'Change photo',save:'Save',cancel:'Cancel',dragHint:'Drag to reposition, use the slider to zoom',saved:'Saved',oldPass:'Current password',newPass:'New password (leave empty to keep)',badOld:'Current password is incorrect.',profile:'Profile',uploading:'Uploading…',soonPage:'This section is coming in a later phase.',phoneId:'Phone (ID) — cannot be changed',menu:'Menu',
+  edit:'Edit',saveChanges:'Save changes',trEdit:'Edit technical report',ofEdit:'Edit commercial offer',ofResubmit:'Save & send for approval',ofEditReapprove:'Saving your changes sends this offer back to the admin for approval.',lastEdit:'Last edited',history:'Edit history',fieldsChanged:'field(s) changed',activity:'Activity log',activitySub:'Every create, edit, approval and delete',logEmpty:'No activity yet.',act_create:'Created',act_update:'Edited',act_delete:'Deleted',act_approve:'Approved',act_reject:'Rejected',act_output:'PDF created',ent_report:'Report',ent_offer:'Offer',ent_opportunity:'Opportunity',ent_library:'Library',ent_user:'Account',repEdited:'Your report was edited',superseded:'Replaced by a newer version',
   outH:'Outputs',outCreate:'Create outputs (PDF)',outRecreate:'Re-create PDF',outOpen:'Open PDF',outHint:'Set each company\'s role and logo. The PDF is saved to Drive and to Library › Reports.',outNoLogo:'No logo',outRole:'Role',outLogo:'Logo',outPhoto:'Cover photo (optional)',outNoPhoto:'No photo',outCaption:'Photo caption',outPickPhoto:'Choose photo',outGen:'Generate PDF',outFail:'Could not create the PDF. Try again.',outDoneT:'PDF ready',outDoneB:'Saved to Drive and Library › Reports.',outRoleClient:'Prepared for',outRoleInsp:'Inspection company',outRoleRepair:'Repair organization',share:'Share',linkCopied:'Link copied',outReady:'Offer PDF ready',lib_reports:'Reports',
   ofSub:'Commercial offers',rqNew:'Request technical report',ofReports:'Reports',ofMine:'My offers',rqList:'Requests',ofHas:'Offer created',ofCreate:'Create offer',ofNoReports:'No technical reports yet. Ask the technical team for one.',ofBlank:'+ Offer without a report',ofEmpty:'No offers yet.',rqEmpty:'No requests yet.',rq_open:'Open',rq_done:'Report ready',rqCompany:'Company',rqWork:'Nature of work',rqNotes:'Notes',rqSentT:'Request sent',rqSentB:'The technical team has been notified.',rqOpen:'Requests from financial',rqBy:'By',rqStart:'Start report',ofNew:'New commercial offer',ofFrom:'Based on report',ofParties:'Parties',ofPrepFor:'Prepared for',ofAttn:'Department / attention',ofInspCo:'Inspection company',ofRepCo:'Repair organization (optional)',ofRepCoV:'Repair organization',ofDetailsH:'Offer details',ofTitle:'Offer title (asset / service)',ofSubtitle:'Subtitle',ofDocSt:'Document status',ofDocStDef:'For client commercial review',ofCur:'Currency',ofVat:'VAT',vat_excl:'excluding VAT',vat_incl:'including VAT',ofBasisH:'Commercial basis',ofSummary:'Executive summary',ofItemsA:'Inspection services',ofItemsB:'Repair services',ofDesc:'Description of services',ofBasis:'Basis',ofPrice:'Price',ofItem:'Item',ofDetails:'Details',ofSubManual:'Section lump sum (if items have no prices)',ofSubA:'Subtotal A — Inspection',ofSubB:'Subtotal B — Repair',ofGrand:'Grand total (A + B)',ofBankInsp:'Bank details — inspection company',ofBankRep:'Bank details — repair organization',bk_name:'Bank name',bk_branch:'Branch',bk_swift:'SWIFT code',bk_account:'Account number',bk_iban:'IBAN',ofTerms:'Commercial terms',ofValidity:'Offer validity',ofPayment:'Payment terms',ofMobil:'Mobilization lead time',ofExec:'Estimated execution period',ofClauses:'Scope basis & conditions',ofScope:'Included basis',ofAuth:'Repair authorization',ofProv:'Client provisions',ofExcl:'Exclusions / variations',ofDeliv:'Deliverables',ofSigns:'Authorized submission',ofSignInsp:'Inspection — name / title',ofSignRep:'Repair — name / title',ofSubmit:'Submit for approval',offNeed:'Prepared for, offer title and at least one item are required.',offPrice:'Enter prices (per item or section lump sum).',ofOkT:'Offer submitted',ofOkB:'The admin will review and approve it.',ofOkAdmT:'Offer saved',ofOkAdmB:'Approved automatically (admin).',of_pending:'Awaiting approval',of_approved:'Approved',of_rejected:'Rejected',offer:'Offer',newOffer:'New commercial offer',offerApproved:'Offer approved',offerRejected:'Offer rejected',newReqRep:'Technical report requested',reqDone:'Requested report is ready',
   hub:'My Hub',trNew:'New technical report',trSub:'Technical reports',trEmpty:'No reports yet.',trSearch:'Search client, ref, plant…',trClient:'Client',trPlant:'Plant / site',trRef:'Reference no.',trRev:'Rev',trDate:'Date',trStatus:'Status',stat_draft:'Draft',stat_review:'For review',stat_issued:'Issued',trObj:'Service objective',trEquip:'Equipment type',eq_piping:'Piping',eq_vessels:'Pressure vessels',eq_hx:'Heat exchangers',eq_psv:'PSVs',eq_other:'Other',trOther:'Specify equipment',trInputs:'Reported inputs',in_component:'Component',in_material:'Material',in_dim:'Diameter / thickness',in_ind:'Visible indication',in_hist:'Service history',trHyp:'Damage hypotheses',trWp:'Scope work packages',wp_title:'Work package',wp_desc:'Description',trOpt:'Optional services',trMeth:'Methodology',trMethNotes:'Methodology notes',trDisp:'Disposition',di_finding:'Finding / condition',di_action:'Disposition / action',trItp:'ITP points',itp_point:'Inspection point',itp_type:'Type',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'Photos',trAddPhoto:'Add photo',trPhotoDesc:'Photo description',trAddRow:'Add row',trSubmit:'Submit report',trNeed:'Client, equipment type and service objective are required.',photoBig:'A photo is too large.',newRep:'New technical report',trBy:'Prepared by',hi:'Hello',soon:'More modules are coming in the next phases.',logout:'Log out',loading:'Loading…',
@@ -39,6 +40,7 @@ window.I18N = {
   newReq:'طلب إنشاء حساب جديد',pending:'حسابك في انتظار الموافقة.',rej:'تم رفض طلبك.',bad:'رقم التليفون أو كلمة المرور غير صحيحة.',
   req:'من فضلك املأ كل الحقول.',noApi:'رابط الـ API غير مضبوط (js/config.js).',net:'خطأ في الاتصال.',exists:'رقم التليفون مسجل بالفعل.',
   library:'المكتبة',account:'حسابي',messages:'مركز الرسائل',changePhoto:'تغيير الصورة',save:'حفظ',cancel:'إلغاء',dragHint:'اسحب لتحريك الصورة واستخدم المقياس للتكبير',saved:'تم الحفظ',oldPass:'كلمة المرور الحالية',newPass:'كلمة مرور جديدة (اتركها فارغة للإبقاء)',badOld:'كلمة المرور الحالية غير صحيحة.',profile:'البيانات الشخصية',uploading:'جارٍ الرفع…',soonPage:'هذا القسم سيتوفر في مرحلة قادمة.',phoneId:'رقم التليفون (المعرّف) — لا يمكن تغييره',menu:'القائمة',
+  edit:'تعديل',saveChanges:'حفظ التعديلات',trEdit:'تعديل التقرير الفني',ofEdit:'تعديل العرض التجاري',ofResubmit:'حفظ وإرسال للاعتماد',ofEditReapprove:'حفظ التعديلات هيرجّع العرض للأدمن عشان يعتمده تاني.',lastEdit:'آخر تعديل',history:'سجل التعديلات',fieldsChanged:'حقل اتغير',activity:'سجل النشاط',activitySub:'كل إضافة وتعديل واعتماد وحذف',logEmpty:'لا يوجد نشاط بعد.',act_create:'إضافة',act_update:'تعديل',act_delete:'حذف',act_approve:'اعتماد',act_reject:'رفض',act_output:'إنشاء PDF',ent_report:'تقرير',ent_offer:'عرض',ent_opportunity:'فرصة',ent_library:'المكتبة',ent_user:'حساب',repEdited:'تم تعديل تقريرك',superseded:'استُبدل بنسخة أحدث',
   outH:'المخرجات',outCreate:'إنشاء المخرجات (PDF)',outRecreate:'إعادة إنشاء الـ PDF',outOpen:'فتح الـ PDF',outHint:'حدد دور ولوجو كل شركة. الملف هيتحفظ في Drive وفي المكتبة › التقارير.',outNoLogo:'بدون لوجو',outRole:'الدور',outLogo:'لوجو',outPhoto:'صورة الغلاف (اختياري)',outNoPhoto:'بدون صورة',outCaption:'وصف الصورة',outPickPhoto:'اختر صورة',outGen:'إنشاء PDF',outFail:'تعذر إنشاء الملف. حاول مرة أخرى.',outDoneT:'الملف جاهز',outDoneB:'اتحفظ في Drive وفي المكتبة › التقارير.',outRoleClient:'مقدم إلى',outRoleInsp:'شركة الفحص',outRoleRepair:'جهة الإصلاح',share:'مشاركة',linkCopied:'تم نسخ الرابط',outReady:'ملف العرض جاهز',lib_reports:'التقارير',
   ofSub:'العروض التجارية',rqNew:'طلب تقرير فني',ofReports:'التقارير',ofMine:'عروضي',rqList:'الطلبات',ofHas:'تم عمل عرض',ofCreate:'إنشاء عرض',ofNoReports:'لا توجد تقارير فنية بعد. اطلب تقريرًا من الفريق الفني.',ofBlank:'+ عرض بدون تقرير',ofEmpty:'لا توجد عروض بعد.',rqEmpty:'لا توجد طلبات بعد.',rq_open:'مفتوح',rq_done:'التقرير جاهز',rqCompany:'الشركة',rqWork:'طبيعة العمل',rqNotes:'ملاحظات',rqSentT:'تم إرسال الطلب',rqSentB:'تم إخطار الفريق الفني.',rqOpen:'طلبات من القسم المالي',rqBy:'بواسطة',rqStart:'ابدأ التقرير',ofNew:'عرض تجاري جديد',ofFrom:'بناءً على تقرير',ofParties:'الأطراف',ofPrepFor:'مقدم إلى',ofAttn:'القسم / عناية',ofInspCo:'شركة الفحص',ofRepCo:'جهة الإصلاح (اختياري)',ofRepCoV:'جهة الإصلاح',ofDetailsH:'بيانات العرض',ofTitle:'عنوان العرض (المعدة / الخدمة)',ofSubtitle:'عنوان فرعي',ofDocSt:'حالة المستند',ofDocStDef:'للمراجعة التجارية من العميل',ofCur:'العملة',ofVat:'الضريبة',vat_excl:'غير شامل الضريبة',vat_incl:'شامل الضريبة',ofBasisH:'الأساس التجاري',ofSummary:'ملخص تنفيذي',ofItemsA:'خدمات الفحص',ofItemsB:'خدمات الإصلاح',ofDesc:'وصف الخدمات',ofBasis:'الأساس',ofPrice:'السعر',ofItem:'البند',ofDetails:'التفاصيل',ofSubManual:'مبلغ إجمالي للقسم (لو البنود بدون أسعار)',ofSubA:'إجمالي A — الفحص',ofSubB:'إجمالي B — الإصلاح',ofGrand:'الإجمالي الكلي (A + B)',ofBankInsp:'بيانات البنك — شركة الفحص',ofBankRep:'بيانات البنك — جهة الإصلاح',bk_name:'اسم البنك',bk_branch:'الفرع',bk_swift:'كود SWIFT',bk_account:'رقم الحساب',bk_iban:'IBAN',ofTerms:'الشروط التجارية',ofValidity:'صلاحية العرض',ofPayment:'شروط الدفع',ofMobil:'مدة التجهيز',ofExec:'مدة التنفيذ المتوقعة',ofClauses:'أساس النطاق والشروط',ofScope:'النطاق المشمول',ofAuth:'تصريح الإصلاح',ofProv:'التزامات العميل',ofExcl:'الاستثناءات / التعديلات',ofDeliv:'المخرجات',ofSigns:'التوقيعات المعتمدة',ofSignInsp:'الفحص — الاسم / الوظيفة',ofSignRep:'الإصلاح — الاسم / الوظيفة',ofSubmit:'إرسال للاعتماد',offNeed:'مطلوب: مقدم إلى، عنوان العرض، وبند واحد على الأقل.',offPrice:'اكتب الأسعار (لكل بند أو مبلغ إجمالي للقسم).',ofOkT:'تم إرسال العرض',ofOkB:'الأدمن هيراجعه ويعتمده.',ofOkAdmT:'تم حفظ العرض',ofOkAdmB:'تم اعتماده تلقائيًا (أدمن).',of_pending:'في انتظار الاعتماد',of_approved:'معتمد',of_rejected:'مرفوض',offer:'العرض',newOffer:'عرض تجاري جديد',offerApproved:'تم اعتماد العرض',offerRejected:'تم رفض العرض',newReqRep:'طلب تقرير فني',reqDone:'التقرير المطلوب جاهز',
   hub:'My Hub',trNew:'تقرير فني جديد',trSub:'التقارير الفنية',trEmpty:'لا توجد تقارير بعد.',trSearch:'ابحث بالعميل أو المرجع أو الموقع…',trClient:'العميل',trPlant:'المصنع / الموقع',trRef:'رقم المرجع',trRev:'المراجعة',trDate:'التاريخ',trStatus:'الحالة',stat_draft:'مسودة',stat_review:'للمراجعة',stat_issued:'صادر',trObj:'هدف الخدمة',trEquip:'نوع المعدة',eq_piping:'مواسير',eq_vessels:'أوعية ضغط',eq_hx:'مبادلات حرارية',eq_psv:'صمامات أمان',eq_other:'أخرى',trOther:'حدد المعدة',trInputs:'المدخلات المُبلَّغ عنها',in_component:'المكوّن',in_material:'الخامة',in_dim:'القطر / السُمك',in_ind:'العيب الظاهر',in_hist:'تاريخ الخدمة',trHyp:'فرضيات التلف',trWp:'حزم أعمال النطاق',wp_title:'حزمة العمل',wp_desc:'الوصف',trOpt:'خدمات اختيارية',trMeth:'المنهجية',trMethNotes:'ملاحظات المنهجية',trDisp:'التصرف (Disposition)',di_finding:'الملاحظة / الحالة',di_action:'التصرف / الإجراء',trItp:'نقاط خطة الفحص (ITP)',itp_point:'نقطة الفحص',itp_type:'النوع',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'الصور',trAddPhoto:'إضافة صورة',trPhotoDesc:'وصف الصورة',trAddRow:'إضافة صف',trSubmit:'إرسال التقرير',trNeed:'العميل ونوع المعدة وهدف الخدمة مطلوبين.',photoBig:'إحدى الصور كبيرة جداً.',newRep:'تقرير فني جديد',trBy:'أعدّه',hi:'أهلاً',soon:'باقي الأقسام هتتضاف في المراحل الجاية.',logout:'تسجيل الخروج',loading:'جارٍ التحميل…',
@@ -80,6 +82,7 @@ window.pwHash = p => sha256('sss:' + p);
 // Phase 2: drawer, avatar (crop + upload), My Account
 const IC = {
  hub:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+ activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  library:'<path d="M4 5h4v15H4zM10 5h4v15h-4zM16 6l4 1-3 13-4-1z"/>',
  account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
  messages:'<path d="M4 5h16v11H9l-5 4z"/>',
@@ -100,7 +103,7 @@ function openDrawer() {
   const d = $('#drawer'), u = S.user; if (!u) return;
   d.innerHTML = `<div class="dh"><button class="avatar lg" id="dAv" aria-label="${t('changePhoto')}">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
     <h3>${esc(u.name)}</h3><span class="role">${t(u.role)}</span><small>${esc(u.phone)}</small></div>
-    <nav>${[['hub', '#/hub'], ['library', '#/library'], ['account', '#/account'], ['messages', '#/messages']].map(([k, h]) => `<a class="tile" href="${h}" data-k="${k}">${ico(k)}<span>${t(k)}</span></a>`).join('')}
+    <nav>${[['hub', '#/hub'], ['library', '#/library'], ['account', '#/account'], ['messages', '#/messages']].concat(u.role === 'admin' ? [['activity', '#/log']] : []).map(([k, h]) => `<a class="tile" href="${h}" data-k="${k}">${ico(k)}<span>${t(k)}</span></a>`).join('')}
     <button class="tile out" id="dOut">${ico('logout')}<span>${t('logout')}</span></button></nav>`;
   d.hidden = false; openOverlay(closeAll);
   d.querySelectorAll('a.tile').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
@@ -576,7 +579,7 @@ function trRow(cols, v = {}) {
     ? `<select data-k="${k}">${sel.map(o => `<option value="${o}" ${v[k] === o ? 'selected' : ''}>${t('itp_' + o)}</option>`).join('')}</select>`
     : `<input data-k="${k}" maxlength="200" placeholder="${esc(t(l))}" value="${esc(v[k] || '')}">`).join('')}</div>`;
 }
-function trRowsHTML(id, cols) { return `<div class="trows" id="${id}">${trRow(cols)}</div><button type="button" class="btn ghost sm tradd" data-for="${id}">+ ${t('trAddRow')}</button>`; }
+function trRowsHTML(id, cols, rows) { return `<div class="trows" id="${id}">${(rows && rows.length ? rows : [{}]).map(v => trRow(cols, v)).join('')}</div><button type="button" class="btn ghost sm tradd" data-for="${id}">+ ${t('trAddRow')}</button>`; }
 function trRowsBind(id, cols) {
   const box = $('#' + id);
   box.onclick = e => { if (e.target.classList.contains('trx')) { e.target.closest('.trow').remove(); if (!box.children.length) box.insertAdjacentHTML('beforeend', trRow(cols)); } };
@@ -602,7 +605,7 @@ function shrinkTo500(f) {
   });
 }
 function trPhotosPaint() {
-  $('#trPh').innerHTML = TR.photos.map((p, i) => `<div class="tph"><img src="data:image/jpeg;base64,${p.b64}" alt=""><input data-i="${i}" maxlength="200" placeholder="${esc(t('trPhotoDesc'))}" value="${esc(p.desc)}"><button type="button" class="btn no sm" data-x="${i}" style="margin:6px;width:calc(100% - 12px)">${t('del')}</button></div>`).join('');
+  $('#trPh').innerHTML = TR.photos.map((p, i) => `<div class="tph"><img src="${p.url ? esc(p.url) : 'data:image/jpeg;base64,' + p.b64}" alt=""><input data-i="${i}" maxlength="200" placeholder="${esc(t('trPhotoDesc'))}" value="${esc(p.desc)}"><button type="button" class="btn no sm" data-x="${i}" style="margin:6px;width:calc(100% - 12px)">${t('del')}</button></div>`).join('');
   $('#trPh').querySelectorAll('input').forEach(i => i.oninput = () => TR.photos[i.dataset.i].desc = i.value);
   $('#trPh').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { TR.photos.splice(b.dataset.x, 1); trPhotosPaint(); });
 }
@@ -634,40 +637,50 @@ function trPaint() {
 function reportPage() {
   const id = location.hash.split('/')[2];
   if (id === 'new') return (isTech() || S.user.role === 'admin') ? trForm() : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
+  if (id === 'edit') return `<div id="trEditBox"><div class="card"><div class="empty">${t('loading')}</div></div></div>`;
   return `<div class="card" id="trView"><div class="empty">${t('loading')}</div></div>`;
 }
 function reportBind() {
   const id = location.hash.split('/')[2];
   if (id === 'new') { TR.reqId = location.hash.split('/')[3] || ''; return $('#trSend') && trFormBind(); }
+  if (id === 'edit') return trEditLoad(location.hash.split('/')[3]);
   trViewLoad(id);
 }
-function trForm() {
-  TR.photos = [];
+async function trEditLoad(id) {
+  const r = await api('trGet', { id }); if (!$('#trEditBox')) return;
+  if (!r.ok || !r.item.canEdit) { if (r.error === 'auth') return logout(); $('#trEditBox').innerHTML = `<div class="card"><div class="empty">${esc(t(r.ok ? 'forbidden' : r.error) || r.error)}</div></div>`; return; }
+  $('#trEditBox').innerHTML = trForm(r.item); TR.reqId = ''; trFormBind();
+}
+// x = existing report when editing (#/report/edit/<id>), undefined for a new one
+function trForm(x) {
+  TR.photos = x ? (x.photos || []).map(p => ({ url: p.url, desc: p.desc || '' })) : []; TR.editId = x ? x.id : '';
+  const V = k => x ? esc(x[k] || '') : '';
   const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
-  const f = (id, l, extra = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="120" autocomplete="off" ${extra}>`;
-  const ta = (id, l, n = 3000) => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}"></textarea>`;
-  return `<div class="card trf"><h1>${t('trNew')}</h1>
-    ${f('trCl', 'trClient')}${f('trPl', 'trPlant')}${f('trRf', 'trRef')}${f('trRv', 'trRev', 'value="00"')}
-    <label for="trDt">${t('trDate')}</label><input id="trDt" type="date" value="${new Date().toISOString().slice(0, 10)}">
-    <label>${t('trStatus')}</label>${ddHTML('trSt', st, 'draft')}
-    <label>${t('trEquip')}</label>${ddHTML('trEq', eq, '', t('pickType'))}<div id="trOtW" hidden>${f('trOt', 'trOther')}</div>
-    ${ta('trOb', 'trObj')}
-    <div class="trsec"><h3>${t('trInputs')}</h3>${trRowsHTML('trIn', IN_COLS)}</div>
-    ${ta('trHy', 'trHyp')}
-    <div class="trsec"><h3>${t('trWp')}</h3>${trRowsHTML('trWp', WP_COLS)}</div>
-    ${ta('trOp', 'trOpt', 2000)}
-    <div class="trsec"><h3>${t('trMeth')}</h3><div class="tchk">${METHS.map(m => `<label><input type="checkbox" value="${m}">${m}</label>`).join('')}</div>${ta('trMn', 'trMethNotes', 1000)}</div>
-    <div class="trsec"><h3>${t('trDisp')}</h3>${trRowsHTML('trDi', DI_COLS)}</div>
-    <div class="trsec"><h3>${t('trItp')}</h3>${trRowsHTML('trIt', IT_COLS)}</div>
+  const f = (id, l, extra = '', val = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="120" autocomplete="off" value="${val}" ${extra}>`;
+  const ta = (id, l, n = 3000, val = '') => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}">${val}</textarea>`;
+  return `<div class="card trf"><h1>${t(x ? 'trEdit' : 'trNew')}</h1>
+    ${f('trCl', 'trClient', '', V('client'))}${f('trPl', 'trPlant', '', V('plant'))}${f('trRf', 'trRef', '', V('ref'))}${f('trRv', 'trRev', '', x ? V('rev') : '00')}
+    <label for="trDt">${t('trDate')}</label><input id="trDt" type="date" value="${x ? V('date') : new Date().toISOString().slice(0, 10)}">
+    <label>${t('trStatus')}</label>${ddHTML('trSt', st, x ? x.status : 'draft')}
+    <label>${t('trEquip')}</label>${ddHTML('trEq', eq, x ? x.equipType : '', t('pickType'))}<div id="trOtW" ${x && x.equipType === 'other' ? '' : 'hidden'}>${f('trOt', 'trOther', '', V('equipOther'))}</div>
+    ${ta('trOb', 'trObj', 3000, V('objective'))}
+    <div class="trsec"><h3>${t('trInputs')}</h3>${trRowsHTML('trIn', IN_COLS, x && x.inputs)}</div>
+    ${ta('trHy', 'trHyp', 3000, V('hypotheses'))}
+    <div class="trsec"><h3>${t('trWp')}</h3>${trRowsHTML('trWp', WP_COLS, x && x.wps)}</div>
+    ${ta('trOp', 'trOpt', 2000, V('optional'))}
+    <div class="trsec"><h3>${t('trMeth')}</h3><div class="tchk">${METHS.map(m => `<label><input type="checkbox" value="${m}" ${x && (x.methods || []).includes(m) ? 'checked' : ''}>${m}</label>`).join('')}</div>${ta('trMn', 'trMethNotes', 1000, V('methNotes'))}</div>
+    <div class="trsec"><h3>${t('trDisp')}</h3>${trRowsHTML('trDi', DI_COLS, x && x.disp)}</div>
+    <div class="trsec"><h3>${t('trItp')}</h3>${trRowsHTML('trIt', IT_COLS, x && x.itp)}</div>
     <div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid" id="trPh"></div><input type="file" id="trFile" accept="image/*" multiple hidden>
       <button type="button" class="btn ghost sm tradd" id="trAddPh">${lico('plus')} ${t('trAddPhoto')}</button></div>
-    <div class="err" id="trEr"></div><button class="btn" id="trSend">${t('trSubmit')}</button></div>`;
+    <div class="err" id="trEr"></div><button class="btn" id="trSend">${t(x ? 'saveChanges' : 'trSubmit')}</button></div>`;
 }
 function trFormBind() {
   const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
   ddBind('trSt', st); ddBind('trEq', eq, v => { $('#trOtW').hidden = v !== 'other'; });
   const eb = $('#trEq'); new MutationObserver(() => ($('#trOtW').hidden = eb.dataset.v !== 'other')).observe(eb, { attributes: true, attributeFilter: ['data-v'] });
   [['trIn', IN_COLS], ['trWp', WP_COLS], ['trDi', DI_COLS], ['trIt', IT_COLS]].forEach(([id, c]) => trRowsBind(id, c));
+  if (TR.photos.length) trPhotosPaint();
   $('#trAddPh').onclick = () => $('#trFile').click();
   $('#trFile').onchange = async e => {
     for (const f of [...e.target.files]) { if (TR.photos.length >= 8) break; const b = await shrinkTo500(f); if (b) TR.photos.push({ b64: b, desc: '' }); }
@@ -682,10 +695,11 @@ function trFormBind() {
     const data = { client: v('trCl'), plant: v('trPl'), ref: v('trRf'), rev: v('trRv'), date: v('trDt'), status: $('#trSt').dataset.v, equipType: $('#trEq').dataset.v, equipOther: v('trOt'),
       objective: v('trOb'), inputs: trRowsGet('trIn'), hypotheses: v('trHy'), wps: trRowsGet('trWp'), optional: v('trOp'),
       methods: [...document.querySelectorAll('.tchk input:checked')].map(i => i.value), methNotes: v('trMn'), disp: trRowsGet('trDi'), itp: trRowsGet('trIt'),
-      photos: TR.photos.map(p => ({ data: p.b64, desc: p.desc })), reqId: TR.reqId || '' };
-    const r = await api('trAdd', data); loading(false);
+      photos: TR.photos.filter(p => p.b64).map(p => ({ data: p.b64, desc: p.desc })), keep: TR.photos.filter(p => p.url).map(p => ({ url: p.url, desc: p.desc })), reqId: TR.reqId || '' };
+    const editing = TR.editId; if (editing) data.id = editing;
+    const r = await api(editing ? 'trUpdate' : 'trAdd', data); loading(false);
     if (!r.ok) { $('#trSend').disabled = false; return (er.textContent = t(r.error) || r.error); }
-    TR.photos = []; location.hash = '#/hub';
+    TR.photos = []; TR.editId = ''; location.hash = editing ? '#/report/' + editing : '#/hub';
   };
 }
 async function trViewLoad(id) {
@@ -693,13 +707,15 @@ async function trViewLoad(id) {
   if (!r.ok) { if (r.error === 'auth') return logout(); $('#trView').innerHTML = `<div class="empty">${esc(t(r.error) || r.error)}</div>`; return; }
   const x = r.item, dl = (l, v) => v ? `<dt>${t(l)}</dt><dd>${esc(v)}</dd>` : '';
   const tbl = (title, rows, cols) => rows && rows.length ? `<div class="trsec"><h3>${t(title)}</h3>${rows.map((o, i) => `<div class="trow ro">${cols.map(([k, l]) => o[k] ? `<div><small>${t(l)}</small>${esc(k === 'type' ? t('itp_' + o[k]) : o[k])}</div>` : '').join('')}</div>`).join('')}</div>` : '';
-  $('#trView').innerHTML = `<div class="mhead"><h1>${esc(x.client)}</h1><span class="chip st">${t('stat_' + x.status)}</span></div><dl class="tv">
+  $('#trView').innerHTML = `<div class="mhead"><h1>${esc(x.client)}</h1><span class="vhead"><span class="chip st">${t('stat_' + x.status)}</span>${x.canEdit ? `<a class="btn ghost sm" href="#/report/edit/${esc(x.id)}">${t('edit')}</a>` : ''}</span></div><dl class="tv">
     ${dl('trPlant', x.plant)}${dl('trRef', x.ref)}${dl('trRev', x.rev)}${dl('trDate', x.date ? fmtDay(x.date) : '')}${dl('trEquip', eqLabel(x))}${dl('trBy', x.createdByName)}${dl('trObj', x.objective)}${dl('trHyp', x.hypotheses)}</dl>
     ${tbl('trInputs', x.inputs, IN_COLS)}${tbl('trWp', (x.wps || []).map((w, i) => ({ ...w, title: 'WP' + String(i + 1).padStart(2, '0') + ' — ' + w.title })), WP_COLS)}
     ${x.optional ? `<dl class="tv"><div class="trsec"><h3>${t('trOpt')}</h3><dd>${esc(x.optional)}</dd></div></dl>` : ''}
     ${(x.methods && x.methods.length) || x.methNotes ? `<div class="trsec"><h3>${t('trMeth')}</h3><dd class="tv">${esc((x.methods || []).join(' · '))}${x.methNotes ? '\n' + esc(x.methNotes) : ''}</dd></div>` : ''}
     ${tbl('trDisp', x.disp, DI_COLS)}${tbl('trItp', x.itp, IT_COLS)}
-    ${x.photos && x.photos.length ? `<div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid">${x.photos.map(p => `<a class="tph" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"><small style="display:block;padding:6px 8px">${esc(p.desc)}</small></a>`).join('')}</div></div>` : ''}`;
+    ${x.photos && x.photos.length ? `<div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid">${x.photos.map(p => `<a class="tph" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"><small style="display:block;padding:6px 8px">${esc(p.desc)}</small></a>`).join('')}</div></div>` : ''}
+    ${x.updatedAt ? `<p class="hint" style="margin-top:14px">${t('lastEdit')}: ${esc(x.updatedByName)} · ${fmtDate(x.updatedAt)}</p>` : ''}<div id="histBox"></div>`;
+  histLoad('report', x.id);
 }
 
 /* ===== fin.js ===== */
@@ -764,10 +780,10 @@ function reqPopup() {
 // ---------- offer page: #/offer/new[/<reportId>] form, #/offer/<id> view ----------
 function offerPage() {
   const id = location.hash.split('/')[2];
-  if (id === 'new') return (isFin() || S.user.role === 'admin') ? `<div class="card trf" id="ofForm"><div class="empty">${t('loading')}</div></div>` : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
+  if (id === 'new' || id === 'edit') return (isFin() || S.user.role === 'admin') ? `<div class="card trf" id="ofForm"><div class="empty">${t('loading')}</div></div>` : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
   return `<div class="card" id="ofView"><div class="empty">${t('loading')}</div></div>`;
 }
-function offerBind() { const p = location.hash.split('/'); if (p[2] === 'new') return $('#ofForm') && ofFormLoad(p[3]); ofViewLoad(p[2]); }
+function offerBind() { const p = location.hash.split('/'); if (p[2] === 'new') return $('#ofForm') && ofFormLoad(p[3]); if (p[2] === 'edit') return $('#ofForm') && ofFormLoad('', p[3]); ofViewLoad(p[2]); }
 
 const oiRow = (v = {}) => `<div class="trow oi"><button type="button" class="trx" aria-label="x">×</button><textarea data-k="desc" rows="2" maxlength="400" placeholder="${esc(t('ofDesc'))}">${esc(v.desc || '')}</textarea>
   <input data-k="basis" maxlength="20" placeholder="${esc(t('ofBasis'))}" value="${esc(v.basis || 'LS')}"><input data-k="price" inputmode="decimal" maxlength="14" placeholder="${esc(t('ofPrice'))}" value="${v.price ? esc(v.price) : ''}"></div>`;
@@ -776,30 +792,34 @@ function rowsBox(id, html, rowFn) { return `<div class="trows" id="${id}">${html
 const rowsGet = id => [...$('#' + id).children].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()])));
 const num = v => { const n = Number(String(v || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
 
-async function ofFormLoad(reportId) {
-  const [dr, rr] = await Promise.all([api('offDefaults'), reportId ? api('trGet', { id: reportId }) : Promise.resolve({ ok: true })]); if (!$('#ofForm')) return;
+// reportId: new offer from a report; editId: edit an existing offer (all fields prefilled from it)
+async function ofFormLoad(reportId, editId) {
+  const [dr, rr] = await Promise.all([editId ? api('offGet', { id: editId }) : api('offDefaults'), reportId ? api('trGet', { id: reportId }) : Promise.resolve({ ok: true })]); if (!$('#ofForm')) return;
   if (!dr.ok || !rr.ok) { const e = !dr.ok ? dr : rr; if (e.error === 'auth') return logout(); $('#ofForm').innerHTML = `<div class="empty">${esc(t(e.error) || e.error)}</div>`; return; }
+  const E = editId ? dr.item : null;
+  if (E && !E.canEdit) { $('#ofForm').innerHTML = `<div class="empty">${t('forbidden')}</div>`; return; }
   const D = dr.item || {}, R = rr.item || null, T = D.terms || {}, C = D.clauses || {}, G = D.signs || {}, B = D.banks || {};
-  const A0 = R && R.wps && R.wps.length ? R.wps.map(w => ({ desc: w.title + (w.desc ? ' — ' + w.desc : ''), basis: 'LS' })) : [{}];
+  const A0 = E ? (E.itemsA.length ? E.itemsA : [{}]) : R && R.wps && R.wps.length ? R.wps.map(w => ({ desc: w.title + (w.desc ? ' — ' + w.desc : ''), basis: 'LS' })) : [{}];
+  const ev = (k, def) => E ? (E[k] || '') : def;
   const bankRows = arr => (arr && arr.length ? arr : BANK_KEYS.map(k => ({ k: t(k) }))).map(kvRow).join('');
   const f = (id, l, val = '', extra = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="160" autocomplete="off" value="${esc(val)}" ${extra}>`;
   const ta = (id, l, val = '', n = 2000) => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}">${esc(val)}</textarea>`;
-  $('#ofForm').innerHTML = `<h1>${t('ofNew')}</h1>${R ? `<p class="sub">${t('ofFrom')}: <a href="#/report/${esc(R.id)}">${esc(R.client)} — ${esc(R.ref || '')}</a></p>` : ''}
-    <div class="trsec"><h3>${t('ofParties')}</h3>${f('ofPf', 'ofPrepFor', R ? R.client : '')}${f('ofAt', 'ofAttn')}${f('ofIc', 'ofInspCo', D.inspCo || 'Arabian SSS – Steam System Solutions (Inspection)')}${f('ofRc', 'ofRepCo', D.repairCo || '')}</div>
-    <div class="trsec"><h3>${t('ofDetailsH')}</h3>${f('ofTi', 'ofTitle', R ? eqLabel(R) : '')}${f('ofSt', 'ofSubtitle', R && R.plant ? R.plant : '')}
-      <div class="row2"><div style="flex:1">${f('ofRf', 'trRef')}</div><div style="width:90px">${f('ofRv', 'trRev', '00')}</div></div>
-      <label for="ofDt">${t('trDate')}</label><input id="ofDt" type="date" value="${new Date().toISOString().slice(0, 10)}">${f('ofDs', 'ofDocSt', t('ofDocStDef'))}
+  $('#ofForm').innerHTML = `<h1>${t(E ? 'ofEdit' : 'ofNew')}</h1>${E && E.status !== 'pending' && S.user.role !== 'admin' ? `<p class="hint warnline">${t('ofEditReapprove')}</p>` : ''}${R ? `<p class="sub">${t('ofFrom')}: <a href="#/report/${esc(R.id)}">${esc(R.client)} — ${esc(R.ref || '')}</a></p>` : ''}
+    <div class="trsec"><h3>${t('ofParties')}</h3>${f('ofPf', 'ofPrepFor', ev('preparedFor', R ? R.client : ''))}${f('ofAt', 'ofAttn', ev('attention', ''))}${f('ofIc', 'ofInspCo', D.inspCo || 'Arabian SSS – Steam System Solutions (Inspection)')}${f('ofRc', 'ofRepCo', D.repairCo || '')}</div>
+    <div class="trsec"><h3>${t('ofDetailsH')}</h3>${f('ofTi', 'ofTitle', ev('title', R ? eqLabel(R) : ''))}${f('ofSt', 'ofSubtitle', ev('subtitle', R && R.plant ? R.plant : ''))}
+      <div class="row2"><div style="flex:1">${f('ofRf', 'trRef', ev('ref', ''))}</div><div style="width:90px">${f('ofRv', 'trRev', ev('rev', '00'))}</div></div>
+      <label for="ofDt">${t('trDate')}</label><input id="ofDt" type="date" value="${esc(ev('date', new Date().toISOString().slice(0, 10)))}">${f('ofDs', 'ofDocSt', ev('docStatus', t('ofDocStDef')))}
       <div class="row2"><div style="flex:1"><label>${t('ofCur')}</label>${ddHTML('ofCu', CUR.map(c => ({ v: c, l: c })), D.currency || 'EGP')}</div><div style="flex:1"><label>${t('ofVat')}</label>${ddHTML('ofVa', [{ v: 'excl', l: t('vat_excl') }, { v: 'incl', l: t('vat_incl') }], D.vat || 'excl')}</div></div>
-      ${f('ofBs', 'ofBasisH', R ? `Technical report ${R.ref || ''} / Rev. ${R.rev || '00'}` : '')}${ta('ofSm', 'ofSummary', '', 3000)}</div>
-    <div class="trsec"><h3>A · ${t('ofItemsA')}</h3>${rowsBox('ofA', A0.map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSa">${t('ofSubManual')}</label><input id="ofSa" inputmode="decimal" maxlength="14"></div></div>
-    <div class="trsec"><h3>B · ${t('ofItemsB')}</h3>${rowsBox('ofB', oiRow(), 'oi')}<div class="osumrow"><label for="ofSb">${t('ofSubManual')}</label><input id="ofSb" inputmode="decimal" maxlength="14"></div></div>
+      ${f('ofBs', 'ofBasisH', ev('basis', R ? `Technical report ${R.ref || ''} / Rev. ${R.rev || '00'}` : ''))}${ta('ofSm', 'ofSummary', ev('summary', ''), 3000)}</div>
+    <div class="trsec"><h3>A · ${t('ofItemsA')}</h3>${rowsBox('ofA', A0.map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSa">${t('ofSubManual')}</label><input id="ofSa" inputmode="decimal" maxlength="14" value="${E && !E.itemsA.some(i => i.price) && E.subA ? E.subA : ''}"></div></div>
+    <div class="trsec"><h3>B · ${t('ofItemsB')}</h3>${rowsBox('ofB', (E && E.itemsB.length ? E.itemsB : [{}]).map(oiRow).join(''), 'oi')}<div class="osumrow"><label for="ofSb">${t('ofSubManual')}</label><input id="ofSb" inputmode="decimal" maxlength="14" value="${E && !E.itemsB.some(i => i.price) && E.subB ? E.subB : ''}"></div></div>
     <div class="ototal" id="ofTot"></div>
     <div class="trsec"><h3>${t('ofBankInsp')}</h3>${rowsBox('ofBi', bankRows(B.insp), 'kv')}</div>
     <div class="trsec"><h3>${t('ofBankRep')}</h3>${rowsBox('ofBr', bankRows(B.repair), 'kv')}</div>
     <div class="trsec"><h3>${t('ofTerms')}</h3>${f('ofTv', 'ofValidity', T.validity || '30 calendar days')}${ta('ofTp', 'ofPayment', T.payment || '', 400)}${f('ofTm', 'ofMobil', T.mobilization || '')}${f('ofTe', 'ofExec', T.execution || '')}</div>
     <div class="trsec"><h3>${t('ofClauses')}</h3>${ta('ofCs', 'ofScope', C.scope)}${ta('ofCa', 'ofAuth', C.authorization)}${ta('ofCp', 'ofProv', C.provisions)}${ta('ofCx', 'ofExcl', C.exclusions)}${ta('ofCd', 'ofDeliv', C.deliverables)}</div>
     <div class="trsec"><h3>${t('ofSigns')}</h3>${f('ofGi', 'ofSignInsp', G.insp || '')}${f('ofGr', 'ofSignRep', G.repair || '')}</div>
-    <div class="err" id="ofEr"></div><button class="btn" id="ofSend">${t('ofSubmit')}</button>`;
+    <div class="err" id="ofEr"></div><button class="btn" id="ofSend">${t(E ? (S.user.role === 'admin' ? 'saveChanges' : 'ofResubmit') : 'ofSubmit')}</button>`;
   ddBind('ofCu', CUR.map(c => ({ v: c, l: c })), ofTotal); ddBind('ofVa', [{ v: 'excl', l: t('vat_excl') }, { v: 'incl', l: t('vat_incl') }], ofTotal);
   document.querySelectorAll('#ofForm .tradd').forEach(b => b.onclick = () => { const box = $('#' + b.dataset.for); if (box.children.length < 20) { box.insertAdjacentHTML('beforeend', b.dataset.fn === 'oi' ? oiRow() : kvRow()); ofTotal(); } });
   document.querySelectorAll('#ofForm .trows').forEach(box => box.onclick = e => { if (!e.target.classList.contains('trx')) return; const oi = !!e.target.closest('.oi'); e.target.closest('.trow').remove(); if (!box.children.length) box.insertAdjacentHTML('beforeend', oi ? oiRow() : kvRow()); ofTotal(); });
@@ -816,14 +836,14 @@ async function ofFormLoad(reportId) {
     if (!v('ofPf') || !v('ofTi') || !(A.length || B2.length)) return (er.textContent = t('offNeed'));
     if (!tot) return (er.textContent = t('offPrice'));
     er.textContent = ''; $('#ofSend').disabled = true; loading(true);
-    const r = await api('offAdd', { reportId: R ? R.id : '', preparedFor: v('ofPf'), attention: v('ofAt'), inspCo: v('ofIc'), repairCo: v('ofRc'), title: v('ofTi'), subtitle: v('ofSt'),
+    const r = await api(E ? 'offUpdate' : 'offAdd', { id: E ? E.id : '', reportId: R ? R.id : '', preparedFor: v('ofPf'), attention: v('ofAt'), inspCo: v('ofIc'), repairCo: v('ofRc'), title: v('ofTi'), subtitle: v('ofSt'),
       ref: v('ofRf'), rev: v('ofRv'), date: v('ofDt'), docStatus: v('ofDs'), currency: $('#ofCu').dataset.v, vat: $('#ofVa').dataset.v, basis: v('ofBs'), summary: v('ofSm'),
       itemsA: A, itemsB: B2, subA: num(v('ofSa')), subB: num(v('ofSb')), banks: { insp: kvs('ofBi'), repair: kvs('ofBr') },
       terms: { validity: v('ofTv'), payment: v('ofTp'), mobilization: v('ofTm'), execution: v('ofTe') },
       clauses: { scope: v('ofCs'), authorization: v('ofCa'), provisions: v('ofCp'), exclusions: v('ofCx'), deliverables: v('ofCd') }, signs: { insp: v('ofGi'), repair: v('ofGr') } });
     loading(false);
     if (!r.ok) { $('#ofSend').disabled = false; return (er.textContent = t(r.error) || r.error); }
-    modal(CHECK, t(r.status === 'approved' ? 'ofOkAdmT' : 'ofOkT'), t(r.status === 'approved' ? 'ofOkAdmB' : 'ofOkB')); OF.tab = 'offers'; location.hash = '#/offer/' + r.id;
+    if (E) location.hash = '#/offer/' + r.id; else { modal(CHECK, t(r.status === 'approved' ? 'ofOkAdmT' : 'ofOkT'), t(r.status === 'approved' ? 'ofOkAdmB' : 'ofOkB')); OF.tab = 'offers'; location.hash = '#/offer/' + r.id; }
   };
 }
 // section subtotal = sum of item prices; if no item has a price, the manual lump-sum field is used
@@ -843,7 +863,7 @@ async function ofViewLoad(id) {
     <tr class="sub"><td></td><td>${t(letter === 'A' ? 'ofSubA' : 'ofSubB')}</td><td></td><td>${money(sub)}</td></tr></tbody></table></div></div>` : '';
   const bank = (title, rows) => rows && rows.length ? `<div class="trsec"><h3>${esc(title)}</h3><dl class="tv">${rows.map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join('')}</dl></div>` : '';
   const T = o.terms, C = o.clauses;
-  $('#ofView').innerHTML = `<div class="mhead"><div><h1>${esc(o.title)}</h1>${o.subtitle ? `<p class="sub" style="margin:2px 0 0">${esc(o.subtitle)}</p>` : ''}</div><span class="chip st" style="--sc:${offSc(o.status)}">${t('of_' + o.status)}</span></div>
+  $('#ofView').innerHTML = `<div class="mhead"><div><h1>${esc(o.title)}</h1>${o.subtitle ? `<p class="sub" style="margin:2px 0 0">${esc(o.subtitle)}</p>` : ''}</div><span class="vhead"><span class="chip st" style="--sc:${offSc(o.status)}">${t('of_' + o.status)}</span>${o.canEdit ? `<a class="btn ghost sm" href="#/offer/edit/${esc(o.id)}">${t('edit')}</a>` : ''}</span></div>
     <dl class="tv">${dl('ofPrepFor', o.preparedFor + (o.attention ? ' | ' + o.attention : ''))}${dl('ofInspCo', o.inspCo)}${dl('ofRepCoV', o.repairCo)}${dl('trRef', [o.ref, o.rev && 'Rev. ' + o.rev].filter(Boolean).join(' / '))}
       ${dl('trDate', o.date ? fmtDay(o.date) : '')}${dl('ofDocSt', o.docStatus)}${dl('ofBasisH', [o.basis, o.currency + ', ' + t('vat_' + o.vat)].filter(Boolean).join(' | '))}${dl('trBy', o.createdByName)}</dl>
     ${o.summary ? `<div class="trsec"><h3>${t('ofSummary')}</h3><p class="opara">${esc(o.summary)}</p></div>` : ''}
@@ -855,7 +875,9 @@ async function ofViewLoad(id) {
     ${o.signs.insp || o.signs.repair ? `<div class="trsec"><h3>${t('ofSigns')}</h3><dl class="tv">${dl('ofSignInsp', o.signs.insp)}${dl('ofSignRep', o.signs.repair)}</dl></div>` : ''}
     ${o.outputUrl || o.canOutput ? `<div class="trsec"><h3>${t('outH')}</h3><div class="row2 outbtns">${o.outputUrl ? `<a class="btn ghost" href="${esc(o.outputUrl)}" target="_blank" rel="noopener">${lico('file')} ${t('outOpen')}</a><button class="btn ghost" id="ofShare">${lico('share')} ${t('share')}</button>` : ''}
       ${o.canOutput ? `<button class="btn" id="ofOut">${t(o.outputUrl ? 'outRecreate' : 'outCreate')}</button>` : ''}</div></div>` : ''}
+    ${o.updatedAt ? `<p class="hint" style="margin-top:14px">${t('lastEdit')}: ${esc(o.updatedByName)} · ${fmtDate(o.updatedAt)}</p>` : ''}
     ${o.canDecide ? `<div class="row2" id="ofDec"><button class="btn no" data-d="0">${t('reject')}</button><button class="btn" data-d="1">${t('approve')}</button></div>` : ''}`;
+  $('#ofView').insertAdjacentHTML('beforeend', '<div id="histBox"></div>'); histLoad('offer', o.id);
   if ($('#ofOut')) $('#ofOut').onclick = () => outputsPopup(o);
   if ($('#ofShare')) $('#ofShare').onclick = () => shareLink(o.preparedFor + ' — ' + o.title, o.outputUrl);
   if (o.canDecide) $('#ofDec').querySelectorAll('button').forEach(b => b.onclick = async () => {
@@ -989,6 +1011,42 @@ function offerPdf(o, { roles, logos, photo, caption }) {
 }
 const fmtDayEn = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 
+
+/* ===== log.js ===== */
+// Phase 9: edit history (report / offer pages) + admin Activity log (#/log)
+const LOG_ENT = ['report', 'offer', 'opportunity', 'library', 'user'];
+const LOG = { items: [], ent: '' };
+const logHref = x => x.entity === 'report' ? '#/report/' + x.entityId : x.entity === 'offer' ? '#/offer/' + x.entityId : x.entity === 'library' ? '#/library' : x.entity === 'opportunity' ? '#/library/track' : '';
+const fieldName = k => { const m = { client: 'trClient', plant: 'trPlant', ref: 'trRef', rev: 'trRev', date: 'trDate', status: 'trStatus', objective: 'trObj', hypotheses: 'trHyp', optional: 'trOpt', preparedFor: 'ofPrepFor', title: 'ofTitle', subtitle: 'ofSubtitle', total: 'ofGrand', company: 'oCompany', stage: 'oStage', notes: 'oNotes' }; return m[k] && t(m[k]) !== m[k] ? t(m[k]) : k; };
+function logItemHTML(x, withLabel) {
+  const ch = x.changes ? Object.keys(x.changes) : [];
+  const href = withLabel ? logHref(x) : '';
+  return `<div class="lgi ${'a_' + x.action}"><div class="lgt"><b>${t('act_' + x.action)}</b>${withLabel ? ` · <span class="lge">${t('ent_' + x.entity)}</span> ${href ? `<a href="${href}">${esc(x.label)}</a>` : esc(x.label)}` : ''}</div>
+    <small>${esc(x.byName)} (${t(x.byRole)}) · ${fmtDate(x.at)}</small>
+    ${ch.length ? `<details><summary>${ch.length} ${t('fieldsChanged')}</summary>${ch.map(k => `<div class="lgc"><span>${esc(fieldName(k))}</span><del>${esc(String(x.changes[k][0]).slice(0, 140)) || '—'}</del><ins>${esc(String(x.changes[k][1]).slice(0, 140)) || '—'}</ins></div>`).join('')}</details>` : ''}</div>`;
+}
+async function histLoad(entity, id) {
+  const r = await api('logList', { entity, entityId: id }); const box = $('#histBox'); if (!box || !r.ok || !r.items.length) return;
+  box.innerHTML = `<div class="trsec"><h3>${t('history')}</h3><div class="lgl">${r.items.map(x => logItemHTML(x, false)).join('')}</div></div>`;
+}
+function logPage() {
+  if (S.user.role !== 'admin') return `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
+  return `<div class="sales"><div class="mhead"><div><h1>${t('activity')}</h1><p class="sub" style="margin:2px 0 0">${t('activitySub')}</p></div></div>
+    <div class="osum" id="lgF"><button class="ochip on" data-e="">${t('all')}</button>${LOG_ENT.map(e => `<button class="ochip" data-e="${e}">${t('ent_' + e)}</button>`).join('')}</div>
+    <div class="card lgl" id="lgList"><div class="empty">${t('loading')}</div></div></div>`;
+}
+async function logBind() {
+  if (S.user.role !== 'admin') return;
+  document.querySelectorAll('#lgF button').forEach(b => b.onclick = () => { LOG.ent = b.dataset.e; document.querySelectorAll('#lgF button').forEach(x => x.classList.toggle('on', x === b)); logPaint(); });
+  const r = await api('logList'); if (!$('#lgList')) return;
+  if (!r.ok) { if (r.error === 'auth') return logout(); $('#lgList').innerHTML = `<div class="empty">${esc(t(r.error) || r.error)}</div>`; return; }
+  LOG.items = r.items; logPaint();
+}
+function logPaint() {
+  const L = LOG.items.filter(x => !LOG.ent || x.entity === LOG.ent);
+  $('#lgList').innerHTML = L.length ? L.map(x => logItemHTML(x, true)).join('') : `<div class="empty">${t('logEmpty')}</div>`;
+}
+
 /* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
 let lang = localStorage.getItem('sss_lang') || 'en', theme = localStorage.getItem('sss_theme') || 'dark';
@@ -1034,7 +1092,7 @@ function loading(on) {
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
 // ---------- router (hash based => device Back goes to previous page) ----------
-const routes = { '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage };
+const routes = { '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
 function render() {
   closeAll();
   const path = location.hash.slice(1) || '/';
@@ -1043,7 +1101,7 @@ function render() {
   $('#bell').hidden = !S.user; refreshAvatarBtn();
   const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
-  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind();
+  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (path === '/log') logBind();
   bindEyes();
 }
 window.addEventListener('hashchange', render);
@@ -1135,6 +1193,7 @@ function renderNotifs() {
     if (msg) title = t('newMsgFrom') + ' ' + esc(n.title);
     if (of) { title = t('newOffer'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/offer/' + n.refId; }
     if (n.type === 'offres') { title = t(n.body === 'approved' ? 'offerApproved' : 'offerRejected'); body = esc(n.title); go = '#/offer/' + n.refId; }
+    if (n.type === 'repedit') { title = t('repEdited'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
     if (n.type === 'offout') { title = t('outReady'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'reqrep') { title = t('newReqRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/hub'; }
     if (n.type === 'reqdone') { title = t('reqDone'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
