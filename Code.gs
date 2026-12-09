@@ -68,7 +68,7 @@ function trFields(d) {
   if (!client || !objective || !TR_EQ.includes(d.equipType)) return null;
   return { ref: txt(d.ref, 60), rev: txt(d.rev, 10), client, plant: txt(d.plant, 120), date: oppDay(d.date), status: TR_STATUS.includes(d.status) ? d.status : 'draft', equipType: d.equipType, equipOther: txt(d.equipOther, 100),
     objective, inputs: JSON.stringify(rows(d.inputs, ['component', 'material', 'dim', 'indication', 'history'])), hypotheses: txt(d.hypotheses, 3000), wps: JSON.stringify(rows(d.wps, ['title', 'desc'])), optional: txt(d.optional, 2000),
-    methods: JSON.stringify((Array.isArray(d.methods) ? d.methods : []).filter(m => ['VT', 'MT', 'UT'].includes(m))), methNotes: txt(d.methNotes, 1000),
+    methods: JSON.stringify((Array.isArray(d.methods) ? d.methods : []).filter(m => ['VT', 'MT', 'UT', 'PT', 'RT', 'Borescope'].includes(m))), methNotes: txt(d.methNotes, 1000),
     disp: JSON.stringify(rows(d.disp, ['finding', 'action'])), itp: JSON.stringify(rows(d.itp, ['point', 'type'])) };
 }
 // commercial offer fields from the form (shared by offAdd / offUpdate); returns { error } or the fields

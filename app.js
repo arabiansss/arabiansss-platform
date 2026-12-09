@@ -577,7 +577,7 @@ function oppPop(o) {
 }
 
 /* ===== tech.js ===== */
-const EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_ST = ['draft', 'review', 'issued'], METHS = ['VT', 'MT', 'UT'];
+const EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_ST = ['draft', 'review', 'issued'], METHS = ['VT', 'MT', 'UT', 'PT', 'RT', 'Borescope'];
 const isTech = () => S.user && S.user.role === 'technical';
 const TR = { items: [], loaded: false, q: '', photos: [], cur: null };
 const eqLabel = r => r.equipType === 'other' && r.equipOther ? r.equipOther : t('eq_' + r.equipType);
