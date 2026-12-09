@@ -859,13 +859,20 @@ function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setIn
 initDrawer(); applyPrefs(); start(); render();
 // intro: opens dark, flips the whole app to light for 2s, then back to dark — shows that a light mode exists.
 // Visual only (nothing saved); tapping the theme toggle during the intro cancels it.
-if (theme === 'dark') {
+// Starts only after the page has fully loaded AND is visible on screen (slow phones / app splash screen otherwise hide it).
+function themeIntro() {
+  if (theme !== 'dark') return;
   const H = document.documentElement, T = [];
-  const stop = () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); };
+  const stop = () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); if (H.dataset.theme !== theme) H.dataset.theme = theme; };
   H.classList.add('th-anim');
-  T.push(setTimeout(() => { H.dataset.theme = 'light'; }, 600));
-  T.push(setTimeout(() => { H.dataset.theme = theme; }, 2600));
-  T.push(setTimeout(stop, 3300));
-  $('#theme').addEventListener('click', stop, { once: true });
+  T.push(setTimeout(() => { H.dataset.theme = 'light'; }, 700));
+  T.push(setTimeout(() => { H.dataset.theme = theme; }, 2700));
+  T.push(setTimeout(stop, 3400));
+  $('#theme').addEventListener('click', () => { T.forEach(clearTimeout); H.classList.remove('th-anim'); }, { once: true });
 }
+(function waitIntro() {
+  const go = () => document.visibilityState === 'visible' ? requestAnimationFrame(() => requestAnimationFrame(themeIntro))
+    : document.addEventListener('visibilitychange', function v() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', v); themeIntro(); } });
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+})();
 if (!S.user) api('ping');   // wakes the Apps Script container while the user types (avoids cold-start delay on login)

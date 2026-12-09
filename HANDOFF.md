@@ -101,3 +101,5 @@ Backend: sheet `TechReports(id, ref, rev, client, plant, date, status, equipType
 - **Phone fields: digits only, max 11** — everywhere, current and future. Front-end: any `<input inputmode="tel">` (or `type="tel"`) is enforced automatically by the global listener in app.js (`PHONE_MAX`, `PHONE_RE = /^\d{6,11}$/`); just give new phone inputs `inputmode="tel" maxlength="11"`. Back-end: save phones through `cleanPhone()` (alias `oppPhone`) in Code.gs; register validates `/^\d{6,11}$/`.
 - **Default language = English** (saved choice still wins).
 - Login: install button has no subtitle; login card fonts are smaller (`.auth` font rules in index.html).
+- Caching: GitHub Pages sends `max-age=600`. `sw.js` fetches site files with `cache:'no-cache'` (revalidate each time) — bump `CACHE` in sw.js when changing it. `index.html` loads `app.js?v=N`: **bump N on every app.js change** so browsers without the service worker don't keep an old copy for 10 min.
+- Theme intro waits for `load` + page visible (`waitIntro`/`themeIntro` in app.js).
