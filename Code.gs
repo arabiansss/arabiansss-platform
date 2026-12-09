@@ -3,17 +3,19 @@
  *  2) Edit ADMIN_PHONE / ADMIN_PASS below, run setup() once.
  *  3) Deploy > New deployment > Web app > Execute as: Me, Access: Anyone. Copy /exec URL to js/config.js */
 const SALT = 'change-this-secret-salt';
-const ADMIN_PHONE = '01000000000', ADMIN_PASS = 'ChangeMe123', ADMIN_NAME = 'Admin';
+const ADMIN_PHONE = '01030764766', ADMIN_PASS = 'CHANGE-THIS-PASSWORD', ADMIN_NAME = 'Admin-Omar';   // <-- put your real password, then run resetAdmin()
 const SCHEMA = {
   Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt'],
   Sessions: ['token', 'phone', 'expires'],
   Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy'],
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
-  Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt']
+  Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
+  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt']
 };
 const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet are added in later phases
 // ---- Phase 5: Sales pipeline ----
+const TR_EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_STATUS = ['draft', 'review', 'issued'];
 const OPP_STAGES = ['lead', 'first', 'meeting', 'proposal', 'negotiation', 'won', 'lost', 'hold'];
 const OPP_PRI = ['high', 'medium', 'low', 'none'];
 const autoPri = st => ({ negotiation: 'high', proposal: 'high', meeting: 'medium', first: 'medium', lead: 'low', hold: 'low' }[st] || 'none');
@@ -86,9 +88,16 @@ function doPost(e) {
 }
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 const pub = u => ({ phone: u.phone, name: u.name, role: u.role, avatar: u.avatar });
-function authUser(d) { const s = find('Sessions', 'token', d.token); if (!s || new Date(s.expires) < new Date()) return null; const u = find('Users', 'phone', s.phone); return u && u.status === 'approved' ? u : null; }
+function authUser(d) {
+  const s = find('Sessions', 'token', d.token);
+  if (!s || new Date(s.expires) < new Date()) return null;
+  const p = x => String(x).replace(/^0+/, '');      // tolerate a lost leading zero in phone cells
+  const u = all('Users').filter(x => p(x.phone) === p(s.phone))[0];
+  return u && u.status === 'approved' ? u : null;
+}
 
 function route(d) {
+  if (d.action === 'ping') return { ok: true };   // warm-up: wakes the script, touches no sheet
   if (d.action === 'register') {
     d.name = String(d.name || '').trim().replace(/\s+/g, ' ');
     if (!d.passHash || !d.name || !d.phone) return { ok: false, error: 'req' };
@@ -104,8 +113,9 @@ function route(d) {
   }
   if (d.action === 'login') {
     const id = String(d.ident || d.phone || '').trim();
-    let u = find('Users', 'phone', id);
-    if (!u) { const n = normName(id), m = all('Users').filter(x => normName(x.name) === n); u = m.filter(x => x.status !== 'rejected')[0] || m[0]; }
+    const users = all('Users');   // single sheet read (was up to two)
+    let u = users.filter(x => String(x.phone) === id)[0];
+    if (!u) { const n = normName(id), m = users.filter(x => normName(x.name) === n); u = m.filter(x => x.status !== 'rejected')[0] || m[0]; }
     if (!u || u.passHash !== sha(d.passHash || '')) return { ok: false, error: 'bad' };
     if (u.status === 'pending') return { ok: false, error: 'pending' };
     if (u.status !== 'approved') return { ok: false, error: 'rej' };
@@ -200,6 +210,33 @@ function route(d) {
     return { ok: true };
   }
   // ---- Phase 5: Sales (opportunities) ----
+  if (d.action === 'trList') {      // everyone can read reports
+    return { ok: true, items: all('TechReports').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(r => ({ id: r.id, ref: r.ref, rev: r.rev, client: r.client, plant: r.plant, date: r.date, status: r.status, equipType: r.equipType, equipOther: r.equipOther, createdByName: r.createdByName })) };
+  }
+  if (d.action === 'trGet') {
+    const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
+    const J = s => { try { return JSON.parse(s || '[]'); } catch (e) { return []; } };
+    return { ok: true, item: Object.assign({}, r, { inputs: J(r.inputs), wps: J(r.wps), methods: J(r.methods), disp: J(r.disp), itp: J(r.itp), photos: J(r.photos) }) };
+  }
+  if (d.action === 'trAdd') {
+    if (me.role !== 'technical' && me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    const tx = (v, n) => String(v === undefined || v === null ? '' : v).trim().slice(0, n);
+    const rows = (arr, keys) => (Array.isArray(arr) ? arr : []).slice(0, 20).map(r => { const o = {}; keys.forEach(k => o[k] = tx(r && r[k], 200)); return o; }).filter(o => keys.some(k => o[k] && !(k === 'type')));
+    const client = tx(d.client, 120), objective = tx(d.objective, 3000);
+    if (!client || !objective || !TR_EQ.includes(d.equipType)) return { ok: false, error: 'req' };
+    const id = Utilities.getUuid(), photos = [];
+    try { (Array.isArray(d.photos) ? d.photos : []).slice(0, 8).forEach((p, i) => { if (p && p.data) photos.push({ url: saveImage(p.data, 'report_' + id + '_' + (i + 1) + '.jpg').url, desc: tx(p.desc, 200) }); }); }
+    catch (e) { return { ok: false, error: 'photoBig' }; }
+    const rec = { id, ref: tx(d.ref, 60), rev: tx(d.rev, 10), client, plant: tx(d.plant, 120), date: oppDay(d.date), status: TR_STATUS.includes(d.status) ? d.status : 'draft', equipType: d.equipType, equipOther: tx(d.equipOther, 100),
+      objective, inputs: JSON.stringify(rows(d.inputs, ['component', 'material', 'dim', 'indication', 'history'])), hypotheses: tx(d.hypotheses, 3000), wps: JSON.stringify(rows(d.wps, ['title', 'desc'])), optional: tx(d.optional, 2000),
+      methods: JSON.stringify((Array.isArray(d.methods) ? d.methods : []).filter(m => ['VT', 'MT', 'UT'].includes(m))), methNotes: tx(d.methNotes, 1000),
+      disp: JSON.stringify(rows(d.disp, ['finding', 'action'])), itp: JSON.stringify(rows(d.itp, ['point', 'type'])), photos: JSON.stringify(photos), createdBy: me.phone, createdByName: me.name, createdAt: now() };
+    add('TechReports', rec);
+    notify({ toRole: 'all', type: 'report', title: client + (rec.ref ? ' — ' + rec.ref : ''), body: me.name, refId: id });
+    // feeds the Track Sheet (locked row, stage = lead); owner left empty so only admin edits it fully, sales edit contact/stage/notes only if they own it
+    upsertOpportunity({ source: 'report', sourceRef: id, company: client, service: d.equipType === 'other' ? rec.equipOther : d.equipType, notes: 'Technical report ' + rec.ref, ownerName: me.name });
+    return { ok: true, id };
+  }
   if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
     const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {
       const own = String(o.ownerPhone) === String(me.phone), adm = me.role === 'admin', locked = o.locked === 'yes';
@@ -245,4 +282,15 @@ function route(d) {
     return { ok: true };
   }
   return { ok: false, error: 'unknown' };
+}
+
+/** Run once (after editing ADMIN_PASS): creates/overwrites the admin account with the correct password hash. */
+function resetAdmin() {
+  setup();
+  const rec = { name: ADMIN_NAME, role: 'admin', status: 'approved', approvedAt: now(),
+    passHash: sha(sha256Client('sss:' + ADMIN_PASS)) };
+  const u = find('Users', 'phone', ADMIN_PHONE);
+  if (u) set('Users', u._row, rec);
+  else add('Users', Object.assign({ phone: ADMIN_PHONE, avatar: '', createdAt: now() }, rec));
+  Logger.log('OK -> user: ' + ADMIN_NAME + ' | phone: ' + ADMIN_PHONE);
 }

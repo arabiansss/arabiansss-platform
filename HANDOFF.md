@@ -66,3 +66,22 @@ Backend: sheet `Opportunities(id,company,keyPerson,phone,email,service,stage,pri
 New file: `js/sales.js` (loaded before app.js). `hub()` in app.js routes sales/admin to it; library.js treats `track` as a read-only view (not in `LIB_TYPES`, so it can't be uploaded to).
 **Deploy note (phase 5):** paste new Code.gs → run `setup()` once (creates `Opportunities`) → Deploy > Manage deployments > edit > New version.
 Tested in headless browser with mocked API only (list, filter, locked-row edit limits, read-only view, add payload, Track Sheet); **still not tested against a live Sheet** (phases 1–5).
+
+## File structure note (merged build)
+Whole front-end = 2 files: `index.html` (HTML + all CSS inline in `<style>`) and `app.js` (config + i18n + api + ui2 + messages + library + sales + app, concatenated in that order, each section marked `/* ===== name.js ===== */`). The Apps Script URL is at the TOP of `app.js` (`window.CFG`). Logic unchanged. New phases: append before the final `app.js` (router) section.
+
+## Login speed + loader (post phase 5)
+- `loading(on)` in app.js = full-screen blurred overlay with a bare spinner (no container); used on Sign in / Submit.
+- Code.gs: login reads `Users` once (was up to twice); new `ping` action (no sheet access) — the page fires it on load when logged out to wake Apps Script before the user taps Sign in. **Redeploy Code.gs as a new version.**
+
+## Post phase 5 — theme intro + logo glide fix
+- Default theme is now **dark** (no system-preference detection; saved choice still wins). On open, the toggle shows the light position for ~1s then slides back to dark (class `.hint`, toggle only — page stays dark).
+- Logo glide fixed: header is always LTR so logo uses physical `left` (14px → 50% + translateX(-50%)) with `right:auto`; previously `inset-inline-start:auto` after `left:14px` reset `left` to auto in LTR → wrong/no animation. Same motion in Arabic and English; back button stays left.
+
+## Done — Phase 6 ✅ (Technical reports)
+**My Hub for `technical`** = report list (search client/ref/plant/by; status chip) + **New technical report** → full page `#/report/new` (technical + admin only). Form: client*, plant, ref, rev, date, status (draft/review/issued), equipment type* (piping, pressure vessels, heat exchangers, PSVs, other + specify), service objective*, reported inputs rows (component, material, diameter/thickness, visible indication, service history), damage hypotheses, scope work packages rows (auto WP01…), optional services, methodology (VT/MT/UT checkboxes + notes), disposition rows, ITP rows (point + Hold/Witness/Review), photos (≤8, each client-shrunk to ≤~480KB, each with description → Drive `ArabianSSS_Images` via `saveImage`). Dynamic rows are limited to 20 each.
+**View:** `#/report/<id>` read-only for every role (opened from the bell notification; submit → `notify({toRole:'all', type:'report'})`, title = client — ref, body = author).
+Backend: sheet `TechReports(id, ref, rev, client, plant, date, status, equipType, equipOther, objective, inputs, hypotheses, wps, optional, methods, methNotes, disp, itp, photos, createdBy, createdByName, createdAt)` (list-like columns are JSON text); actions `trList` (all roles), `trGet` (all roles), `trAdd` (technical/admin).
+**Assumptions to confirm with owner:** (1) submitting a report immediately calls `upsertOpportunity` (source `report`, stage `lead`, locked, no owner phone → only admin has full edit; sales can't edit it until an owner is assigned) — change if the Track Sheet should only be fed after offer approval; (2) no editing of a submitted report yet (phase 9: same-department edit + `EditLog`); (3) admin sees the sales hub, so admin reaches reports via notifications only (could add a Reports list to Library later); (4) the reference .docx was not in the zip, so fields follow this handoff's spec — re-upload `Rotary_Furnace_Riding_Ring_Technical_Proposal.docx` to refine labels/sections.
+**Deploy note (phase 6):** paste new Code.gs → run `setup()` once (creates `TechReports`) → Deploy > Manage deployments > edit > New version. Syntax-checked only; **not run in a browser or against a live Sheet** (phases 1–6).
+**Next: #7 Financial** (My Hub shows reports; "Request technical report"; offer form modeled on Nile_Sugar docx — re-upload that file with the zip).

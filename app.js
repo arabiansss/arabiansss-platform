@@ -1,5 +1,692 @@
+/* ================= config.js ================= */
+// Paste your deployed Apps Script Web App URL (ends with /exec)
+window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYBmabEB0Lwz8eiN7P35-f6sqK1aaZVGrGPHtJOhfQKgYTtcWzhZK8/exec' };
+
+/* ================= i18n.js ================= */
+window.I18N = {
+ en:{
+  username:'Username',unPh:'Username or phone number',unRule:'English letters, spaces, _ and - only.',badName:'Username: English letters, spaces, _ and - only (2–40).',nameTaken:'This username is already taken.',badPhone:'Enter a valid phone number (digits only, 6–15).',showPw:'Show password',hidePw:'Hide password',pickDept:'Choose department',
+  login:'Log in',create:'Create account',welcome:'Welcome back',subLogin:'Sign in to continue to your workspace',subCreate:'Request access — an admin will review it',
+  phone:'Phone number',pass:'Password',name:'Username',role:'Role',submit:'Submit',signin:'Sign in',
+  technical:'Technical',sales:'Sales',financial:'Financial',admin:'Admin',
+  sentT:'Request sent',sentB:'Awaiting approval from the administrator.',ok:'OK',
+  notif:'Notifications',none:'No notifications',approve:'Approve',reject:'Reject',approved:'Approved',rejected:'Rejected',
+  newReq:'New account request',pending:'Your account is awaiting approval.',rej:'Your request was rejected.',bad:'Wrong phone or password.',
+  req:'Please fill all fields.',noApi:'API URL is not configured (js/config.js).',net:'Network error.',exists:'This phone is already registered.',
+  library:'Library',account:'My Account',messages:'Messaging Center',changePhoto:'Change photo',save:'Save',cancel:'Cancel',dragHint:'Drag to reposition, use the slider to zoom',saved:'Saved',oldPass:'Current password',newPass:'New password (leave empty to keep)',badOld:'Current password is incorrect.',profile:'Profile',uploading:'Uploading…',soonPage:'This section is coming in a later phase.',phoneId:'Phone (ID) — cannot be changed',menu:'Menu',
+  hub:'My Hub',trNew:'New technical report',trSub:'Technical reports',trEmpty:'No reports yet.',trSearch:'Search client, ref, plant…',trClient:'Client',trPlant:'Plant / site',trRef:'Reference no.',trRev:'Rev',trDate:'Date',trStatus:'Status',stat_draft:'Draft',stat_review:'For review',stat_issued:'Issued',trObj:'Service objective',trEquip:'Equipment type',eq_piping:'Piping',eq_vessels:'Pressure vessels',eq_hx:'Heat exchangers',eq_psv:'PSVs',eq_other:'Other',trOther:'Specify equipment',trInputs:'Reported inputs',in_component:'Component',in_material:'Material',in_dim:'Diameter / thickness',in_ind:'Visible indication',in_hist:'Service history',trHyp:'Damage hypotheses',trWp:'Scope work packages',wp_title:'Work package',wp_desc:'Description',trOpt:'Optional services',trMeth:'Methodology',trMethNotes:'Methodology notes',trDisp:'Disposition',di_finding:'Finding / condition',di_action:'Disposition / action',trItp:'ITP points',itp_point:'Inspection point',itp_type:'Type',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'Photos',trAddPhoto:'Add photo',trPhotoDesc:'Photo description',trAddRow:'Add row',trSubmit:'Submit report',trNeed:'Client, equipment type and service objective are required.',photoBig:'A photo is too large.',newRep:'New technical report',trBy:'Prepared by',hi:'Hello',soon:'More modules are coming in the next phases.',logout:'Log out',loading:'Loading…',
+  inbox:'Inbox',sentBox:'Sent',newMsg:'New message',selectDept:'Department',writeMsg:'Message',send:'Send',from:'From',to:'To',reply:'Reply',close:'Close',
+  noMsgs:'Your inbox is empty.',noSent:'You have not sent any messages yet.',noPeople:'No approved people in this department yet.',pickPerson:'Please choose a recipient.',
+  msgSent:'Message sent',msgSentTo:'Delivered to',newMsgFrom:'New message from',tooLong:'Message is too long (max 2000 characters).',notfound:'Recipient not found.',forbidden:'Not allowed.',auth:'Please log in again.',
+  lib_companies:'Companies',lib_technical:'Technical data',lib_documents:'Documents',lib_hse:'HSE',libSub:'Company files, technical data, documents and safety records',
+  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',fileBig:'File is too large (max 10 MB).',needFile:'Please choose a file.',
+  tabApproved:'Approved',tabPending:'Pending',tabMine:'My submissions',search:'Search by name…',addedBy:'Added by',addedOn:'Added',approvedOn:'Approved',stPending:'Awaiting approval',stRejected:'Rejected',
+  libEmpty:'Nothing here yet.',libSubT:'Submitted for approval',libSubB:'An admin will review it before it appears in the library.',libAddedT:'Added to the library',libAddedB:'Approved automatically (admin).',
+  del:'Delete',confirmDel:'Delete this item permanently?',newLib:'New library submission',libApproved:'Library item approved',libRejected:'Library item rejected',open:'Open',items:'items',pendingN:'pending',
+  lib_track:'Track Sheet',all:'All',oSub:'Sales pipeline — opportunities and follow-ups',oNew:'New opportunity',oEdit:'Edit opportunity',oView:'Opportunity',oSearch:'Search company, person, service…',oEmpty:'No opportunities here yet.',oCompany:'Company',oKey:'Key person',oEmail:'Email',oService:'Service / interest',oStage:'Stage',oPri:'Priority',oLast:'Last contact',oNotes:'Next step / notes',oNeedCo:'Company name is required.',oBadEmail:'Enter a valid email address.',oLocked:'Synced and locked',oLockedHint:'Synced from a report/offer — company and service are locked.',
+  src_report:'From report',src_offer:'From offer',
+  st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
+  pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
+ ar:{
+  username:'اسم المستخدم',unPh:'اسم المستخدم أو رقم الموبايل',unRule:'حروف إنجليزية ومسافة و _ و - فقط.',badName:'اسم المستخدم: حروف إنجليزية ومسافة و _ و - فقط (من 2 إلى 40).',nameTaken:'اسم المستخدم مستخدم بالفعل.',badPhone:'اكتب رقم موبايل صحيح (أرقام فقط، من 6 إلى 15).',showPw:'إظهار كلمة المرور',hidePw:'إخفاء كلمة المرور',pickDept:'اختر القسم',
+  login:'تسجيل الدخول',create:'إنشاء حساب',welcome:'أهلاً بعودتك',subLogin:'سجّل الدخول للمتابعة إلى مساحة العمل',subCreate:'اطلب الانضمام — سيراجع الأدمن طلبك',
+  phone:'رقم التليفون',pass:'كلمة المرور',name:'اسم المستخدم',role:'الوظيفة',submit:'إرسال',signin:'دخول',
+  technical:'فني',sales:'مبيعات',financial:'مالي',admin:'أدمن',
+  sentT:'تم إرسال الطلب',sentB:'في انتظار موافقة المسؤول.',ok:'تمام',
+  notif:'الإشعارات',none:'لا توجد إشعارات',approve:'قبول',reject:'رفض',approved:'تم القبول',rejected:'تم الرفض',
+  newReq:'طلب إنشاء حساب جديد',pending:'حسابك في انتظار الموافقة.',rej:'تم رفض طلبك.',bad:'رقم التليفون أو كلمة المرور غير صحيحة.',
+  req:'من فضلك املأ كل الحقول.',noApi:'رابط الـ API غير مضبوط (js/config.js).',net:'خطأ في الاتصال.',exists:'رقم التليفون مسجل بالفعل.',
+  library:'المكتبة',account:'حسابي',messages:'مركز الرسائل',changePhoto:'تغيير الصورة',save:'حفظ',cancel:'إلغاء',dragHint:'اسحب لتحريك الصورة واستخدم المقياس للتكبير',saved:'تم الحفظ',oldPass:'كلمة المرور الحالية',newPass:'كلمة مرور جديدة (اتركها فارغة للإبقاء)',badOld:'كلمة المرور الحالية غير صحيحة.',profile:'البيانات الشخصية',uploading:'جارٍ الرفع…',soonPage:'هذا القسم سيتوفر في مرحلة قادمة.',phoneId:'رقم التليفون (المعرّف) — لا يمكن تغييره',menu:'القائمة',
+  hub:'My Hub',trNew:'تقرير فني جديد',trSub:'التقارير الفنية',trEmpty:'لا توجد تقارير بعد.',trSearch:'ابحث بالعميل أو المرجع أو الموقع…',trClient:'العميل',trPlant:'المصنع / الموقع',trRef:'رقم المرجع',trRev:'المراجعة',trDate:'التاريخ',trStatus:'الحالة',stat_draft:'مسودة',stat_review:'للمراجعة',stat_issued:'صادر',trObj:'هدف الخدمة',trEquip:'نوع المعدة',eq_piping:'مواسير',eq_vessels:'أوعية ضغط',eq_hx:'مبادلات حرارية',eq_psv:'صمامات أمان',eq_other:'أخرى',trOther:'حدد المعدة',trInputs:'المدخلات المُبلَّغ عنها',in_component:'المكوّن',in_material:'الخامة',in_dim:'القطر / السُمك',in_ind:'العيب الظاهر',in_hist:'تاريخ الخدمة',trHyp:'فرضيات التلف',trWp:'حزم أعمال النطاق',wp_title:'حزمة العمل',wp_desc:'الوصف',trOpt:'خدمات اختيارية',trMeth:'المنهجية',trMethNotes:'ملاحظات المنهجية',trDisp:'التصرف (Disposition)',di_finding:'الملاحظة / الحالة',di_action:'التصرف / الإجراء',trItp:'نقاط خطة الفحص (ITP)',itp_point:'نقطة الفحص',itp_type:'النوع',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'الصور',trAddPhoto:'إضافة صورة',trPhotoDesc:'وصف الصورة',trAddRow:'إضافة صف',trSubmit:'إرسال التقرير',trNeed:'العميل ونوع المعدة وهدف الخدمة مطلوبين.',photoBig:'إحدى الصور كبيرة جداً.',newRep:'تقرير فني جديد',trBy:'أعدّه',hi:'أهلاً',soon:'باقي الأقسام هتتضاف في المراحل الجاية.',logout:'تسجيل الخروج',loading:'جارٍ التحميل…',
+  inbox:'الوارد',sentBox:'المرسل',newMsg:'رسالة جديدة',selectDept:'القسم',writeMsg:'الرسالة',send:'إرسال',from:'من',to:'إلى',reply:'رد',close:'إغلاق',
+  noMsgs:'صندوق الوارد فارغ.',noSent:'لم ترسل أي رسائل بعد.',noPeople:'لا يوجد أشخاص معتمدون في هذا القسم حتى الآن.',pickPerson:'من فضلك اختر المستلم.',
+  msgSent:'تم إرسال الرسالة',msgSentTo:'تم التسليم إلى',newMsgFrom:'رسالة جديدة من',tooLong:'الرسالة طويلة جدًا (الحد الأقصى 2000 حرف).',notfound:'المستلم غير موجود.',forbidden:'غير مسموح.',auth:'من فضلك سجّل الدخول مرة أخرى.',
+  lib_companies:'الشركات',lib_technical:'البيانات الفنية',lib_documents:'المستندات',lib_hse:'السلامة والصحة المهنية (HSE)',libSub:'ملفات الشركات والبيانات الفنية والمستندات وسجلات السلامة',
+  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',fileBig:'حجم الملف كبير جدًا (الحد الأقصى 10 ميجا).',needFile:'من فضلك اختر ملفًا.',
+  tabApproved:'المعتمدة',tabPending:'قيد المراجعة',tabMine:'مساهماتي',search:'ابحث بالاسم…',addedBy:'أضافه',addedOn:'تاريخ الإضافة',approvedOn:'تاريخ الاعتماد',stPending:'في انتظار الموافقة',stRejected:'مرفوض',
+  libEmpty:'لا يوجد شيء هنا حتى الآن.',libSubT:'تم إرسال الطلب للمراجعة',libSubB:'سيراجعه الأدمن قبل ظهوره في المكتبة.',libAddedT:'تمت الإضافة للمكتبة',libAddedB:'تم الاعتماد تلقائيًا (أدمن).',
+  del:'حذف',confirmDel:'حذف هذا العنصر نهائيًا؟',newLib:'طلب إضافة جديد للمكتبة',libApproved:'تم اعتماد عنصر المكتبة',libRejected:'تم رفض عنصر المكتبة',open:'فتح',items:'عنصر',pendingN:'قيد المراجعة',
+  lib_track:'شيت المتابعة',all:'الكل',oSub:'مسار المبيعات — الفرص والمتابعات',oNew:'فرصة جديدة',oEdit:'تعديل الفرصة',oView:'الفرصة',oSearch:'ابحث بالشركة أو الشخص أو الخدمة…',oEmpty:'لا توجد فرص هنا حتى الآن.',oCompany:'الشركة',oKey:'الشخص المسؤول',oEmail:'البريد الإلكتروني',oService:'الخدمة / الاهتمام',oStage:'المرحلة',oPri:'الأولوية',oLast:'آخر تواصل',oNotes:'الخطوة التالية / ملاحظات',oNeedCo:'اسم الشركة مطلوب.',oBadEmail:'اكتب بريدًا إلكترونيًا صحيحًا.',oLocked:'مزامَنة ومقفلة',oLockedHint:'مزامَنة من تقرير/عرض — اسم الشركة والخدمة مقفولان.',
+  src_report:'من تقرير',src_offer:'من عرض',
+  st_lead:'عميل محتمل',st_first:'أول تواصل',st_meeting:'اجتماع / زيارة موقع',st_proposal:'تم إرسال العرض',st_negotiation:'تفاوض',st_won:'تم الفوز',st_lost:'خسارة',st_hold:'معلّق',
+  pr_auto:'تلقائي (حسب المرحلة)',pr_high:'عالية',pr_medium:'متوسطة',pr_low:'منخفضة',pr_none:'بدون'}
+};
+
+/* ================= api.js ================= */
+// POST as text/plain => no CORS preflight with Apps Script
+window.S = { token: localStorage.getItem('sss_token'), user: JSON.parse(localStorage.getItem('sss_user') || 'null') };
+window.sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+window.api = async (action, data = {}) => {
+  if (!CFG.API_URL) return { ok: false, error: 'noApi' };
+  try {
+    const r = await fetch(CFG.API_URL, { method: 'POST', body: JSON.stringify({ action, token: S.token, ...data }) });
+    return await r.json();
+  } catch (e) { return { ok: false, error: 'net' }; }
+};
+window.setSession = (token, user) => {
+  S.token = token; S.user = user;
+  token ? (localStorage.setItem('sss_token', token), localStorage.setItem('sss_user', JSON.stringify(user)))
+        : (localStorage.removeItem('sss_token'), localStorage.removeItem('sss_user'));
+};
+
+// password hash no longer depends on phone => login works with username OR phone
+window.pwHash = p => sha256('sss:' + p);
+
+/* ================= ui2.js ================= */
+// Phase 2: drawer, avatar (crop + upload), My Account
+const IC = {
+ hub:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+ library:'<path d="M4 5h4v15H4zM10 5h4v15h-4zM16 6l4 1-3 13-4-1z"/>',
+ account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ messages:'<path d="M4 5h16v11H9l-5 4z"/>',
+ logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+function avatarHTML(u, cls = '') {
+  const ini = esc((u.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
+  return u.avatar ? `<img class="av-img" src="${esc(u.avatar)}" referrerpolicy="no-referrer" alt="">` : `<span class="av-ini">${ini}</span>`;
+}
+function refreshAvatarBtn() { const b = $('#avBtn'); b.hidden = !S.user; if (S.user) b.innerHTML = avatarHTML(S.user); }
+function soonPage(k) { return `<div class="card"><h1>${t(k)}</h1><p class="soon">${t('soonPage')}</p></div>`; }
+
+function initDrawer() {
+  $('#avBtn').onclick = openDrawer;
+}
+function openDrawer() {
+  const d = $('#drawer'), u = S.user; if (!u) return;
+  d.innerHTML = `<div class="dh"><button class="avatar lg" id="dAv" aria-label="${t('changePhoto')}">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+    <h3>${esc(u.name)}</h3><span class="role">${t(u.role)}</span><small>${esc(u.phone)}</small></div>
+    <nav>${[['hub', '#/hub'], ['library', '#/library'], ['account', '#/account'], ['messages', '#/messages']].map(([k, h]) => `<a class="tile" href="${h}" data-k="${k}">${ico(k)}<span>${t(k)}</span></a>`).join('')}
+    <button class="tile out" id="dOut">${ico('logout')}<span>${t('logout')}</span></button></nav>`;
+  d.hidden = false; openOverlay(closeAll);
+  d.querySelectorAll('a.tile').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
+  $('#dOut').onclick = logout; $('#dAv').onclick = () => pickPhoto();
+}
+
+// ---------- photo picker + cropper ----------
+function pickPhoto() {
+  const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+  f.onchange = () => f.files[0] && cropAvatar(f.files[0]); f.click();
+}
+function cropAvatar(file) {
+  const img = new Image(); img.onload = () => {
+    const SZ = 280; let zoom = 1, ox = 0, oy = 0;
+    $('#drawer').hidden = true;
+    $('#modalHost').innerHTML = `<div class="pop"><h3>${t('changePhoto')}</h3><p class="hint">${t('dragHint')}</p>
+      <canvas id="cv" width="${SZ}" height="${SZ}" class="crop"></canvas>
+      <div class="zoom"><button class="icon-btn" id="zm">−</button><input id="zr" type="range" min="1" max="3" step="0.01" value="1"><button class="icon-btn" id="zp">+</button></div>
+      <div class="err" id="cer"></div><div class="row2"><button class="btn no" id="cc">${t('cancel')}</button><button class="btn" id="cs">${t('save')}</button></div></div>`;
+    openOverlay(closeAll);
+    const cv = $('#cv'), cx = cv.getContext('2d'), base = Math.max(SZ / img.width, SZ / img.height);
+    const clamp = () => { const mx = (img.width * base * zoom - SZ) / 2, my = (img.height * base * zoom - SZ) / 2; ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
+    const draw = (c, k) => { const w = img.width * base * zoom * k, h = img.height * base * zoom * k; c.fillStyle = '#fff'; c.fillRect(0, 0, SZ * k, SZ * k); c.drawImage(img, SZ * k / 2 - w / 2 + ox * k, SZ * k / 2 - h / 2 + oy * k, w, h); };
+    const redraw = () => { clamp(); draw(cx, 1); }; redraw();
+    const setZ = v => { zoom = Math.max(1, Math.min(3, v)); $('#zr').value = zoom; redraw(); };
+    $('#zr').oninput = e => setZ(+e.target.value); $('#zp').onclick = () => setZ(zoom + .2); $('#zm').onclick = () => setZ(zoom - .2);
+    let drag = null;
+    cv.onpointerdown = e => { drag = [e.clientX - ox, e.clientY - oy]; cv.setPointerCapture(e.pointerId); };
+    cv.onpointermove = e => { if (drag) { ox = e.clientX - drag[0]; oy = e.clientY - drag[1]; redraw(); } };
+    cv.onpointerup = () => drag = null;
+    cv.onwheel = e => { e.preventDefault(); setZ(zoom - Math.sign(e.deltaY) * .1); };
+    $('#cc').onclick = closeAll;
+    $('#cs').onclick = async () => {
+      $('#cs').disabled = true; $('#cs').textContent = t('uploading');
+      const o = document.createElement('canvas'); o.width = o.height = 400; draw(o.getContext('2d'), 400 / SZ);
+      let q = .9, url = o.toDataURL('image/jpeg', q);
+      while (url.length * .75 > 500 * 1024 && q > .3) { q -= .1; url = o.toDataURL('image/jpeg', q); }
+      const r = await api('uploadAvatar', { data: url.split(',')[1] });
+      if (!r.ok) { $('#cs').disabled = false; $('#cs').textContent = t('save'); return ($('#cer').textContent = t(r.error) || r.error); }
+      setSession(S.token, r.user); refreshAvatarBtn(); closeAll(); render();
+    };
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+// ---------- My Account ----------
+function accountPage() {
+  const u = S.user;
+  return `<div class="card auth" style="margin-top:0"><div style="text-align:center"><button class="avatar lg" id="aAv">${avatarHTML(u)}<i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+    <p><span class="role">${t(u.role)}</span></p></div><h1 style="margin-top:12px">${t('profile')}</h1>
+    ${field('aPh', 'phone', t('phoneId'), `value="${esc(u.phone)}" disabled`)}
+    ${field('aN', 'user', t('username'), `value="${esc(u.name)}" maxlength="40" autocapitalize="off" spellcheck="false"`)}
+    <div class="hint">${t('unRule')}</div>
+    ${field('aO', 'lock', t('oldPass'), 'type="password" autocomplete="current-password"', true)}
+    ${field('aP', 'lock', t('newPass'), 'type="password" autocomplete="new-password"', true)}
+    <div class="err" id="aE"></div><button class="btn" id="aS">${t('save')}</button></div>`;
+}
+function accountBind() {
+  $('#aAv').onclick = pickPhoto; limitInput($('#aN'), /[^A-Za-z _-]/g);
+  $('#aS').onclick = async () => {
+    const name = $('#aN').value.trim().replace(/\s+/g, ' '), np = $('#aP').value, op = $('#aO').value;
+    if (!name || (np && !op)) return ($('#aE').textContent = t('req'));
+    if (!NAME_RE.test(name)) return ($('#aE').textContent = t('badName'));
+    $('#aS').disabled = true;
+    const r = await api('updateProfile', { name, oldPassHash: op ? await pwHash(op) : '', newPassHash: np ? await pwHash(np) : '' });
+    $('#aS').disabled = false;
+    if (!r.ok) return ($('#aE').textContent = t(r.error) || r.error);
+    setSession(S.token, r.user); refreshAvatarBtn(); $('#aO').value = $('#aP').value = ''; $('#aE').textContent = ''; modal(CHECK, t('saved'), '');
+  };
+}
+
+// ---------- Phase 3.1: custom dropdown (same elevated + blurred popup look) & password eye ----------
+const CHEV = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', TICK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+function ddHTML(id, opts, val, ph) {
+  const o = opts.find(x => x.v === val);
+  return `<button type="button" class="dd-btn ${o ? '' : 'ph'}" id="${id}" data-v="${esc(o ? o.v : '')}" aria-haspopup="listbox"><span>${esc(o ? o.l : (ph || '—'))}</span>${CHEV}</button>`;
+}
+function closeDd() { const c = $('#ddCatch'), m = $('#ddMenu'); c && c.remove(); m && m.remove(); const b = document.querySelector('.dd-btn.open'); b && b.classList.remove('open'); }
+function ddBind(id, opts, cb) {
+  const btn = $('#' + id); if (!btn) return;
+  btn.onclick = () => {
+    closeDd(); btn.classList.add('open');
+    const c = document.createElement('div'); c.id = 'ddCatch'; c.className = 'dd-catch';
+    const m = document.createElement('div'); m.id = 'ddMenu'; m.className = 'pop dd'; m.setAttribute('role', 'listbox');
+    m.innerHTML = opts.map(o => `<button type="button" class="dd-item ${o.v === btn.dataset.v ? 'on' : ''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span>${TICK}</button>`).join('');
+    document.body.append(c, m);
+    const r = btn.getBoundingClientRect(), h = m.offsetHeight, room = innerHeight - r.bottom;
+    const top = room >= h + 14 || room >= r.top ? r.bottom + 6 : r.top - h - 6;
+    m.style.cssText = `left:${Math.max(8, Math.min(r.left, innerWidth - r.width - 8))}px;top:${Math.max(8, top)}px;width:${r.width}px`;
+    c.onclick = closeDd;
+    m.querySelectorAll('.dd-item').forEach(i => i.onclick = () => {
+      const o = opts.find(x => x.v === i.dataset.v);
+      btn.dataset.v = o.v; btn.classList.remove('ph'); btn.firstElementChild.textContent = o.l; closeDd(); cb && cb(o.v);
+    });
+  };
+}
+document.addEventListener('keydown', e => e.key === 'Escape' && closeDd());
+
+const EYE = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
+const FI = {
+  user: '<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'
+};
+function field(id, icon, label, attrs = '', pw = false) {
+  return `<label for="${id}">${label}</label><div class="fld ${pw ? 'pw' : ''}"><svg viewBox="0 0 24 24">${FI[icon]}</svg><input id="${id}" ${attrs}>${pw ? `<button type="button" class="eye" data-eye="${id}" aria-label="${t('showPw')}">${EYE}</button>` : ''}</div>`;
+}
+function bindEyes() {
+  document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => {
+    const i = $('#' + b.dataset.eye), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; b.innerHTML = show ? EYE_OFF : EYE; b.setAttribute('aria-label', t(show ? 'hidePw' : 'showPw'));
+  });
+}
+// username filter: English letters + space + _ + - only
+const NAME_RE = /^[A-Za-z][A-Za-z _-]{1,39}$/;
+function limitInput(el, re) { el.addEventListener('input', () => { const v = el.value.replace(re, ''); if (v !== el.value) { el.value = v; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } }); }
+
+/* ================= messages.js ================= */
+// Phase 3: Messaging Center (inbox / sent / compose: department -> person -> write -> send)
+const MSG = { tab: 'inbox', items: [], dir: null };
+const WARN = '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>';
+const fmtDate = s => new Date(s).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+
+function messagesPage() {
+  return `<div class="msgs"><div class="mhead"><h1>${t('messages')}</h1><button class="btn sm" id="mNew">+ ${t('newMsg')}</button></div>
+    <div class="tabs" id="mTabs"><button data-tab="inbox">${t('inbox')}<b class="cnt" id="mCnt" hidden></b></button><button data-tab="sent">${t('sentBox')}</button></div>
+    <div class="card mlist" id="mList"><div class="empty">${t('loading')}</div></div></div>`;
+}
+
+function messagesBind() {
+  MSG.items = []; MSG.dir = null;
+  $('#mNew').onclick = () => composeMsg();
+  document.querySelectorAll('#mTabs button').forEach(b => b.onclick = () => { MSG.tab = b.dataset.tab; msgPaint(); });
+  document.querySelectorAll('#mTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === MSG.tab));
+  msgLoad();
+}
+
+async function msgLoad() {
+  const r = await api('messages');
+  if (!$('#mList')) return;                       // user left the page meanwhile
+  if (!r.ok) { if (r.error === 'auth') return logout(); $('#mList').innerHTML = `<div class="empty">${esc(t(r.error))}</div>`; return; }
+  MSG.items = r.items; msgPaint();
+}
+
+function msgPaint() {
+  if (!$('#mList')) return;
+  document.querySelectorAll('#mTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === MSG.tab));
+  const inbox = MSG.items.filter(m => !m.mine), unread = inbox.filter(m => !m.read).length;
+  const c = $('#mCnt'); c.hidden = !unread; c.textContent = unread;
+  const list = MSG.tab === 'inbox' ? inbox : MSG.items.filter(m => m.mine);
+  $('#mList').innerHTML = list.length ? list.map(m => {
+    const p = m.mine ? m.to : m.from, un = !m.mine && !m.read;
+    return `<button class="mrow ${un ? 'unread' : ''}" data-id="${esc(m.id)}"><span class="avatar sm">${avatarHTML(p)}</span>
+      <span class="mmain"><span class="mtop"><b>${esc(p.name)}</b><em>${t(p.role)}</em><time>${fmtDate(m.createdAt)}</time></span>
+      <span class="mprev">${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
+  }).join('') : `<div class="empty">${t(MSG.tab === 'inbox' ? 'noMsgs' : 'noSent')}</div>`;
+  $('#mList').querySelectorAll('.mrow').forEach(b => b.onclick = () => openMsg(MSG.items.find(m => m.id === b.dataset.id)));
+}
+
+function openMsg(m) {
+  if (!m) return;
+  const p = m.mine ? m.to : m.from;
+  $('#modalHost').innerHTML = `<div class="pop wide"><div class="mdh"><span class="avatar sm">${avatarHTML(p)}</span>
+    <div><b>${t(m.mine ? 'to' : 'from')}: ${esc(p.name)}</b><small>${t(p.role)} · ${fmtDate(m.createdAt)}</small></div></div>
+    <div class="mbody">${esc(m.body)}</div>
+    <div class="row2"><button class="btn ghost" id="xc">${t('close')}</button>${m.mine ? '' : `<button class="btn" id="xr">${t('reply')}</button>`}</div></div>`;
+  openOverlay(closeAll); $('#xc').onclick = closeAll;
+  if (!m.mine) $('#xr').onclick = () => composeMsg(m.from);
+  if (!m.mine && !m.read) { m.read = true; msgPaint(); api('markMsgRead', { ids: [m.id] }); }
+}
+
+async function composeMsg(pre) {
+  if (!MSG.dir) {
+    const r = await api('directory');
+    if (!r.ok) return modal(WARN, t('messages'), t(r.error) || r.error);
+    MSG.dir = r.items;
+  }
+  const DEPTS = ['admin', 'technical', 'sales', 'financial'].map(r => ({ v: r, l: t(r) }));
+  let dept = pre ? pre.role : '', to = pre || null;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('newMsg')}</h3>
+    <label>${t('selectDept')}</label>
+    ${ddHTML('cD', DEPTS, dept, t('pickDept'))}
+    <div id="cP" class="plist"></div>
+    <label>${t('writeMsg')}</label><textarea id="cB" rows="5" maxlength="2000"></textarea>
+    <div class="err" id="cE"></div>
+    <div class="row2"><button class="btn ghost" id="cC">${t('cancel')}</button><button class="btn" id="cS">${t('send')}</button></div></div>`;
+  openOverlay(closeAll); $('#cC').onclick = closeAll;
+  const people = () => {
+    const box = $('#cP'), list = MSG.dir.filter(u => u.role === dept);
+    box.innerHTML = !dept ? '' : list.length ? list.map(u => `<button class="prow ${to && to.phone === u.phone ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(u.phone)}</small></span></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
+    box.querySelectorAll('.prow').forEach(b => b.onclick = () => { to = MSG.dir.find(u => u.phone === b.dataset.p); people(); $('#cB').focus(); });
+  };
+  ddBind('cD', DEPTS, v => { dept = v; if (to && to.role !== dept) to = null; people(); });
+  people();
+  $('#cS').onclick = async () => {
+    const body = $('#cB').value.trim();
+    if (!to || !body) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
+    $('#cS').disabled = true; $('#cE').textContent = '';
+    const r = await api('sendMessage', { toPhone: to.phone, body });
+    if (!r.ok) { $('#cS').disabled = false; return ($('#cE').textContent = t(r.error) || r.error); }
+    const name = to.name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
+    if ($('#mList')) { MSG.tab = 'sent'; msgLoad(); }
+  };
+}
+
+/* ================= library.js ================= */
+// Phase 4: Library  (#/library = sections, #/library/<type> = list). Add data -> pending -> admin approves.
+const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet arrive in phases 5-8
+const LIB = { items: [], loaded: false, tab: 'approved', q: '' };
+const MAX_FILE = 10 * 1024 * 1024;
+const LI = {
+  companies: '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M8 10h1M12 10h1M16 10h1"/>',
+  technical: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  documents: '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',
+  track: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  hse: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  clip: '<path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"/>'
+};
+const lico = k => `<svg viewBox="0 0 24 24">${LI[k]}</svg>`;
+const fmtD = s => s ? new Date(s).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium' }) : '—';
+const fmtSize = n => !n ? '' : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+const libType = () => { const p = location.hash.split('/')[2]; return LIB_TYPES.includes(p) || p === 'track' ? p : ''; };
+
+const libraryOpen = () => location.hash.startsWith('#/library') && !!$('#lAdd');
+function libraryPage() {
+  const ty = libType();
+  if (ty === 'track') return salesPage(true);
+  if (!ty) return `<div class="lib"><div class="mhead"><div><h1>${t('library')}</h1><p class="sub" style="margin:2px 0 0">${t('libSub')}</p></div>
+      <button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
+    <div class="lgrid" id="lGrid">${[...LIB_TYPES, 'track'].map(k => `<a class="lcard" href="#/library/${k}"><span class="lic">${lico(k)}</span><b>${t('lib_' + k)}</b><small id="lc_${k}">&nbsp;</small></a>`).join('')}</div></div>`;
+  const adm = S.user.role === 'admin';
+  return `<div class="lib"><div class="mhead"><h1>${t('lib_' + ty)}</h1><button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
+    <div class="tabs" id="lTabs"><button data-tab="approved">${t('tabApproved')}</button><button data-tab="pending">${t(adm ? 'tabPending' : 'tabMine')}<b class="cnt" id="lCnt" hidden></b></button></div>
+    <input id="lQ" class="lsearch" type="search" placeholder="${t('search')}" value="${esc(LIB.q)}">
+    <div class="card mlist" id="lList"><div class="empty">${t('loading')}</div></div></div>`;
+}
+
+function libraryBind() {
+  const ty = libType();
+  if (ty === 'track') return salesBind();
+  $('#lAdd').onclick = () => libAddPop(ty);
+  if (ty) {
+    LIB.tab = 'approved';
+    document.querySelectorAll('#lTabs button').forEach(b => b.onclick = () => { LIB.tab = b.dataset.tab; libPaint(); });
+    $('#lQ').oninput = e => { LIB.q = e.target.value; libPaint(); };
+  }
+  libLoad();
+}
+
+async function libLoad() {
+  const r = await api('libList');
+  if (!$('#lAdd')) return;                       // user left the page meanwhile
+  if (!r.ok) { if (r.error === 'auth') return logout(); const l = $('#lList') || $('#lGrid'); if (l) l.innerHTML = `<div class="empty">${esc(t(r.error))}</div>`; return; }
+  LIB.items = r.items; LIB.loaded = true; libPaint();
+}
+
+function libPaint() {
+  if (!LIB.loaded) return;
+  const ty = libType(), adm = S.user.role === 'admin';
+  if (!ty) {
+    LIB_TYPES.forEach(k => {
+      const el = $('#lc_' + k); if (!el) return;
+      const n = LIB.items.filter(x => x.type === k && x.status === 'approved').length, p = adm ? LIB.items.filter(x => x.type === k && x.status === 'pending').length : 0;
+      el.innerHTML = `${n} ${t('items')}${p ? ` · <span class="pn">${p} ${t('pendingN')}</span>` : ''}`;
+    });
+    return;
+  }
+  if (!$('#lList')) return;
+  const all = LIB.items.filter(x => x.type === ty);
+  const approved = all.filter(x => x.status === 'approved'), other = all.filter(x => x.status !== 'approved');
+  const pend = other.filter(x => x.status === 'pending').length, c = $('#lCnt'); c.hidden = !pend; c.textContent = pend;
+  document.querySelectorAll('#lTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === LIB.tab));
+  const q = LIB.q.trim().toLowerCase(), list = (LIB.tab === 'approved' ? approved : other).filter(x => !q || x.name.toLowerCase().includes(q));
+  $('#lList').innerHTML = list.length ? list.map(libRow).join('') : `<div class="empty">${t('libEmpty')}</div>`;
+  $('#lList').querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
+    b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true);
+    const r = await api('libDecide', { id: b.dataset.id, approve: b.dataset.dec === '1' });
+    if (!r.ok) return modal(WARN, t('library'), t(r.error) || r.error);
+    libLoad();
+  });
+  $('#lList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => libConfirmDel(b.dataset.del));
+}
+
+function libRow(x) {
+  const adm = S.user.role === 'admin', img = /^image\//.test(x.mime);
+  const thumb = img ? `<img src="${esc(x.url)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : lico('file');
+  const st = x.status === 'pending' ? `<span class="chip wait">${t('stPending')}</span>` : x.status === 'rejected' ? `<span class="chip bad">${t('stRejected')}</span>` : '';
+  const meta = `${t('addedBy')}: ${esc(x.addedByName)} · ${t('addedOn')}: ${fmtD(x.addedAt)}${x.status === 'approved' ? ` · ${t('approvedOn')}: ${fmtD(x.approvedAt)}` : ''}${x.size ? ` · ${fmtSize(x.size)}` : ''}`;
+  const canDel = adm || (x.mine && x.status !== 'approved');
+  const act = (adm && x.status === 'pending' ? `<button class="btn sm" data-dec="1" data-id="${esc(x.id)}">${t('approve')}</button><button class="btn sm no" data-dec="0" data-id="${esc(x.id)}">${t('reject')}</button>` : '')
+    + (canDel ? `<button class="icon-btn lx" data-del="${esc(x.id)}" aria-label="${t('del')}">${lico('trash')}</button>` : '');
+  return `<div class="lrow"><a class="lfile" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="lthumb">${thumb}</span>
+    <span class="lmain"><b>${esc(x.name)}</b><small>${meta}</small>${st}</span></a>${act ? `<div class="lact">${act}</div>` : ''}</div>`;
+}
+
+function libConfirmDel(id) {
+  $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${WARN}</div><h3>${t('del')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('confirmDel')}</p>
+    <div class="row2"><button class="btn ghost" id="dC">${t('cancel')}</button><button class="btn no" id="dY">${t('del')}</button></div></div>`;
+  openOverlay(closeAll); $('#dC').onclick = closeAll;
+  $('#dY').onclick = async () => { $('#dY').disabled = true; const r = await api('libDelete', { id }); closeAll(); if (!r.ok) return modal(WARN, t('library'), t(r.error) || r.error); libLoad(); };
+}
+
+// ---------- read file (images are shrunk client-side to keep uploads light) ----------
+const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+function shrinkImage(f) {
+  return new Promise(res => {
+    const im = new Image(); im.onerror = () => res(null);
+    im.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', .85).split(',')[1]);
+    };
+    im.src = URL.createObjectURL(f);
+  });
+}
+
+// ---------- Add data popup ----------
+function libAddPop(pre) {
+  const TYPES = LIB_TYPES.map(k => ({ v: k, l: t('lib_' + k) })); let file = null;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('addData')}</h3>
+    <label>${t('docType')}</label>${ddHTML('aT', TYPES, pre || '', t('pickType'))}
+    <label for="aNm">${t('docName')}</label><input id="aNm" maxlength="120" autocomplete="off">
+    <label>${t('chooseFile')}</label>
+    <button type="button" class="filebtn" id="aF">${lico('clip')}<span id="aFn">${t('noFile')}</span></button>
+    <div class="err" id="aEr"></div>
+    <div class="row2"><button class="btn ghost" id="aC">${t('cancel')}</button><button class="btn" id="aS2">${t('submit')}</button></div></div>`;
+  openOverlay(closeAll); $('#aC').onclick = closeAll; ddBind('aT', TYPES);
+  $('#aF').onclick = () => {
+    const f = document.createElement('input'); f.type = 'file';
+    f.onchange = () => {
+      const x = f.files[0]; if (!x) return;
+      if (x.size > MAX_FILE) { $('#aEr').textContent = t('fileBig'); return; }
+      file = x; $('#aEr').textContent = ''; $('#aFn').textContent = x.name + ' · ' + fmtSize(x.size);
+      if (!$('#aNm').value.trim()) $('#aNm').value = x.name.replace(/\.[^.]+$/, '').slice(0, 120);
+    };
+    f.click();
+  };
+  $('#aS2').onclick = async () => {
+    const type = $('#aT').dataset.v, name = $('#aNm').value.trim();
+    if (!type || !name) return ($('#aEr').textContent = t('req'));
+    if (!file) return ($('#aEr').textContent = t('needFile'));
+    $('#aS2').disabled = true; $('#aS2').textContent = t('uploading'); $('#aEr').textContent = '';
+    let data, fileName = file.name, mime = file.type || 'application/octet-stream';
+    if (/^image\/(jpeg|png|webp|bmp)$/.test(mime)) { const s = await shrinkImage(file); if (s) { data = s; mime = 'image/jpeg'; fileName = fileName.replace(/\.[^.]+$/, '') + '.jpg'; } }
+    if (!data) data = await toB64(file);
+    const r = await api('libAdd', { type, name, data, fileName, mime });
+    if (!r.ok) { $('#aS2').disabled = false; $('#aS2').textContent = t('submit'); return ($('#aEr').textContent = t(r.error) || r.error); }
+    closeAll(); modal(CHECK, t(r.status === 'approved' ? 'libAddedT' : 'libSubT'), t(r.status === 'approved' ? 'libAddedB' : 'libSubB'));
+    if ($('#lAdd')) libLoad();
+  };
+}
+
+/* ================= sales.js ================= */
+// Phase 5: Sales pipeline (My Hub for sales/admin) + read-only Track Sheet in Library
+const OPP = { items: [], loaded: false, stage: '', q: '', ro: false };
+const STAGES = [['lead', '#6b7a99'], ['first', '#3b82c4'], ['meeting', '#8b5cf6'], ['proposal', '#d9822b'], ['negotiation', '#e0a800'], ['won', '#3f9d1f'], ['lost', '#e5484d'], ['hold', '#8a8f98']];
+const STAGE_COLOR = Object.fromEntries(STAGES);
+const PRIS = ['high', 'medium', 'low', 'none'];
+const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+const isSalesUser = () => S.user && (S.user.role === 'sales' || S.user.role === 'admin');
+const fmtDay = s => s ? new Date(s + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium' }) : '—';
+
+function salesPage(ro) {
+  OPP.ro = !!ro;
+  return `<div class="sales"><div class="mhead"><div><h1>${t(ro ? 'lib_track' : 'hub')}</h1><p class="sub" style="margin:2px 0 0">${t('oSub')}</p></div>
+    ${ro ? '' : `<button class="btn sm" id="oNew">${lico('plus')} ${t('oNew')}</button>`}</div>
+    <div class="osum" id="oSum"></div>
+    <input id="oQ" class="lsearch" type="search" placeholder="${t('oSearch')}" value="${esc(OPP.q)}">
+    <div class="olist" id="oList"><div class="empty card">${t('loading')}</div></div></div>`;
+}
+function salesBind() {
+  if (!$('#oList')) return;
+  OPP.stage = ''; OPP.loaded = false;
+  if ($('#oNew')) $('#oNew').onclick = () => oppPop(null);
+  $('#oQ').oninput = e => { OPP.q = e.target.value; oppPaint(); };
+  oppLoad();
+}
+async function oppLoad() {
+  const r = await api('oppList');
+  if (!$('#oList')) return;
+  if (!r.ok) { if (r.error === 'auth') return logout(); $('#oList').innerHTML = `<div class="empty card">${esc(t(r.error) || r.error)}</div>`; return; }
+  OPP.items = r.items; OPP.loaded = true; oppPaint();
+}
+function oppPaint() {
+  if (!OPP.loaded || !$('#oList')) return;
+  const cnt = k => OPP.items.filter(o => o.stage === k).length;
+  $('#oSum').innerHTML = `<button class="ochip ${OPP.stage ? '' : 'on'}" data-s=""><b>${OPP.items.length}</b>${t('all')}</button>` +
+    STAGES.map(([k, c]) => `<button class="ochip ${OPP.stage === k ? 'on' : ''}" data-s="${k}" style="--sc:${c}"><b>${cnt(k)}</b>${t('st_' + k)}</button>`).join('');
+  $('#oSum').querySelectorAll('.ochip').forEach(b => b.onclick = () => { OPP.stage = OPP.stage === b.dataset.s ? '' : b.dataset.s; oppPaint(); });
+  const q = OPP.q.trim().toLowerCase();
+  const list = OPP.items.filter(o => (!OPP.stage || o.stage === OPP.stage) && (!q || [o.company, o.keyPerson, o.service, o.phone, o.email].some(v => String(v || '').toLowerCase().includes(q))));
+  $('#oList').innerHTML = list.length ? list.map(oppRow).join('') : `<div class="empty card">${t('oEmpty')}</div>`;
+  $('#oList').querySelectorAll('.orow').forEach(r => r.onclick = () => oppPop(OPP.items.find(o => o.id === r.dataset.id)));
+  $('#oList').querySelectorAll('.orow a').forEach(a => a.onclick = e => e.stopPropagation());
+}
+function oppRow(o) {
+  const pri = o.priority && o.priority !== 'none' ? `<span class="pri p-${o.priority}">${t('pr_' + o.priority)}</span>` : '';
+  const contact = [o.keyPerson && esc(o.keyPerson), o.phone && `<a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>`, o.email && `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`].filter(Boolean).join(' · ');
+  return `<div class="orow" data-id="${esc(o.id)}" style="--sc:${STAGE_COLOR[o.stage] || '#888'}">
+    <div class="otop"><b>${esc(o.company)}</b><span class="chip st">${t('st_' + o.stage)}</span></div>
+    ${contact ? `<div class="osub">${contact}</div>` : ''}${o.service ? `<div class="osvc">${esc(o.service)}</div>` : ''}
+    <div class="ometa">${pri}<span>${t('oLast')}: ${fmtDay(o.lastContact)}</span>${o.source !== 'manual' ? `<span class="olock" title="${t('oLocked')}">${LOCK}${t('src_' + o.source)}</span>` : ''}<span class="oown">${esc(o.ownerName || '')}</span></div>
+    ${o.notes ? `<div class="onote">${esc(o.notes)}</div>` : ''}</div>`;
+}
+
+// ---------- add / edit / view popup ----------
+function oppPop(o) {
+  const isNew = !o, ro = !isNew && (OPP.ro || !o.canEdit), full = isNew || o.fullEdit;
+  const stOpts = STAGES.map(([k]) => ({ v: k, l: t('st_' + k) }));
+  const prOpts = [{ v: 'auto', l: t('pr_auto') }, ...PRIS.map(k => ({ v: k, l: t('pr_' + k) }))];
+  const stage = o ? o.stage : 'lead', pri = o && o.priMan ? o.priority : 'auto';
+  const inp = (id, label, val, extra = '', dis = false) => `<label for="${id}">${label}</label><input id="${id}" value="${esc(val || '')}" ${extra} ${dis ? 'disabled' : ''}>`;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t(isNew ? 'oNew' : ro ? 'oView' : 'oEdit')}</h3>
+    ${!isNew && o.source !== 'manual' ? `<div class="chip wait" style="margin-top:6px">${LOCK} ${t('oLockedHint')}</div>` : ''}
+    ${inp('oCo', t('oCompany'), o && o.company, 'maxlength="120" autocomplete="off"', ro || !full)}
+    ${inp('oKp', t('oKey'), o && o.keyPerson, 'maxlength="80" autocomplete="off"', ro)}
+    ${inp('oPh', t('phone'), o && o.phone, 'inputmode="tel" maxlength="30"', ro)}
+    ${inp('oEm', t('oEmail'), o && o.email, 'type="email" maxlength="80" autocapitalize="off"', ro)}
+    ${inp('oSv', t('oService'), o && o.service, 'maxlength="200" autocomplete="off"', ro || !full)}
+    <label>${t('oStage')}</label>${ddHTML('oSt', stOpts, stage)}
+    <label>${t('oPri')}</label>${ddHTML('oPr', prOpts, pri)}
+    ${inp('oLc', t('oLast'), o && o.lastContact, 'type="date"', ro)}
+    <label for="oNt">${t('oNotes')}</label><textarea id="oNt" rows="3" maxlength="600" ${ro ? 'disabled' : ''}>${esc(o ? o.notes : '')}</textarea>
+    <div class="err" id="oEr"></div>
+    <div class="row2"><button class="btn ghost" id="oC">${t(ro ? 'close' : 'cancel')}</button>${ro ? '' : `<button class="btn" id="oS">${t('save')}</button>`}</div>
+    ${!isNew && o.canDel ? `<button class="btn no" id="oD" style="margin-top:10px">${t('del')}</button>` : ''}</div>`;
+  openOverlay(closeAll); $('#oC').onclick = closeAll;
+  ddBind('oSt', stOpts); ddBind('oPr', prOpts);
+  if (ro) { $('#oSt').disabled = $('#oPr').disabled = true; return; }
+  limitInput($('#oPh'), /[^\d+\-\s()]/g);
+  $('#oS').onclick = async () => {
+    const data = { company: $('#oCo').value, keyPerson: $('#oKp').value, phone: $('#oPh').value, email: $('#oEm').value, service: $('#oSv').value, stage: $('#oSt').dataset.v, priority: $('#oPr').dataset.v, lastContact: $('#oLc').value, notes: $('#oNt').value };
+    if (!data.company.trim()) return ($('#oEr').textContent = t('oNeedCo'));
+    if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) return ($('#oEr').textContent = t('oBadEmail'));
+    $('#oS').disabled = true; $('#oEr').textContent = '';
+    const r = await api(isNew ? 'oppAdd' : 'oppUpdate', isNew ? data : { id: o.id, ...data });
+    if (!r.ok) { $('#oS').disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
+    closeAll(); oppLoad();
+  };
+  if ($('#oD')) $('#oD').onclick = () => {
+    $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${WARN}</div><h3>${t('del')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('confirmDel')}</p>
+      <div class="row2"><button class="btn ghost" id="dC">${t('cancel')}</button><button class="btn no" id="dY">${t('del')}</button></div></div>`;
+    $('#dC').onclick = closeAll;
+    $('#dY').onclick = async () => { $('#dY').disabled = true; const r = await api('oppDelete', { id: o.id }); closeAll(); if (!r.ok) return modal(WARN, t('hub'), t(r.error) || r.error); oppLoad(); };
+  };
+}
+
+/* ===== tech.js ===== */
+const EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_ST = ['draft', 'review', 'issued'], METHS = ['VT', 'MT', 'UT'];
+const isTech = () => S.user && S.user.role === 'technical';
+const TR = { items: [], loaded: false, q: '', photos: [], cur: null };
+const eqLabel = r => r.equipType === 'other' && r.equipOther ? r.equipOther : t('eq_' + r.equipType);
+const IN_COLS = [['component', 'in_component'], ['material', 'in_material'], ['dim', 'in_dim'], ['indication', 'in_ind'], ['history', 'in_hist']];
+const WP_COLS = [['title', 'wp_title'], ['desc', 'wp_desc']], DI_COLS = [['finding', 'di_finding'], ['action', 'di_action']], IT_COLS = [['point', 'itp_point'], ['type', 'itp_type', ['hold', 'witness', 'review']]];
+
+function trRow(cols, v = {}) {
+  return `<div class="trow"><button type="button" class="trx" aria-label="x">×</button>${cols.map(([k, l, sel]) => sel
+    ? `<select data-k="${k}">${sel.map(o => `<option value="${o}" ${v[k] === o ? 'selected' : ''}>${t('itp_' + o)}</option>`).join('')}</select>`
+    : `<input data-k="${k}" maxlength="200" placeholder="${esc(t(l))}" value="${esc(v[k] || '')}">`).join('')}</div>`;
+}
+function trRowsHTML(id, cols) { return `<div class="trows" id="${id}">${trRow(cols)}</div><button type="button" class="btn ghost sm tradd" data-for="${id}">+ ${t('trAddRow')}</button>`; }
+function trRowsBind(id, cols) {
+  const box = $('#' + id);
+  box.onclick = e => { if (e.target.classList.contains('trx')) { e.target.closest('.trow').remove(); if (!box.children.length) box.insertAdjacentHTML('beforeend', trRow(cols)); } };
+  document.querySelector(`.tradd[data-for="${id}"]`).onclick = () => { if (box.children.length < 20) box.insertAdjacentHTML('beforeend', trRow(cols)); };
+}
+const trRowsGet = id => [...$('#' + id).children].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]))).filter(o => Object.entries(o).some(([k, v]) => k !== 'type' && v));
+
+// photo ≤ ~480KB (JPEG, shrinks size/quality until it fits)
+function shrinkTo500(f) {
+  return new Promise(res => {
+    const im = new Image(); im.onerror = () => res(null);
+    im.onload = () => {
+      let side = Math.min(1600, Math.max(im.width, im.height)), q = .8, out = '';
+      for (let i = 0; i < 8; i++) {
+        const k = side / Math.max(im.width, im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', q).split(',')[1];
+        if (out.length * .75 <= 480000) break; q = Math.max(.5, q - .08); side = Math.round(side * .85);
+      }
+      res(out);
+    };
+    im.src = URL.createObjectURL(f);
+  });
+}
+function trPhotosPaint() {
+  $('#trPh').innerHTML = TR.photos.map((p, i) => `<div class="tph"><img src="data:image/jpeg;base64,${p.b64}" alt=""><input data-i="${i}" maxlength="200" placeholder="${esc(t('trPhotoDesc'))}" value="${esc(p.desc)}"><button type="button" class="btn no sm" data-x="${i}" style="margin:6px;width:calc(100% - 12px)">${t('del')}</button></div>`).join('');
+  $('#trPh').querySelectorAll('input').forEach(i => i.oninput = () => TR.photos[i.dataset.i].desc = i.value);
+  $('#trPh').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { TR.photos.splice(b.dataset.x, 1); trPhotosPaint(); });
+}
+
+// ---------- hub list (technical) ----------
+function techPage() {
+  return `<div class="sales"><div class="mhead"><div><h1>${t('hub')}</h1><p class="sub" style="margin:2px 0 0">${t('trSub')}</p></div>
+    <button class="btn sm" id="trNew">${lico('plus')} ${t('trNew')}</button></div>
+    <input id="trQ" class="lsearch" type="search" placeholder="${t('trSearch')}" value="${esc(TR.q)}"><div class="olist" id="trList"><div class="empty card">${t('loading')}</div></div></div>`;
+}
+async function techBind() {
+  $('#trNew').onclick = () => (location.hash = '#/report/new');
+  $('#trQ').oninput = e => { TR.q = e.target.value; trPaint(); };
+  const r = await api('trList'); if (!$('#trList')) return;
+  if (!r.ok) { if (r.error === 'auth') return logout(); $('#trList').innerHTML = `<div class="empty card">${esc(t(r.error) || r.error)}</div>`; return; }
+  TR.items = r.items; TR.loaded = true; trPaint();
+}
+function trPaint() {
+  if (!$('#trList')) return; const q = TR.q.trim().toLowerCase();
+  const list = TR.items.filter(r => !q || [r.client, r.plant, r.ref, r.createdByName].some(v => String(v || '').toLowerCase().includes(q)));
+  $('#trList').innerHTML = list.length ? list.map(r => `<div class="orow" data-id="${esc(r.id)}" style="--sc:var(--g)"><div class="otop"><b>${esc(r.client)}</b><span class="chip st">${t('stat_' + r.status)}</span></div>
+    <div class="osub">${esc(r.ref || '—')} · ${t('trRev')} ${esc(r.rev || '0')}${r.plant ? ' · ' + esc(r.plant) : ''}</div><div class="osvc">${esc(eqLabel(r))}</div>
+    <div class="ometa"><span>${fmtDay(r.date)}</span><span class="oown">${esc(r.createdByName)}</span></div></div>`).join('') : `<div class="empty card">${t('trEmpty')}</div>`;
+  $('#trList').querySelectorAll('.orow').forEach(el => el.onclick = () => (location.hash = '#/report/' + el.dataset.id));
+}
+
+// ---------- report page: new form / read-only view ----------
+function reportPage() {
+  const id = location.hash.split('/')[2];
+  if (id === 'new') return (isTech() || S.user.role === 'admin') ? trForm() : `<div class="card"><p class="soon">${t('forbidden')}</p></div>`;
+  return `<div class="card" id="trView"><div class="empty">${t('loading')}</div></div>`;
+}
+function reportBind() {
+  const id = location.hash.split('/')[2];
+  if (id === 'new') return $('#trSend') && trFormBind();
+  trViewLoad(id);
+}
+function trForm() {
+  TR.photos = [];
+  const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
+  const f = (id, l, extra = '') => `<label for="${id}">${t(l)}</label><input id="${id}" maxlength="120" autocomplete="off" ${extra}>`;
+  const ta = (id, l, n = 3000) => `<label for="${id}">${t(l)}</label><textarea id="${id}" rows="3" maxlength="${n}"></textarea>`;
+  return `<div class="card trf"><h1>${t('trNew')}</h1>
+    ${f('trCl', 'trClient')}${f('trPl', 'trPlant')}${f('trRf', 'trRef')}${f('trRv', 'trRev', 'value="00"')}
+    <label for="trDt">${t('trDate')}</label><input id="trDt" type="date" value="${new Date().toISOString().slice(0, 10)}">
+    <label>${t('trStatus')}</label>${ddHTML('trSt', st, 'draft')}
+    <label>${t('trEquip')}</label>${ddHTML('trEq', eq, '', t('pickType'))}<div id="trOtW" hidden>${f('trOt', 'trOther')}</div>
+    ${ta('trOb', 'trObj')}
+    <div class="trsec"><h3>${t('trInputs')}</h3>${trRowsHTML('trIn', IN_COLS)}</div>
+    ${ta('trHy', 'trHyp')}
+    <div class="trsec"><h3>${t('trWp')}</h3>${trRowsHTML('trWp', WP_COLS)}</div>
+    ${ta('trOp', 'trOpt', 2000)}
+    <div class="trsec"><h3>${t('trMeth')}</h3><div class="tchk">${METHS.map(m => `<label><input type="checkbox" value="${m}">${m}</label>`).join('')}</div>${ta('trMn', 'trMethNotes', 1000)}</div>
+    <div class="trsec"><h3>${t('trDisp')}</h3>${trRowsHTML('trDi', DI_COLS)}</div>
+    <div class="trsec"><h3>${t('trItp')}</h3>${trRowsHTML('trIt', IT_COLS)}</div>
+    <div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid" id="trPh"></div><input type="file" id="trFile" accept="image/*" multiple hidden>
+      <button type="button" class="btn ghost sm tradd" id="trAddPh">${lico('plus')} ${t('trAddPhoto')}</button></div>
+    <div class="err" id="trEr"></div><button class="btn" id="trSend">${t('trSubmit')}</button></div>`;
+}
+function trFormBind() {
+  const eq = EQ.map(k => ({ v: k, l: t('eq_' + k) })), st = TR_ST.map(k => ({ v: k, l: t('stat_' + k) }));
+  ddBind('trSt', st); ddBind('trEq', eq, v => { $('#trOtW').hidden = v !== 'other'; });
+  const eb = $('#trEq'); new MutationObserver(() => ($('#trOtW').hidden = eb.dataset.v !== 'other')).observe(eb, { attributes: true, attributeFilter: ['data-v'] });
+  [['trIn', IN_COLS], ['trWp', WP_COLS], ['trDi', DI_COLS], ['trIt', IT_COLS]].forEach(([id, c]) => trRowsBind(id, c));
+  $('#trAddPh').onclick = () => $('#trFile').click();
+  $('#trFile').onchange = async e => {
+    for (const f of [...e.target.files]) { if (TR.photos.length >= 8) break; const b = await shrinkTo500(f); if (b) TR.photos.push({ b64: b, desc: '' }); }
+    e.target.value = ''; trPhotosPaint();
+  };
+  $('#trSend').onclick = async () => {
+    const v = id => $('#' + id).value.trim(), er = $('#trEr');
+    if (!v('trCl') || !v('trOb') || !$('#trEq').dataset.v) return (er.textContent = t('trNeed'));
+    er.textContent = ''; $('#trSend').disabled = true; loading(true);
+    const data = { client: v('trCl'), plant: v('trPl'), ref: v('trRf'), rev: v('trRv'), date: v('trDt'), status: $('#trSt').dataset.v, equipType: $('#trEq').dataset.v, equipOther: v('trOt'),
+      objective: v('trOb'), inputs: trRowsGet('trIn'), hypotheses: v('trHy'), wps: trRowsGet('trWp'), optional: v('trOp'),
+      methods: [...document.querySelectorAll('.tchk input:checked')].map(i => i.value), methNotes: v('trMn'), disp: trRowsGet('trDi'), itp: trRowsGet('trIt'),
+      photos: TR.photos.map(p => ({ data: p.b64, desc: p.desc })) };
+    const r = await api('trAdd', data); loading(false);
+    if (!r.ok) { $('#trSend').disabled = false; return (er.textContent = t(r.error) || r.error); }
+    TR.photos = []; location.hash = '#/hub';
+  };
+}
+async function trViewLoad(id) {
+  const r = await api('trGet', { id }); if (!$('#trView')) return;
+  if (!r.ok) { if (r.error === 'auth') return logout(); $('#trView').innerHTML = `<div class="empty">${esc(t(r.error) || r.error)}</div>`; return; }
+  const x = r.item, dl = (l, v) => v ? `<dt>${t(l)}</dt><dd>${esc(v)}</dd>` : '';
+  const tbl = (title, rows, cols) => rows && rows.length ? `<div class="trsec"><h3>${t(title)}</h3>${rows.map((o, i) => `<div class="trow ro">${cols.map(([k, l]) => o[k] ? `<div><small>${t(l)}</small>${esc(k === 'type' ? t('itp_' + o[k]) : o[k])}</div>` : '').join('')}</div>`).join('')}</div>` : '';
+  $('#trView').innerHTML = `<div class="mhead"><h1>${esc(x.client)}</h1><span class="chip st">${t('stat_' + x.status)}</span></div><dl class="tv">
+    ${dl('trPlant', x.plant)}${dl('trRef', x.ref)}${dl('trRev', x.rev)}${dl('trDate', x.date ? fmtDay(x.date) : '')}${dl('trEquip', eqLabel(x))}${dl('trBy', x.createdByName)}${dl('trObj', x.objective)}${dl('trHyp', x.hypotheses)}</dl>
+    ${tbl('trInputs', x.inputs, IN_COLS)}${tbl('trWp', (x.wps || []).map((w, i) => ({ ...w, title: 'WP' + String(i + 1).padStart(2, '0') + ' — ' + w.title })), WP_COLS)}
+    ${x.optional ? `<dl class="tv"><div class="trsec"><h3>${t('trOpt')}</h3><dd>${esc(x.optional)}</dd></div></dl>` : ''}
+    ${(x.methods && x.methods.length) || x.methNotes ? `<div class="trsec"><h3>${t('trMeth')}</h3><dd class="tv">${esc((x.methods || []).join(' · '))}${x.methNotes ? '\n' + esc(x.methNotes) : ''}</dd></div>` : ''}
+    ${tbl('trDisp', x.disp, DI_COLS)}${tbl('trItp', x.itp, IT_COLS)}
+    ${x.photos && x.photos.length ? `<div class="trsec"><h3>${t('trPhotos')}</h3><div class="tgrid">${x.photos.map(p => `<a class="tph" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="" loading="lazy"><small style="display:block;padding:6px 8px">${esc(p.desc)}</small></a>`).join('')}</div></div>` : ''}`;
+}
+
+/* ================= app.js ================= */
 const $ = s => document.querySelector(s), H = document.documentElement;
-let lang = localStorage.getItem('sss_lang') || 'ar', theme = localStorage.getItem('sss_theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+let lang = localStorage.getItem('sss_lang') || 'ar', theme = localStorage.getItem('sss_theme') || 'dark';
 let notifs = [], poll, msgSig = null;
 const t = k => I18N[lang][k] || k;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,19 +712,27 @@ function modal(icon, title, body) {
   $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${icon}</div><h3>${esc(title)}</h3><p style="color:var(--mut);margin:8px 0 0">${esc(body)}</p><button class="btn" id="mOk">${t('ok')}</button></div>`;
   openOverlay(closeAll); $('#mOk').onclick = closeAll;
 }
+// full-screen loading overlay: blurred backdrop + spinner only (no card/container)
+function loading(on) {
+  let l = $('#loader');
+  if (!on) return l && l.remove();
+  if (l) return;
+  l = document.createElement('div'); l.id = 'loader'; l.setAttribute('role', 'status'); l.setAttribute('aria-live', 'polite');
+  l.innerHTML = '<i class="spin"></i>'; document.body.appendChild(l);
+}
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
 // ---------- router (hash based => device Back goes to previous page) ----------
-const routes = { '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage };
+const routes = { '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage };
 function render() {
   closeAll();
   const path = location.hash.slice(1) || '/';
   document.body.classList.toggle('inner', path !== '/');
   if (path !== '/' && !S.user) return (location.hash = '#/');
   $('#bell').hidden = !S.user; refreshAvatarBtn();
-  const key = path.startsWith('/library') ? '/library' : path;   // /library/<section> shares one page
+  const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
-  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind();
+  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind();
   bindEyes();
 }
 window.addEventListener('hashchange', render);
@@ -55,7 +750,7 @@ function home() {
   ${field('pw', 'lock', t('pass'), `type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" value="${esc(AUTH.pw)}"`, true)}
   <div class="err" id="er"></div><button class="btn" id="go">${t(reg ? 'submit' : 'signin')}</button></div>`;
 }
-function hub() { return isSalesUser() ? salesPage(false) : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
+function hub() { return isSalesUser() ? salesPage(false) : isTech() ? techPage() : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
 
 function bindPage(path) {
   if (path === '/' && S.user) $('#out').onclick = logout;
@@ -78,9 +773,13 @@ function bindPage(path) {
       if (reg && !NAME_RE.test(un)) return ($('#er').textContent = t('badName'));
       if (reg && !/^\+?\d{6,15}$/.test(phone)) return ($('#er').textContent = t('badPhone'));
       $('#go').disabled = true; $('#er').textContent = '';
-      const passHash = await pwHash(pw);
-      const r = await api(reg ? 'register' : 'login', reg ? { name: un, phone, passHash, role: $('#rl').dataset.v } : { ident: un, passHash });
-      $('#go').disabled = false;
+      loading(true);
+      let r;
+      try {
+        const passHash = await pwHash(pw);
+        r = await api(reg ? 'register' : 'login', reg ? { name: un, phone, passHash, role: $('#rl').dataset.v } : { ident: un, passHash });
+      } finally { loading(false); }
+      if ($('#go')) $('#go').disabled = false;
       if (!r.ok) return ($('#er').textContent = t(r.error) || r.error);
       if (reg) { modal(CHECK, t('sentT'), t('sentB')); $('#pw').value = AUTH.pw = ''; }
       else { Object.assign(AUTH, { un: '', ph: '', pw: '' }); setSession(r.token, r.user); start(); render(); }
@@ -103,9 +802,10 @@ async function loadNotifs() {
 function renderNotifs() {
   const p = $('#notifPanel'); if (p.hidden) return;
   p.innerHTML = `<h3>${t('notif')}</h3>` + (notifs.length ? notifs.map(n => {
-    const reg = n.type === 'registration', msg = n.type === 'message', lib = n.type === 'library', res = n.type === 'libres', adm = S.user.role === 'admin';
+    const reg = n.type === 'registration', msg = n.type === 'message', lib = n.type === 'library', res = n.type === 'libres', rp = n.type === 'report', adm = S.user.role === 'admin';
     let title = esc(n.title), body = esc(n.body), go = msg ? '#/messages' : '', act = '';
     if (reg) title = t('newReq');
+    if (rp) { title = t('newRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
     if (msg) title = t('newMsgFrom') + ' ' + esc(n.title);
     if (lib) { const [by, ty] = String(n.body).split('|'); title = t('newLib'); body = esc(n.title) + ' — ' + esc(by) + ' (' + t('lib_' + ty) + ')'; go = '#/library/' + ty; }
     if (res) { const [st, ty] = String(n.body).split('|'); title = t(st === 'approved' ? 'libApproved' : 'libRejected'); body = esc(n.title); go = '#/library/' + ty; }
@@ -127,3 +827,6 @@ $('#bell').onclick = async () => {
 function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
 
 initDrawer(); applyPrefs(); start(); render();
+// intro hint: toggle shows "light" for ~1s then slides back to dark, to tell the user dark mode exists
+if (theme === 'dark') { const tg = $('#theme'); tg.classList.add('hint'); setTimeout(() => tg.classList.remove('hint'), 1000); }
+if (!S.user) api('ping');   // wakes the Apps Script container while the user types (avoids cold-start delay on login)
