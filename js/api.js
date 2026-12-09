@@ -13,3 +13,6 @@ window.setSession = (token, user) => {
   token ? (localStorage.setItem('sss_token', token), localStorage.setItem('sss_user', JSON.stringify(user)))
         : (localStorage.removeItem('sss_token'), localStorage.removeItem('sss_user'));
 };
+
+// password hash no longer depends on phone => login works with username OR phone
+window.pwHash = p => sha256('sss:' + p);
