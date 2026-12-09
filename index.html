@@ -77,7 +77,8 @@ textarea{resize:vertical;min-height:90px;line-height:1.6}
 /* ---- Phase 2 ---- */
 .avatar{position:relative;border-radius:50%;overflow:visible;background:var(--g);color:#fff;display:inline-grid;place-items:center;font-weight:700;flex:none}
 .avatar.sm{width:38px;height:38px;font-size:.85rem}.avatar.lg{width:96px;height:96px;font-size:1.8rem;border:3px solid var(--card);box-shadow:0 0 0 2px var(--g)}
-.av-img{width:100%;height:100%;border-radius:50%;object-fit:cover}.av-ini{line-height:1}
+.av-img{display:block;width:100%;height:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}.av-ini{line-height:1}
+.avatar{padding:0;overflow:visible}.avatar .av-img{grid-area:1/1}
 .cam{position:absolute;bottom:-2px;inset-inline-end:-2px;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--g);display:grid;place-items:center;border:1px solid var(--bd)}
 .cam svg{width:16px;height:16px}
 #drawer{position:fixed;z-index:40;top:0;bottom:0;inset-inline-end:0;width:min(320px,86vw);background:var(--card);box-shadow:var(--sh);padding:calc(28px + env(safe-area-inset-top)) 18px 24px;overflow:auto;border-start-start-radius:24px;border-end-start-radius:24px;animation:dIn .32s ease-in-out}
@@ -414,6 +415,6 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
