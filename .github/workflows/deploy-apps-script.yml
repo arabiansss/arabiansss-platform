@@ -1,0 +1,39 @@
+# Pushes Code.gs to the Apps Script project and updates the existing Web App deployment (same /exec URL).
+# One-time setup — repo Settings > Secrets and variables > Actions > New repository secret:
+#   CLASPRC_JSON   contents of ~/.clasprc.json after `npx @google/clasp@2.4.2 login` on your computer
+#   SCRIPT_ID      Apps Script > Project Settings > Script ID
+#   DEPLOYMENT_ID  Apps Script > Deploy > Manage deployments > the Web App's Deployment ID (AKfy…)
+# Also turn on the Apps Script API once: https://script.google.com/home/usersettings
+name: Deploy Apps Script
+on:
+  push:
+    branches: [main]
+    paths: [Code.gs]
+  workflow_dispatch:
+concurrency: deploy-apps-script
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Push and deploy
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+          DEPLOYMENT_ID: ${{ secrets.DEPLOYMENT_ID }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$SCRIPT_ID" ] || [ -z "$DEPLOYMENT_ID" ]; then
+            echo "::warning::Secrets CLASPRC_JSON / SCRIPT_ID / DEPLOYMENT_ID not set — skipping deploy."; exit 0
+          fi
+          npm i -g @google/clasp@2.4.2
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          mkdir build && cd build
+          printf '{"scriptId":"%s","rootDir":"."}' "$SCRIPT_ID" > .clasp.json
+          clasp pull                      # keeps the live appsscript.json (scopes, timezone, web app settings)
+          find . -maxdepth 1 \( -name '*.js' -o -name '*.gs' \) -delete
+          cp ../Code.gs Code.js           # the repo's Code.gs becomes the whole script code
+          clasp push --force
+          clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "${GITHUB_SHA::7} $(date -u +%F)"

@@ -1,9 +1,14 @@
-/** ArabianSSS backend — Phase 1 (auth + users + notifications).
- *  1) Bound to a Google Sheet: Extensions > Apps Script, paste this file.
- *  2) Edit ADMIN_PHONE / ADMIN_PASS below, run setup() once.
- *  3) Deploy > New deployment > Web app > Execute as: Me, Access: Anyone. Copy /exec URL to js/config.js */
-const SALT = 'change-this-secret-salt';
-const ADMIN_PHONE = '01030764766', ADMIN_PASS = 'CHANGE-THIS-PASSWORD', ADMIN_NAME = 'Admin-Omar';   // <-- put your real password, then run resetAdmin()
+/** ArabianSSS backend.
+ *  Deployed automatically from GitHub (.github/workflows/deploy-apps-script.yml): every push to main
+ *  that changes Code.gs replaces the script code and updates the existing Web App deployment (same /exec URL).
+ *  Secrets are NOT in this file: set them once in Apps Script > Project Settings > Script properties:
+ *    SALT        – must equal the SALT the live sheet was set up with (else existing passwords stop working)
+ *    ADMIN_PASS  – admin password, used by setup()/resetAdmin() only
+ *  Sheets are created automatically on the first request after a new version (ensureSetup), no need to run setup(). */
+const PROPS = PropertiesService.getScriptProperties();
+const SALT = PROPS.getProperty('SALT') || 'change-this-secret-salt';
+const ADMIN_PHONE = '01030764766', ADMIN_NAME = 'Admin-Omar';
+const ADMIN_PASS = PROPS.getProperty('ADMIN_PASS') || '';
 const SCHEMA = {
   Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt'],
   Sessions: ['token', 'phone', 'expires'],
@@ -35,13 +40,25 @@ const ss = () => SpreadsheetApp.getActive();
 const sha = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + SALT).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 
 function setup() {
+  setupSheets();
+  if (!ADMIN_PASS) throw new Error('Set the ADMIN_PASS script property first');
+  if (!find('Users', 'phone', ADMIN_PHONE)) add('Users', { phone: ADMIN_PHONE, name: ADMIN_NAME, role: 'admin', passHash: sha(sha256Client('sss:' + ADMIN_PASS)), status: 'approved', avatar: '', createdAt: now(), approvedAt: now() });
+}
+// creates missing sheets + headers + text formats; never touches users
+function setupSheets() {
   Object.keys(SCHEMA).forEach(n => {
     let sh = ss().getSheetByName(n) || ss().insertSheet(n);
     // plain-text columns: stops Sheets turning "0100…" into a number (drops the leading 0) or ISO dates into Date objects
     sh.getRange(1, 1, sh.getMaxRows(), SCHEMA[n].length).setNumberFormat('@');
     if (!sh.getLastRow()) { sh.appendRow(SCHEMA[n]); sh.setFrozenRows(1); }
   });
-  if (!find('Users', 'phone', ADMIN_PHONE)) add('Users', { phone: ADMIN_PHONE, name: ADMIN_NAME, role: 'admin', passHash: sha(sha256Client('sss:' + ADMIN_PASS)), status: 'approved', avatar: '', createdAt: now(), approvedAt: now() });
+}
+// runs setupSheets() once per SCHEMA change (first request after a deploy), so nobody has to run setup() by hand
+function ensureSetup() {
+  const v = JSON.stringify(SCHEMA);
+  if (PROPS.getProperty('setupVer') === v) return;
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try { if (PROPS.getProperty('setupVer') !== v) { setupSheets(); PROPS.setProperty('setupVer', v); } } finally { lock.releaseLock(); }
 }
 const sha256Client = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 const now = () => new Date().toISOString();
@@ -84,7 +101,7 @@ function saveFile(b64, name, mime) {
 }
 function doPost(e) {
   let d; try { d = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad' }); }
-  try { return out(route(d)); } catch (err) { return out({ ok: false, error: String(err) }); }
+  try { if (d.action !== 'ping') ensureSetup(); return out(route(d)); } catch (err) { return out({ ok: false, error: String(err) }); }
 }
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 const pub = u => ({ phone: u.phone, name: u.name, role: u.role, avatar: u.avatar });
@@ -284,8 +301,9 @@ function route(d) {
   return { ok: false, error: 'unknown' };
 }
 
-/** Run once (after editing ADMIN_PASS): creates/overwrites the admin account with the correct password hash. */
+/** Run once (after setting the ADMIN_PASS script property): creates/overwrites the admin account with the correct password hash. */
 function resetAdmin() {
+  if (!ADMIN_PASS) throw new Error('Set the ADMIN_PASS script property first');
   setup();
   const rec = { name: ADMIN_NAME, role: 'admin', status: 'approved', approvedAt: now(),
     passHash: sha(sha256Client('sss:' + ADMIN_PASS)) };
