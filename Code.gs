@@ -1,0 +1,248 @@
+/** ArabianSSS backend — Phase 1 (auth + users + notifications).
+ *  1) Bound to a Google Sheet: Extensions > Apps Script, paste this file.
+ *  2) Edit ADMIN_PHONE / ADMIN_PASS below, run setup() once.
+ *  3) Deploy > New deployment > Web app > Execute as: Me, Access: Anyone. Copy /exec URL to js/config.js */
+const SALT = 'change-this-secret-salt';
+const ADMIN_PHONE = '01000000000', ADMIN_PASS = 'ChangeMe123', ADMIN_NAME = 'Admin';
+const SCHEMA = {
+  Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt'],
+  Sessions: ['token', 'phone', 'expires'],
+  Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy'],
+  Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
+  Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
+  Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt']
+};
+const LIB_TYPES = ['companies', 'technical', 'documents', 'hse'];   // Reports + Track Sheet are added in later phases
+// ---- Phase 5: Sales pipeline ----
+const OPP_STAGES = ['lead', 'first', 'meeting', 'proposal', 'negotiation', 'won', 'lost', 'hold'];
+const OPP_PRI = ['high', 'medium', 'low', 'none'];
+const autoPri = st => ({ negotiation: 'high', proposal: 'high', meeting: 'medium', first: 'medium', lead: 'low', hold: 'low' }[st] || 'none');
+const oppTxt = (v, n) => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, n);
+const oppDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
+const isSales = u => u.role === 'sales' || u.role === 'admin';
+// Rows created from approved reports/offers (phases 6-7) call this: one row per sourceRef, locked for sales (they keep editing contact/stage/notes only).
+function upsertOpportunity(src) {
+  const ex = src.sourceRef ? all('Opportunities').filter(o => o.source === src.source && o.sourceRef === src.sourceRef)[0] : null;
+  const rec = { company: oppTxt(src.company, 120), keyPerson: oppTxt(src.keyPerson, 80), phone: oppTxt(src.phone, 30), email: oppTxt(src.email, 80), service: oppTxt(src.service, 200), notes: oppTxt(src.notes, 600), updatedAt: now() };
+  if (ex) { set('Opportunities', ex._row, rec); return ex.id; }
+  const stage = OPP_STAGES.includes(src.stage) ? src.stage : 'lead', id = Utilities.getUuid();
+  add('Opportunities', Object.assign(rec, { id, stage, priority: autoPri(stage), priorityManual: '', lastContact: oppDay(src.lastContact), source: src.source || 'report', sourceRef: src.sourceRef || '', locked: 'yes', ownerPhone: src.ownerPhone || '', ownerName: src.ownerName || '', createdAt: now() }));
+  return id;
+}
+const ss = () => SpreadsheetApp.getActive();
+const sha = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + SALT).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
+
+function setup() {
+  Object.keys(SCHEMA).forEach(n => {
+    let sh = ss().getSheetByName(n) || ss().insertSheet(n);
+    // plain-text columns: stops Sheets turning "0100…" into a number (drops the leading 0) or ISO dates into Date objects
+    sh.getRange(1, 1, sh.getMaxRows(), SCHEMA[n].length).setNumberFormat('@');
+    if (!sh.getLastRow()) { sh.appendRow(SCHEMA[n]); sh.setFrozenRows(1); }
+  });
+  if (!find('Users', 'phone', ADMIN_PHONE)) add('Users', { phone: ADMIN_PHONE, name: ADMIN_NAME, role: 'admin', passHash: sha(sha256Client('sss:' + ADMIN_PASS)), status: 'approved', avatar: '', createdAt: now(), approvedAt: now() });
+}
+const sha256Client = s => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
+const now = () => new Date().toISOString();
+// username rules: English letters, space, _ and - only (2-40, starts with a letter). Login accepts phone OR username.
+const NAME_RE = /^[A-Za-z][A-Za-z _-]{1,39}$/;
+const normName = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const nameTaken = (name, exceptPhone) => all('Users').some(u => normName(u.name) === normName(name) && String(u.phone) !== String(exceptPhone) && u.status !== 'rejected');
+
+// ---- sheet helpers (row objects) ----
+function all(n) { const v = ss().getSheetByName(n).getDataRange().getValues(), h = v.shift(); return v.map((r, i) => { const o = { _row: i + 2 }; h.forEach((k, j) => o[k] = r[j]); return o; }); }
+function find(n, k, val) { return all(n).filter(o => String(o[k]) === String(val))[0]; }
+function add(n, o) { ss().getSheetByName(n).appendRow(SCHEMA[n].map(k => o[k] === undefined ? '' : o[k])); }
+function set(n, row, patch) { const h = SCHEMA[n]; Object.keys(patch).forEach(k => ss().getSheetByName(n).getRange(row, h.indexOf(k) + 1).setValue(patch[k])); }
+function notify(o) { add('Notifications', Object.assign({ id: Utilities.getUuid(), status: '', createdAt: now(), readBy: '' }, o)); }
+
+const IMG_FOLDER = 'ArabianSSS_Images';
+function imgFolder() {
+  const it = DriveApp.getFoldersByName(IMG_FOLDER); if (it.hasNext()) return it.next();
+  const f = DriveApp.createFolder(IMG_FOLDER); f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); return f;
+}
+/** Saves a base64 JPEG (max ~500KB) to Drive; returns lh3 URL. Reused by later phases (report photos, library images). */
+function saveImage(b64, name) {
+  if (!b64 || b64.length > 720000) throw 'tooBig';
+  const file = imgFolder().createFile(Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', name));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return { id: file.getId(), url: 'https://lh3.googleusercontent.com/d/' + file.getId() };
+}
+const LIB_FOLDER = 'ArabianSSS_Library';
+function libFolder() {
+  const it = DriveApp.getFoldersByName(LIB_FOLDER); if (it.hasNext()) return it.next();
+  const f = DriveApp.createFolder(LIB_FOLDER); f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); return f;
+}
+/** Saves any base64 file to Drive (shared "anyone with link"); images get an lh3 URL, other files the Drive viewer URL. */
+function saveFile(b64, name, mime) {
+  mime = mime || 'application/octet-stream';
+  const file = libFolder().createFile(Utilities.newBlob(Utilities.base64Decode(b64), mime, name));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  const id = file.getId();
+  return { id, mime, size: file.getSize(), url: /^image\//.test(mime) ? 'https://lh3.googleusercontent.com/d/' + id : 'https://drive.google.com/file/d/' + id + '/view' };
+}
+function doPost(e) {
+  let d; try { d = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad' }); }
+  try { return out(route(d)); } catch (err) { return out({ ok: false, error: String(err) }); }
+}
+const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const pub = u => ({ phone: u.phone, name: u.name, role: u.role, avatar: u.avatar });
+function authUser(d) { const s = find('Sessions', 'token', d.token); if (!s || new Date(s.expires) < new Date()) return null; const u = find('Users', 'phone', s.phone); return u && u.status === 'approved' ? u : null; }
+
+function route(d) {
+  if (d.action === 'register') {
+    d.name = String(d.name || '').trim().replace(/\s+/g, ' ');
+    if (!d.passHash || !d.name || !d.phone) return { ok: false, error: 'req' };
+    if (!NAME_RE.test(d.name)) return { ok: false, error: 'badName' };
+    if (!/^\+?\d{6,15}$/.test(d.phone)) return { ok: false, error: 'badPhone' };
+    if (!['technical', 'sales', 'financial', 'admin'].includes(d.role)) return { ok: false, error: 'req' };
+    const ex = find('Users', 'phone', d.phone); if (ex && ex.status !== 'rejected') return { ok: false, error: 'exists' };
+    if (nameTaken(d.name, d.phone)) return { ok: false, error: 'nameTaken' };
+    const rec = { phone: d.phone, name: d.name, role: d.role, passHash: sha(d.passHash), status: 'pending', avatar: '', createdAt: now() };
+    if (ex) set('Users', ex._row, rec); else add('Users', rec);
+    notify({ toRole: 'admin', type: 'registration', title: 'New account request', body: d.name + ' — ' + d.phone + ' (' + d.role + ')', refId: d.phone, status: 'pending' });
+    return { ok: true };
+  }
+  if (d.action === 'login') {
+    const id = String(d.ident || d.phone || '').trim();
+    let u = find('Users', 'phone', id);
+    if (!u) { const n = normName(id), m = all('Users').filter(x => normName(x.name) === n); u = m.filter(x => x.status !== 'rejected')[0] || m[0]; }
+    if (!u || u.passHash !== sha(d.passHash || '')) return { ok: false, error: 'bad' };
+    if (u.status === 'pending') return { ok: false, error: 'pending' };
+    if (u.status !== 'approved') return { ok: false, error: 'rej' };
+    const token = Utilities.getUuid(); add('Sessions', { token, phone: u.phone, expires: new Date(Date.now() + 30 * 864e5).toISOString() });
+    return { ok: true, token, user: pub(u) };
+  }
+  const me = authUser(d); if (!me) return { ok: false, error: 'auth' };
+  if (d.action === 'me') return { ok: true, user: pub(me) };
+  if (d.action === 'uploadAvatar') {
+    const img = saveImage(d.data, 'avatar_' + me.phone + '_' + Date.now() + '.jpg');
+    set('Users', me._row, { avatar: img.url }); me.avatar = img.url; return { ok: true, user: pub(me) };
+  }
+  if (d.action === 'updateProfile') {
+    const patch = {};
+    if (d.name && String(d.name).trim() !== String(me.name)) {
+      const nm = String(d.name).trim().replace(/\s+/g, ' ');
+      if (!NAME_RE.test(nm)) return { ok: false, error: 'badName' };
+      if (nameTaken(nm, me.phone)) return { ok: false, error: 'nameTaken' };
+      patch.name = nm; me.name = nm;
+    }
+    if (d.newPassHash) { if (me.passHash !== sha(d.oldPassHash || '')) return { ok: false, error: 'badOld' }; patch.passHash = sha(d.newPassHash); }
+    set('Users', me._row, patch); return { ok: true, user: pub(me) };
+  }
+  if (d.action === 'notifications') {
+    const items = all('Notifications').filter(n => n.toPhone === me.phone || n.toRole === me.role || n.toRole === 'all')
+      .sort((a, b) => b.createdAt < a.createdAt ? -1 : 1).slice(0, 50)
+      .map(n => ({ id: n.id, type: n.type, title: n.title, body: n.body, refId: n.refId, status: n.status, createdAt: n.createdAt, read: String(n.readBy).split(',').includes(me.phone) }));
+    return { ok: true, items };
+  }
+  if (d.action === 'markRead') {
+    all('Notifications').filter(n => (d.ids || []).includes(n.id)).forEach(n => set('Notifications', n._row, { readBy: String(n.readBy ? n.readBy + ',' : '') + me.phone }));
+    return { ok: true };
+  }
+  // ---- Phase 3: Messaging Center ----
+  if (d.action === 'directory') {   // approved people (everyone except me) to pick a recipient from
+    return { ok: true, items: all('Users').filter(u => u.status === 'approved' && String(u.phone) !== String(me.phone)).map(pub) };
+  }
+  if (d.action === 'sendMessage') {
+    const body = String(d.body || '').trim();
+    if (!body) return { ok: false, error: 'req' };
+    if (body.length > 2000) return { ok: false, error: 'tooLong' };
+    const to = find('Users', 'phone', d.toPhone);
+    if (!to || to.status !== 'approved' || String(to.phone) === String(me.phone)) return { ok: false, error: 'notfound' };
+    const id = Utilities.getUuid();
+    add('Messages', { id, fromPhone: me.phone, toPhone: to.phone, body, createdAt: now(), readAt: '' });
+    notify({ toPhone: to.phone, type: 'message', title: me.name, body: body.slice(0, 80), refId: id });
+    return { ok: true, id };
+  }
+  if (d.action === 'messages') {    // inbox + sent in one call (latest 300)
+    const users = {}; all('Users').forEach(u => users[String(u.phone)] = pub(u));
+    const who = p => users[String(p)] || { phone: String(p), name: String(p), role: '', avatar: '' };
+    const items = all('Messages').filter(m => String(m.fromPhone) === String(me.phone) || String(m.toPhone) === String(me.phone))
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 300)
+      .map(m => ({ id: m.id, from: who(m.fromPhone), to: who(m.toPhone), body: m.body, createdAt: m.createdAt, read: !!m.readAt, mine: String(m.fromPhone) === String(me.phone) }));
+    return { ok: true, items };
+  }
+  if (d.action === 'markMsgRead') {
+    all('Messages').filter(m => (d.ids || []).includes(m.id) && String(m.toPhone) === String(me.phone) && !m.readAt).forEach(m => set('Messages', m._row, { readAt: now() }));
+    return { ok: true };
+  }
+  // ---- Phase 4: Library ----
+  if (d.action === 'libList') {     // approved = everyone; pending/rejected = admin sees all, others see their own
+    const items = all('Library').filter(x => x.status === 'approved' || me.role === 'admin' || String(x.addedBy) === String(me.phone))
+      .sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1))
+      .map(x => ({ id: x.id, type: x.type, name: x.name, url: x.fileUrl, mime: x.mime, size: Number(x.size) || 0, addedBy: x.addedBy, addedByName: x.addedByName, addedAt: x.addedAt, status: x.status, approvedAt: x.approvedAt, mine: String(x.addedBy) === String(me.phone) }));
+    return { ok: true, items };
+  }
+  if (d.action === 'libAdd') {
+    const type = String(d.type || ''), name = String(d.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+    if (!LIB_TYPES.includes(type) || !name || !d.data) return { ok: false, error: 'req' };
+    if (String(d.data).length > 14200000) return { ok: false, error: 'fileBig' };
+    const f = saveFile(d.data, String(d.fileName || name).slice(0, 150), String(d.mime || ''));
+    const adm = me.role === 'admin', id = Utilities.getUuid();
+    add('Library', { id, type, name, fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: adm ? 'approved' : 'pending', approvedBy: adm ? me.phone : '', approvedAt: adm ? now() : '' });
+    if (!adm) notify({ toRole: 'admin', type: 'library', title: name, body: me.name + '|' + type, refId: id, status: 'pending' });
+    return { ok: true, id, status: adm ? 'approved' : 'pending' };
+  }
+  if (d.action === 'libDecide') {
+    if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+    const st = d.approve ? 'approved' : 'rejected';
+    set('Library', it._row, { status: st, approvedBy: me.phone, approvedAt: now() });
+    all('Notifications').filter(n => n.type === 'library' && n.refId === d.id).forEach(n => set('Notifications', n._row, { status: st }));
+    if (String(it.addedBy) !== String(me.phone)) notify({ toPhone: it.addedBy, type: 'libres', title: it.name, body: st + '|' + it.type, refId: it.id });
+    return { ok: true };
+  }
+  if (d.action === 'libDelete') {
+    const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+    if (me.role !== 'admin' && !(String(it.addedBy) === String(me.phone) && it.status !== 'approved')) return { ok: false, error: 'forbidden' };
+    try { DriveApp.getFileById(it.fileId).setTrashed(true); } catch (x) {}
+    ss().getSheetByName('Library').deleteRow(it._row);
+    return { ok: true };
+  }
+  // ---- Phase 5: Sales (opportunities) ----
+  if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
+    const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {
+      const own = String(o.ownerPhone) === String(me.phone), adm = me.role === 'admin', locked = o.locked === 'yes';
+      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: o.lastContact, notes: o.notes, source: o.source || 'manual', locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
+        canEdit: adm || (me.role === 'sales' && own), fullEdit: adm || (me.role === 'sales' && own && !locked), canDel: adm || (me.role === 'sales' && own && !locked) };
+    });
+    return { ok: true, items };
+  }
+  if (d.action === 'oppAdd') {
+    if (!isSales(me)) return { ok: false, error: 'forbidden' };
+    const company = oppTxt(d.company, 120); if (!company) return { ok: false, error: 'req' };
+    const stage = OPP_STAGES.includes(d.stage) ? d.stage : 'lead', man = OPP_PRI.includes(d.priority);
+    const id = Utilities.getUuid();
+    add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppTxt(d.phone, 30), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now() });
+    return { ok: true, id };
+  }
+  if (d.action === 'oppUpdate') {
+    const o = find('Opportunities', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    const adm = me.role === 'admin', own = me.role === 'sales' && String(o.ownerPhone) === String(me.phone);
+    if (!adm && !own) return { ok: false, error: 'forbidden' };
+    const full = adm || o.locked !== 'yes', patch = {};
+    ['keyPerson:80', 'phone:30', 'email:80', 'notes:600'].forEach(f => { const [k, n] = f.split(':'); if (d[k] !== undefined) patch[k] = oppTxt(d[k], n); });
+    if (full) { if (d.company !== undefined) { const c = oppTxt(d.company, 120); if (!c) return { ok: false, error: 'req' }; patch.company = c; } if (d.service !== undefined) patch.service = oppTxt(d.service, 200); }
+    if (d.lastContact !== undefined) patch.lastContact = oppDay(d.lastContact);
+    const stage = OPP_STAGES.includes(d.stage) ? d.stage : o.stage; patch.stage = stage;
+    if (d.priority === 'auto') { patch.priority = autoPri(stage); patch.priorityManual = ''; }
+    else if (OPP_PRI.includes(d.priority)) { patch.priority = d.priority; patch.priorityManual = 'yes'; }
+    else if (o.priorityManual !== 'yes') patch.priority = autoPri(stage);
+    patch.updatedAt = now(); set('Opportunities', o._row, patch);
+    return { ok: true };
+  }
+  if (d.action === 'oppDelete') {
+    const o = find('Opportunities', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    const adm = me.role === 'admin', own = me.role === 'sales' && String(o.ownerPhone) === String(me.phone) && o.locked !== 'yes';
+    if (!adm && !own) return { ok: false, error: 'forbidden' };
+    ss().getSheetByName('Opportunities').deleteRow(o._row); return { ok: true };
+  }
+  if (d.action === 'decideUser') {
+    if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
+    const u = find('Users', 'phone', d.phone); if (!u) return { ok: false, error: 'notfound' };
+    set('Users', u._row, { status: d.approve ? 'approved' : 'rejected', approvedAt: now() });
+    all('Notifications').filter(n => n.type === 'registration' && n.refId === d.phone).forEach(n => set('Notifications', n._row, { status: d.approve ? 'approved' : 'rejected' }));
+    return { ok: true };
+  }
+  return { ok: false, error: 'unknown' };
+}
