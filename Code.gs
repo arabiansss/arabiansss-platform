@@ -12,7 +12,8 @@ const ADMIN_PASS = PROPS.getProperty('ADMIN_PASS') || '';
 const SCHEMA = {
   Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt', 'calToken'],
   Sessions: ['token', 'phone', 'expires'],
-  Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy'],
+  Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy', 'pushedAt'],
+  PushSubs: ['endpoint', 'phone', 'createdAt', 'ua'],
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt', 'projId', 'voiceId', 'voiceDur', 'voiceMime', 'batchId'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
@@ -123,6 +124,90 @@ function calFeed(token) {
 const MAP_RE = /^https:\/\/((www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8}\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/)[^\s"'<>]*$/i;
 function oppMap(u) { u = String(u || '').trim(); return u.length <= 600 && MAP_RE.test(u) ? u : ''; }
 function oppLL(v) { v = String(v || '').replace(/\s/g, ''); const m = v.match(/^(-?\d{1,2}(?:\.\d{1,8})?),(-?\d{1,3}(?:\.\d{1,8})?)$/); return m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? v : ''; }
+// ================= Web Push (no payload: the service worker fetches pushPending) =================
+// VAPID needs an ES256 (P-256 ECDSA) signature; Apps Script has none built in, so it is done here with BigInt (RFC 6979 deterministic k).
+const P256 = (() => {
+  const Z0 = BigInt(0), Z1 = BigInt(1), Z2 = BigInt(2), Z3 = BigInt(3), Z8 = BigInt(8), Z255 = BigInt(255);   // no 1n literals: the Apps Script parser rejects them
+  const P = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'), A = P - Z3;
+  const G = [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'), BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')];
+  const md = (a, m) => { a %= m; return a < Z0 ? a + m : a; };
+  const inv = (a, m) => { let r0 = md(a, m), r1 = m, s0 = Z1, s1 = Z0; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return md(s0, m); };
+  const add = (p, q) => {
+    if (!p) return q; if (!q) return p;
+    let l;
+    if (p[0] === q[0]) { if (md(p[1] + q[1], P) === Z0) return null; l = md((Z3 * p[0] * p[0] + A) * inv(Z2 * p[1], P), P); }
+    else l = md((q[1] - p[1]) * inv(q[0] - p[0], P), P);
+    const x = md(l * l - p[0] - q[0], P); return [x, md(l * (p[0] - x) - p[1], P)];
+  };
+  const mul = (k, p) => { let r = null; for (; k > Z0; k >>= Z1) { if (k & Z1) r = add(r, p); p = add(p, p); } return r; };
+  const b2n = b => b.reduce((a, x) => (a << Z8) + BigInt(x & 255), Z0);
+  const n2b = n => { const o = []; for (let i = 0; i < 32; i++) { o.unshift(Number(n & Z255)); n >>= Z8; } return o; };
+  const sb = a => a.map(x => (x & 255) > 127 ? (x & 255) - 256 : x & 255);
+  const hmac = (k, m) => Utilities.computeHmacSha256Signature(sb(m), sb(k)).map(x => x & 255);
+  const sha = str => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8).map(x => x & 255);
+  function sign(str, d) {
+    const h = sha(str), z = b2n(h), x = n2b(d), h1 = n2b(md(z, N));
+    let V = Array(32).fill(1), K = Array(32).fill(0);
+    K = hmac(K, V.concat([0], x, h1)); V = hmac(K, V); K = hmac(K, V.concat([1], x, h1)); V = hmac(K, V);
+    for (;;) {
+      V = hmac(K, V); const k = b2n(V);
+      if (k > Z0 && k < N) { const R = mul(k, G), r = md(R[0], N), s = md(inv(k, N) * (z + r * d), N); if (r && s) return n2b(r).concat(n2b(s)); }
+      K = hmac(K, V.concat([0])); V = hmac(K, V);
+    }
+  }
+  function keyPair() {
+    const seed = sha(Utilities.getUuid() + Utilities.getUuid() + Date.now()).concat(sha(Utilities.getUuid() + Utilities.getUuid()));
+    const d = md(b2n(seed), N - Z1) + Z1, Q = mul(d, G);
+    return { d: d.toString(16), pub: [4].concat(n2b(Q[0]), n2b(Q[1])) };
+  }
+  return { sign, keyPair, pubOf: d => { const Q = mul(BigInt('0x' + d), G); return [4].concat(n2b(Q[0]), n2b(Q[1])); } };
+})();
+const b64u = bytes => Utilities.base64EncodeWebSafe(bytes.map(x => (x & 255) > 127 ? (x & 255) - 256 : x & 255)).replace(/=+$/, '');
+const b64uStr = str => Utilities.base64EncodeWebSafe(str, Utilities.Charset.UTF_8).replace(/=+$/, '');
+function vapidKeys() {   // created once and kept in Script Properties (the private key never leaves the server)
+  let d = PROPS.getProperty('VAPID_D'), pub = PROPS.getProperty('VAPID_PUB');
+  if (!d || !pub) { const k = P256.keyPair(); d = k.d; pub = b64u(k.pub); PROPS.setProperty('VAPID_D', d); PROPS.setProperty('VAPID_PUB', pub); }
+  return { d, pub };
+}
+const PUSH_HOSTS = /^https:\/\/(fcm\.googleapis\.com|[a-z0-9.-]*push\.services\.mozilla\.com|[a-z0-9.-]*notify\.windows\.com|web\.push\.apple\.com|[a-z0-9.-]*\.push\.apple\.com)\//i;
+const pushHostOk = ep => ep.length < 900 && PUSH_HOSTS.test(ep);
+function vapidAuth(endpoint) {
+  const k = vapidKeys(), aud = endpoint.match(/^https:\/\/[^/]+/)[0];
+  const head = b64uStr(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), claims = b64uStr(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://arabiansss.github.io/arabiansss-platform/' }));
+  const unsigned = head + '.' + claims;
+  return 'vapid t=' + unsigned + '.' + b64u(P256.sign(unsigned, BigInt('0x' + k.d))) + ', k=' + k.pub;
+}
+function pushTo(phones) {   // wake every device of these people; dead subscriptions are cleared
+  const want = phones.map(String), subs = all('PushSubs').filter(x => x.endpoint && want.some(p => samePhone(p, x.phone)));
+  subs.forEach(x => {
+    try {
+      const r = UrlFetchApp.fetch(x.endpoint, { method: 'post', headers: { TTL: '86400', Urgency: 'high', Authorization: vapidAuth(x.endpoint) }, payload: '', muteHttpExceptions: true });
+      const c = r.getResponseCode(); if (c === 404 || c === 410) set('PushSubs', x._row, { endpoint: '', phone: '' });
+    } catch (e) { console.log('push: ' + e); }
+  });
+  return subs.length;
+}
+// sends a push for each reminder not pushed yet — only 8:00-21:59 Cairo time (night reminders wait for the morning)
+function flushPush() {
+  const h = Number(Utilities.formatDate(new Date(), CAL_TZ, 'H')); if (h < 8 || h > 21) return 0;
+  const since = new Date(Date.now() - 36 * 3600e3).toISOString();
+  const todo = all('Notifications').filter(n => n.type === 'remind' && !n.pushedAt && n.createdAt >= since); if (!todo.length) return 0;
+  const users = all('Users').filter(u => u.status === 'approved');
+  todo.forEach(n => {
+    set('Notifications', n._row, { pushedAt: now() });
+    pushTo(n.toPhone ? [n.toPhone] : users.filter(u => u.role === n.toRole).map(u => u.phone));
+  });
+  return todo.length;
+}
+// hourly timer (created by setupPush): reminders + pushes go out on time even when nobody has the app open
+function pushCron() { ensureSetup(); dueReminders(); flushPush(); }
+/** RUN ONCE from the Apps Script editor (select setupPush > Run, then allow): grants the push permission and starts the hourly timer. */
+function setupPush() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'pushCron').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('pushCron').timeBased().everyHours(1).create();
+  ensureSetup(); vapidKeys();
+  console.log('Push ready. Timer: every hour. Test fetch: ' + UrlFetchApp.fetch('https://www.google.com', { muteHttpExceptions: true }).getResponseCode());
+}
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.cal) return ContentService.createTextOutput(calFeed(p.cal)).setMimeType(ContentService.MimeType.ICAL);
@@ -347,6 +432,7 @@ function route(d) {
   }
   if (d.action === 'notifications') {
     try { dueReminders(); } catch (e) { console.log('dueReminders: ' + e); }
+    try { flushPush(); } catch (e) { console.log('flushPush: ' + e); }
     const items = all('Notifications').filter(n => n.toPhone === me.phone || n.toRole === me.role || n.toRole === 'all')
       .sort((a, b) => b.createdAt < a.createdAt ? -1 : 1).slice(0, 50)
       .map(n => ({ id: n.id, type: n.type, title: n.title, body: n.body, refId: n.refId, status: n.status, createdAt: n.createdAt, read: String(n.readBy).split(',').includes(me.phone) }));
@@ -669,6 +755,26 @@ function route(d) {
       .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 300)
       .map(x => { let ch = null; try { ch = x.changes ? JSON.parse(x.changes) : null; } catch (e) {} return { at: x.at, byName: x.byName, byRole: x.byRole, entity: x.entity, entityId: x.entityId, label: x.label, action: x.action, changes: ch }; });
     return { ok: true, items };
+  }
+  // ---- Phase 10.7: phone push notifications (reminders) ----
+  if (d.action === 'pushKey') return { ok: true, key: vapidKeys().pub };
+  if (d.action === 'pushSub') {
+    const ep = String((d.sub && d.sub.endpoint) || ''); if (!pushHostOk(ep)) return { ok: false, error: 'forbidden' };
+    const ex = find('PushSubs', 'endpoint', ep), rec = { endpoint: ep, phone: me.phone, createdAt: now(), ua: String(d.ua || '').slice(0, 120) };
+    if (ex) set('PushSubs', ex._row, rec); else add('PushSubs', rec);
+    return { ok: true };
+  }
+  if (d.action === 'pushUnsub') { const ex = find('PushSubs', 'endpoint', String(d.endpoint || '')); if (ex && samePhone(ex.phone, me.phone)) set('PushSubs', ex._row, { endpoint: '', phone: '' }); return { ok: true }; }
+  if (d.action === 'pushTest') { PROPS.setProperty('pushTest_' + me.phone, String(Date.now())); return { ok: true, devices: pushTo([me.phone]) }; }
+  if (d.action === 'pushPending') {   // the service worker asks what to show after a (payload-less) push
+    const since = new Date(Date.now() - 36 * 3600e3).toISOString(), opps = {};
+    all('Opportunities').forEach(o => opps[o.id] = o);
+    const items = all('Notifications').filter(n => n.type === 'remind' && n.createdAt >= since && (samePhone(n.toPhone, me.phone) || n.toRole === me.role) && !String(n.readBy).split(',').includes(me.phone))
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 4)
+      .map(n => { let c = {}; try { c = JSON.parse(n.body); } catch (e) {} const o = opps[n.refId] || {}; return Object.assign(c, { id: n.id, oppId: n.refId, mapUrl: o.mapUrl || '', location: o.location || '' }); });
+    const tt = Number(PROPS.getProperty('pushTest_' + me.phone) || 0), test = Date.now() - tt < 5 * 60e3;
+    if (test) PROPS.setProperty('pushTest_' + me.phone, '0');
+    return { ok: true, items, me: me.name, today: cairoDay(0), test };
   }
   return { ok: false, error: 'unknown' };
 }

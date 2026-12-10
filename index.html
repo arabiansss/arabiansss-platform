@@ -529,6 +529,17 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 #mbtn.pulse{animation:mpulse .9s ease-out 2}
 @keyframes mpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--g) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 @media(prefers-reduced-motion:reduce){#mbtn.pulse{animation:none}}
+
+/* ---- phone notifications ---- */
+.calcard h3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vertical-align:-4px}
+#aPush{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#aPush .btn{margin:0}#aPush .err{width:100%}.err.okmsg{color:var(--g)}
+.chip.ok{color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 35%,transparent);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.82rem}
+.ic.pu svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pudemo{margin:12px 0 4px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);border-inline-start:4px solid #e5484d;display:flex;flex-direction:column;gap:3px;text-align:start}
+.pudemo b{font-size:.88rem}.pudemo small{color:var(--mut);font-size:.78rem}.pudemo span{display:flex;gap:8px;margin-top:6px}
+.pudemo i{font-style:normal;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.callpg{text-align:center;padding:30px 20px}.callbig{display:inline-flex;align-items:center;gap:12px;font-size:1.3rem;padding:16px 28px;margin:14px 0 6px;text-decoration:none;border-radius:999px}
+.callbig svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
 </style>
 </head>
 <body>
@@ -556,6 +567,6 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
