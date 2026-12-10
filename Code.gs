@@ -16,7 +16,7 @@ const SCHEMA = {
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt', 'projId', 'voiceId', 'voiceDur', 'voiceMime'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
-    'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded', 'mapUrl', 'mapLL'],
+    'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded', 'mapUrl', 'mapLL', 'shareToken'],
   TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'oppId', 'visitDate', 'visitTime'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
     'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'updatedBy', 'updatedByName', 'updatedAt'],
@@ -312,7 +312,23 @@ function route(d) {
     const token = Utilities.getUuid(); add('Sessions', { token, phone: u.phone, expires: new Date(Date.now() + 30 * 864e5).toISOString() });
     return { ok: true, token, user: pub(u) };
   }
+  if (d.action === 'oppPublic') {   // shared project link: read-only, no login; only an unguessable token opens it
+    const tok = String(d.token || ''); if (tok.length < 20) return { ok: false, error: 'notfound' };
+    const o = all('Opportunities').filter(x => x.shareToken && String(x.shareToken) === tok)[0];
+    if (!o) return { ok: false, error: 'notfound' };
+    return { ok: true, item: { id: o.id, company: o.company, activity: o.activity, stage: o.stage, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email, service: o.service, location: o.location, needs: o.needs,
+      visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), ownerName: o.ownerName, mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || ''), updatedAt: o.updatedAt } };
+  }
   const me = authUser(d); if (!me) return { ok: false, error: 'auth' };
+  if (d.action === 'oppShare') {    // anyone on the team can share a Track Sheet project; owner/admin can stop the link (stop) or replace it (reset)
+    const o = find('Opportunities', 'id', d.id); if (!o) return { ok: false, error: 'notfound' };
+    const boss = me.role === 'admin' || (me.role === 'sales' && samePhone(o.ownerPhone, me.phone));
+    if ((d.stop || d.reset) && !boss) return { ok: false, error: 'forbidden' };
+    if (d.stop) { set('Opportunities', o._row, { shareToken: '' }); return { ok: true, token: '' }; }
+    let token = String(o.shareToken || '');
+    if (!token || d.reset) { token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8); set('Opportunities', o._row, { shareToken: token }); }
+    return { ok: true, token };
+  }
   if (d.action === 'me') return { ok: true, user: pub(me) };
   if (d.action === 'uploadAvatar') {
     const img = saveImage(d.data, 'avatar_' + me.phone + '_' + Date.now() + '.jpg');
@@ -579,7 +595,7 @@ function route(d) {
   if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
     const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {
       const own = String(o.ownerPhone) === String(me.phone), adm = me.role === 'admin', locked = o.locked === 'yes';
-      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: dv(o.lastContact), notes: o.notes, source: o.source || 'manual', activity: o.activity, location: o.location, needs: o.needs, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitWhat: o.commitWhat, commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), reportId: o.visitReportId || '', mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || ''), locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
+      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: dv(o.lastContact), notes: o.notes, source: o.source || 'manual', activity: o.activity, location: o.location, needs: o.needs, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitWhat: o.commitWhat, commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), reportId: o.visitReportId || '', mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || ''), shared: !!o.shareToken, locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
         canEdit: adm || (me.role === 'sales' && own), fullEdit: adm || (me.role === 'sales' && own && !locked), canDel: adm || (me.role === 'sales' && own && !locked) };
     });
     return { ok: true, items };

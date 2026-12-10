@@ -213,3 +213,15 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - The server stores only real Google Maps links (`MAP_RE`), so nothing like `javascript:` can get in, and validates `lat,lng`.
   - Short `maps.app.goo.gl` links are kept as they are. They are not resolved, because UrlFetchApp would need a new OAuth scope and the owner would have to re-authorize; the preview then falls back to the location text.
 - **Shown in:** a pin chip on the hub card; visit details and the project page (map plus a **Directions** button); the calendar feed (Map line in the description, `GEO`, `URL`).
+
+## Phase 10.4 — Share a project by link (view only) + save indicator
+- **Share:** a share icon on every Track Sheet / hub card, plus a Share button in the opportunity popup and on the project page.
+  - `oppShare {id}` creates an unguessable `shareToken` once, stored in a new `shareToken` column on Opportunities. Anyone on the team can share.
+  - The link is `<site>#/p/<token>`. The Web Share sheet opens on phones; elsewhere the link is copied.
+  - The owner or admin can **Stop sharing** (`stop`) on the project page, which kills the link. `reset` gives a new link.
+- **Public page** `#/p/<token>` (`share.js`: `pubPage/pubBind`): works without logging in, through the `oppPublic` action, which sits before auth on the server.
+  - Shows company, activity, stage, key person, phone, email, service, location, needs, visit, sales contact and map.
+  - Leaves out internal notes, priority and owner phone. There are no inputs or actions; the server has no write path without a session.
+  - Logged-in team members get an "Open in the app" button that goes to `#/project/<id>`.
+  - Logged-out visitors see the page with no bottom nav or drawer (`body.pubmode`).
+- **Busy buttons:** `btnBusy(btn, on, label)` shows a spinner plus "Saving…" and disables the button. Used for saving an opportunity, sending a message and sharing.

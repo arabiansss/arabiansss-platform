@@ -7,6 +7,7 @@ window.I18N = {
  en:{
   vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
   mpGps:'My current location',mpPick:'Choose on Google Maps',mpStep1:'Open Google Maps and find the place.',mpStep2:'Tap Share › Copy link, come back and paste it here.',mpOpenG:'Open Google Maps',mpPasteH:'Paste the Google Maps link',mpPaste:'Paste',mpBad:'That isn\'t a Google Maps link.',mpGpsFail:'Couldn\'t get your location. Allow location access and try again.',mpGpsWait:'Getting your location…',mpOpenIn:'Open in Google Maps',mpDir:'Directions',mpSet:'Location pinned',
+  shH:'Shared project',shRo:'View only',shTeam:'Open in the app',shLogin:'Team member? Log in',shStop:'Stop sharing',shStopped:'Sharing stopped. The old link no longer works.',shExpired:'This link is not available. It may have been stopped by the project owner.',shBy:'Sales contact',saving:'Saving…',shShared:'Shared by link',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
@@ -46,6 +47,7 @@ window.I18N = {
  ar:{
   vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
   mpGps:'موقعي الحالي',mpPick:'اختار من Google Maps',mpStep1:'افتح Google Maps ودوّر على المكان.',mpStep2:'دوس مشاركة › نسخ الرابط، وارجع الصق اللينك هنا.',mpOpenG:'افتح Google Maps',mpPasteH:'الصق لينك Google Maps',mpPaste:'لصق',mpBad:'ده مش لينك Google Maps.',mpGpsFail:'مش قادر يحدد موقعك. اسمح بالوصول للموقع وجرب تاني.',mpGpsWait:'بيحدد موقعك…',mpOpenIn:'افتح في Google Maps',mpDir:'الاتجاهات',mpSet:'تم تحديد الموقع',
+  shH:'مشروع متشارك',shRo:'عرض فقط',shTeam:'افتح في التطبيق',shLogin:'من الفريق؟ سجّل دخول',shStop:'وقف المشاركة',shStopped:'المشاركة اتوقفت. اللينك القديم مش هيشتغل.',shExpired:'اللينك ده مش متاح. ممكن صاحب المشروع وقف المشاركة.',shBy:'مسؤول المبيعات',saving:'بيحفظ…',shShared:'متشارك بلينك',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
@@ -363,9 +365,9 @@ async function composeMsg(pre, preProj) {
     if (vr.recording()) return ($('#cE').textContent = t('vnStopFirst'));
     if (!to || (!body && !clip)) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
     if (clip && clip.blob.size > 2e6) return ($('#cE').textContent = t('vnTooLong'));
-    $('#cS').disabled = true; $('#cE').textContent = '';
+    btnBusy($('#cS'), true, t('send') + '…'); $('#cE').textContent = '';
     const r = await api('sendMessage', { toPhone: to.phone, body, projId: proj ? proj.id : '', ...(clip ? { voice: await blobB64(clip.blob), voiceMime: clip.mime, voiceDur: Math.round(clip.dur) } : {}) });
-    if (!r.ok) { $('#cS').disabled = false; return ($('#cE').textContent = t(r.error) || r.error); }
+    if (!r.ok) { btnBusy($('#cS'), false); return ($('#cE').textContent = t(r.error) || r.error); }
     const name = to.name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
     if ($('#mList')) { MSG.tab = 'sent'; msgLoad(); }
   };
@@ -567,7 +569,8 @@ function oppPaint() {
   const q = OPP.q.trim().toLowerCase();
   const list = OPP.items.filter(o => (!OPP.stage || o.stage === OPP.stage) && (!q || [o.company, o.keyPerson, o.service, o.phone, o.email].some(v => String(v || '').toLowerCase().includes(q))));
   $('#oList').innerHTML = list.length ? list.map(oppRow).join('') : `<div class="empty card">${t('oEmpty')}</div>`;
-  $('#oList').querySelectorAll('.orow').forEach(r => r.onclick = e => !e.target.closest('a') && oppPop(OPP.items.find(o => o.id === r.dataset.id)));
+  $('#oList').querySelectorAll('.orow').forEach(r => r.onclick = e => !e.target.closest('a,button') && oppPop(OPP.items.find(o => o.id === r.dataset.id)));
+  $('#oList').querySelectorAll('[data-share]').forEach(b => b.onclick = () => oppShareGo(OPP.items.find(o => o.id === b.dataset.share), b).then(() => b.classList.add('on')));
   $('#oList').querySelectorAll('.orow a').forEach(a => a.onclick = e => e.stopPropagation());
 }
 function oppRow(o) {
@@ -577,7 +580,7 @@ function oppRow(o) {
     <div class="otop"><b>${esc(o.company)}</b><span class="chip st">${t('st_' + o.stage)}</span></div>
     ${contact ? `<div class="osub">${contact}</div>` : ''}${o.service ? `<div class="osvc">${esc(o.service)}</div>` : ''}${o.activity ? `<div class="osub">${esc(o.activity)}</div>` : ''}
     ${o.visitDate || o.commitDate || o.mapUrl ? `<div class="ovis">${o.visitDate ? `<span class="vchip ${dayDiff(o.visitDate) >= 0 ? 'up' : ''}">${VIC.cal} ${t('remVisit')}: ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.mapUrl ? `<a class="vchip map" href="${esc(o.mapUrl)}" target="_blank" rel="noopener">${GPIN} ${esc(o.location || t('mpOpenIn'))}</a>` : ''}${o.commitDate ? `<span class="vchip c ${dayDiff(o.commitDate) <= 1 && dayDiff(o.commitDate) >= 0 ? 'hot' : ''}">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}${o.commitTime ? ' · ' + fmtTime(o.commitTime) : ''}</span>` : ''}</div>` : ''}
-    <div class="ometa">${pri}<span>${t('oLast')}: ${fmtDay(o.lastContact)}</span>${o.source !== 'manual' ? `<span class="olock" title="${t('oLocked')}">${LOCK}${t('src_' + o.source)}</span>` : ''}<span class="oown">${esc(o.ownerName || '')}</span></div>
+    <div class="ometa">${pri}<span>${t('oLast')}: ${fmtDay(o.lastContact)}</span>${o.source !== 'manual' ? `<span class="olock" title="${t('oLocked')}">${LOCK}${t('src_' + o.source)}</span>` : ''}<span class="oown">${esc(o.ownerName || '')}</span><button type="button" class="oshare ${o.shared ? 'on' : ''}" data-share="${esc(o.id)}" aria-label="${t('share')}" title="${t(o.shared ? 'shShared' : 'share')}">${SHARE_IC}</button></div>
     ${o.notes ? `<div class="onote">${esc(o.notes)}</div>` : ''}</div>`;
 }
 
@@ -589,6 +592,7 @@ function oppPop(o) {
   const stage = o ? o.stage : 'lead', pri = o && o.priMan ? o.priority : 'auto';
   const inp = (id, label, val, extra = '', dis = false) => `<label for="${id}">${label}</label><input id="${id}" value="${esc(val || '')}" ${extra} ${dis ? 'disabled' : ''}>`;
   $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t(isNew ? 'oNew' : ro ? 'oView' : 'oEdit')}</h3>
+    ${!isNew ? `<button type="button" class="btn ghost sm oshbtn" id="oSh">${SHARE_IC} ${t('share')}</button>` : ''}
     ${!isNew && o.source !== 'manual' ? `<div class="chip wait" style="margin-top:6px">${LOCK} ${t('oLockedHint')}</div>` : ''}
     ${inp('oCo', t('oCompany'), o && o.company, 'maxlength="120" autocomplete="off"', ro || !full)}
     ${inp('oKp', t('oKey'), o && o.keyPerson, 'maxlength="80" autocomplete="off"', ro)}
@@ -611,6 +615,7 @@ function oppPop(o) {
     ${!isNew && o.canDel ? `<button class="btn no" id="oD" style="margin-top:10px">${t('del')}</button>` : ''}</div>`;
   openOverlay(closeAll); $('#oC').onclick = closeAll;
   const mp = { mapUrl: (o && o.mapUrl) || '', mapLL: (o && o.mapLL) || '' }; mapField($('#mapW'), mp, ro);
+  if ($('#oSh')) $('#oSh').onclick = () => oppShareGo(o, $('#oSh'));
   ddBind('oSt', stOpts); ddBind('oPr', prOpts);
   $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
   if (ro) { $('#oSt').disabled = $('#oPr').disabled = true; return; }
@@ -619,9 +624,9 @@ function oppPop(o) {
       activity: $('#oAc').value, location: $('#oLo').value, needs: $('#oNd').value, visitDate: $('#oVd').value, visitTime: $('#oVt').value, commitWhat: $('#oCw').value, commitDate: $('#oCd').value, commitTime: $('#oCt').value, mapUrl: mp.mapUrl, mapLL: mp.mapLL };
     if (!data.company.trim()) return ($('#oEr').textContent = t('oNeedCo'));
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) return ($('#oEr').textContent = t('oBadEmail'));
-    $('#oS').disabled = true; $('#oEr').textContent = '';
+    btnBusy($('#oS'), true); $('#oEr').textContent = '';
     const r = await api(isNew ? 'oppAdd' : 'oppUpdate', isNew ? data : { id: o.id, ...data });
-    if (!r.ok) { $('#oS').disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
+    if (!r.ok) { btnBusy($('#oS'), false); return ($('#oEr').textContent = t(r.error) || r.error); }
     closeAll(); oppLoad(); loadNotifs(); if (data.visitDate) visitsCount();
   };
   if ($('#oD')) $('#oD').onclick = () => {
@@ -1346,9 +1351,44 @@ async function projectBind() {
     <dl class="tv">${row('oKey', o.keyPerson)}${row('phone', showPhone(o.phone))}${row('oEmail', o.email)}${row('oService', o.service)}${row('oLocation', o.location)}${row('oNeeds', o.needs)}${row('oNotes', o.notes)}${row('oLast', o.lastContact ? fmtDay(o.lastContact) : '')}${row('vOwner', o.ownerName)}</dl>${mapCardHTML(o, o.location)}
     <div class="vacts">${o.mapUrl ? `<a class="btn sm" href="${esc(mapDir(o))}" target="_blank" rel="noopener">${GPIN} ${t('mpDir')}</a>` : ''}${contactBtns({ kind: 'visit', date: o.visitDate, time: o.visitTime, person: o.keyPerson, phone: o.phone, company: o.company }).replace(/\?text=[^"]*/, '')}
       ${o.email ? `<a class="btn sm ghost" href="mailto:${esc(o.email)}">✉ ${t('oEmail')}</a>` : ''}${o.reportId ? `<a class="btn sm ghost" href="#/report/${esc(o.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}
-      <button class="btn sm ghost" id="pjSend">${lico('clip')} ${t('pjSend')}</button>${o.canEdit ? `<button class="btn sm" id="pjEdit">${t('edit')}</button>` : ''}<a class="btn sm ghost" href="#/library/track">${lico('track')} ${t('lib_track')}</a></div>`;
+      <button class="btn sm ghost" id="pjSend">${lico('clip')} ${t('pjSend')}</button><button class="btn sm ghost" id="pjShare">${SHARE_IC} ${t('share')}</button>${o.shared && o.canEdit ? `<button class="btn sm ghost no" id="pjStop">${t('shStop')}</button>` : ''}${o.canEdit ? `<button class="btn sm" id="pjEdit">${t('edit')}</button>` : ''}<a class="btn sm ghost" href="#/library/track">${lico('track')} ${t('lib_track')}</a></div>`;
   $('#pjSend').onclick = () => composeMsg(null, o);
+  $('#pjShare').onclick = () => oppShareGo(o, $('#pjShare'));
+  if ($('#pjStop')) $('#pjStop').onclick = async () => { await oppShareStop(o, $('#pjStop')); $('#pjStop') && $('#pjStop').remove(); };
   if ($('#pjEdit')) $('#pjEdit').onclick = () => { OPP.ro = false; oppPop(o); };
+}
+
+/* ===== share.js ===== */
+// Share a Track Sheet project: a link (#/p/<token>) that opens a read-only page — no login, nothing can be changed.
+const SHARE_IC = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg>';
+const shareUrl = tok => location.origin + location.pathname + '#/p/' + tok;
+async function oppShareGo(o, btn) {
+  btnBusy(btn, true, ''); const r = await api('oppShare', { id: o.id }); btnBusy(btn, false);
+  if (!r.ok) return modal(WARN, t('share'), t(r.error) || r.error);
+  o.shared = true; await shareLink(o.company + ' — ArabianSSS', shareUrl(r.token));
+}
+async function oppShareStop(o, btn) {
+  btnBusy(btn, true); const r = await api('oppShare', { id: o.id, stop: true }); btnBusy(btn, false);
+  if (!r.ok) return modal(WARN, t('share'), t(r.error) || r.error);
+  o.shared = false; modal(CHECK, t('shStop'), t('shStopped')); if (PJ.items) PJ.items = null;
+}
+function pubPage() { return `<div class="card pubv" id="pubView"><div class="empty">${t('loading')}</div></div>`; }
+async function pubBind() {
+  const tok = location.hash.split('/')[2] || '', r = await api('oppPublic', { token: tok }), box = $('#pubView'); if (!box) return;
+  if (!r.ok) { box.innerHTML = `<div class="empty">${WARN}<p>${t('shExpired')}</p></div>${S.user ? '' : `<a class="btn ghost" href="#/">${t('shLogin')}</a>`}`; return; }
+  const o = r.item, row = (l, x) => x ? `<dt>${t(l)}</dt><dd>${esc(x)}</dd>` : '';
+  box.innerHTML = `<div class="pubtag"><span>${SHARE_IC} ${t('shH')}</span><em>${LOCK} ${t('shRo')}</em></div>
+    <div class="mhead"><div><h1>${esc(o.company)}</h1><p class="sub" style="margin:2px 0 0">${esc(o.activity || o.service || '')}</p></div><span class="chip st" style="--sc:${STAGE_COLOR[o.stage] || '#888'}">${t('st_' + o.stage)}</span></div>
+    ${o.visitDate ? `<div class="ovis" style="margin-bottom:10px"><span class="vchip up">${VIC.cal} ${t('remVisit')}: ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span></div>` : ''}
+    <dl class="tv">${row('oKey', o.keyPerson)}${row('phone', showPhone(o.phone))}${row('oEmail', o.email)}${row('oService', o.service)}${row('oLocation', o.location)}${row('oNeeds', o.needs)}${row('shBy', o.ownerName)}</dl>
+    ${mapCardHTML(o, o.location)}
+    <div class="vacts">${S.user ? `<a class="btn sm" href="#/project/${esc(o.id)}">${t('shTeam')}</a>` : `<a class="btn sm ghost" href="#/">${t('shLogin')}</a>`}</div>`;
+}
+// button loading state: spinner + label, disabled until done
+function btnBusy(b, on, label) {
+  if (!b) return;
+  if (on) { if (b.classList.contains('busy')) return; b.dataset.html = b.innerHTML; b.disabled = true; b.classList.add('busy'); b.innerHTML = `<i class="bspin"></i>${label === undefined ? t('saving') : label}`; }
+  else if (b.classList.contains('busy')) { b.classList.remove('busy'); b.disabled = false; b.innerHTML = b.dataset.html || ''; }
 }
 
 /* ===== maps.js ===== */
@@ -1667,16 +1707,17 @@ function loading(on) {
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
 // ---------- router (hash based => device Back goes to previous page) ----------
-const routes = { '/project': projectPage, '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
+const routes = { '/p': pubPage, '/project': projectPage, '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
 function render() {
   closeAll();
   const path = location.hash.slice(1) || '/';
   document.body.classList.toggle('inner', path !== '/');
-  if (path !== '/' && !S.user) return (location.hash = '#/');
+  const pub = path.startsWith('/p/'); document.body.classList.toggle('pubmode', pub && !S.user);
+  if (path !== '/' && !pub && !S.user) return (location.hash = '#/');
   refreshAvatarBtn(); navPaint(path);
-  const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path.startsWith('/project') ? '/project' : path;   // /library/<section> shares one page
+  const key = pub ? '/p' : path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path.startsWith('/project') ? '/project' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
-  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (key === '/project') projectBind(); if (path === '/log') logBind();
+  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (key === '/project') projectBind(); if (key === '/p') pubBind(); if (path === '/log') logBind();
   bindEyes();
 }
 window.addEventListener('hashchange', render);
