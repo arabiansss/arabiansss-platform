@@ -774,7 +774,15 @@ function route(d) {
       .map(n => { let c = {}; try { c = JSON.parse(n.body); } catch (e) {} const o = opps[n.refId] || {}; return Object.assign(c, { id: n.id, oppId: n.refId, mapUrl: o.mapUrl || '', location: o.location || '' }); });
     const tt = Number(PROPS.getProperty('pushTest_' + me.phone) || 0), test = Date.now() - tt < 5 * 60e3;
     if (test) PROPS.setProperty('pushTest_' + me.phone, '0');
-    return { ok: true, items, me: me.name, today: cairoDay(0), test };
+    let sample = null;   // the test notification shows the next real visit / follow-up, exactly like a reminder will look
+    if (test) {
+      const today = cairoDay(0), mine = o => me.role !== 'sales' || samePhone(o.ownerPhone, me.phone);
+      all('Opportunities').filter(o => ['won', 'lost'].indexOf(o.stage) < 0).forEach(o => oppCommits(o).forEach(c => {
+        if (c.date < today || (c.kind === 'commit' && !mine(o))) return;
+        if (!sample || c.date + c.time < sample.date + sample.time) sample = { id: 'test', oppId: o.id, kind: c.kind, date: c.date, time: c.time, what: c.what, person: o.keyPerson || '', phone: String(o.phone || ''), company: o.company, mapUrl: o.mapUrl || '', location: o.location || '' };
+      }));
+    }
+    return { ok: true, items, me: me.name, today: cairoDay(0), tomorrow: cairoDay(1), test, sample };
   }
   return { ok: false, error: 'unknown' };
 }

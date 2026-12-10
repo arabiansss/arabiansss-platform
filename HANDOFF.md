@@ -262,3 +262,6 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - Sales and admin get a one-time "Turn on phone reminders" popup, after the calendar popup.
   - My Account › Phone notifications card: Turn on / On ✓ / Send a test, with hints when notifications are blocked or on iPhone before the app is installed.
   - `pushResync()` re-sends the subscription on each start.
+- **10.7.1:** the status-bar icon (`badge`) is `assets/badge-96.png`, the three logo dots in white on transparent (Android masks the badge to a silhouette, so an opaque square image showed as a square).
+  - "Send a test" now shows the **next real visit / follow-up** as a reminder would look, titled "✅ Test · …", with Call/WhatsApp buttons. It falls back to "working" when there is nothing upcoming.
+  - Dates later than tomorrow show the weekday and date. The location is added on a second line of the body.

@@ -15,11 +15,12 @@ self.addEventListener('fetch', e => {
 // The server sends an empty push (no payload); we ask it what is due (pushPending) and show one clear notification
 // per reminder with two buttons: Call and WhatsApp (Android shows the buttons; iPhone shows the notification, tap opens the app).
 const TX = {
-  en: { tom: 'Tomorrow', tod: 'Today', visit: 'Site visit', call: '📞 Call', wa: '💬 WhatsApp', gen: 'You have a reminder — open the app.', ok: 'Phone notifications are working.', at: ' at ',
+  en: { tom: 'Tomorrow', tod: 'Today', visit: 'Site visit', call: '📞 Call', wa: '💬 WhatsApp', gen: 'You have a reminder — open the app.', ok: 'Phone notifications are working.', test: 'Test', at: ' at ',
     msg: 'Hello {p}, this is {me} from Arabian SSS. A quick reminder of our {w} with {c} on {d}. Looking forward to it. Thank you.', w: 'site visit' },
-  ar: { tom: 'بكرة', tod: 'النهارده', visit: 'زيارة', call: '📞 اتصال', wa: '💬 واتساب', gen: 'عندك تذكير — افتح التطبيق.', ok: 'إشعارات الموبايل شغالة.', at: ' الساعة ',
+  ar: { tom: 'بكرة', tod: 'النهارده', visit: 'زيارة', call: '📞 اتصال', wa: '💬 واتساب', gen: 'عندك تذكير — افتح التطبيق.', ok: 'إشعارات الموبايل شغالة.', test: 'تجربة', at: ' الساعة ',
     msg: 'أهلاً {p}، معاك {me} من Arabian SSS. حابب أأكد ميعاد {w} مع {c} يوم {d}. في انتظار لقاء حضرتك، شكراً.', w: 'الزيارة' }
 };
+const BADGE = 'assets/badge-96.png';   // status-bar icon: white logo dots on transparent (Android masks it)
 const authGet = () => caches.open(AUTH).then(c => c.match('/__auth')).then(r => (r ? r.json() : null)).catch(() => null);
 const waNum = p => { const d = String(p || '').replace(/\D/g, ''); return /^0\d{10}$/.test(d) ? '2' + d : /^1\d{9}$/.test(d) ? '20' + d : d; };
 const telNum = p => { const d = String(p || '').replace(/\D/g, ''); return /^1\d{9}$/.test(d) ? '0' + d : d; };
@@ -31,20 +32,22 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   try {
     if (a && a.token) {
       const r = await fetch(a.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pushPending', token: a.token }) }).then(x => x.json());
-      if (r.ok) items = r.items.map(c => Object.assign(c, { me: r.me, today: r.today }));
-      if (r.ok && r.test) await self.registration.showNotification('✅ ArabianSSS', { body: L.ok, icon, badge: icon, tag: 'sss-test', data: { url: './#/account' } });
-      if (r.ok && r.test && !items.length) return;
+      if (r.ok) items = r.items.map(c => Object.assign(c, { me: r.me, today: r.today, tomorrow: r.tomorrow }));
+      if (r.ok && r.test) {   // test: show the next real visit/follow-up as a reminder would look, marked as a test
+        if (r.sample) items.unshift(Object.assign(r.sample, { me: r.me, today: r.today, tomorrow: r.tomorrow, test: true }));
+        else return self.registration.showNotification('✅ ArabianSSS', { body: L.ok, icon, badge: BADGE, tag: 'sss-test', data: { url: './#/account' } });
+      }
     }
   } catch (err) {}
-  if (!items.length) return self.registration.showNotification('ArabianSSS', { body: L.gen, icon, badge: icon, tag: 'sss-generic', data: { url: './#/' } });
+  if (!items.length) return self.registration.showNotification('ArabianSSS', { body: L.gen, icon, badge: BADGE, tag: 'sss-generic', data: { url: './#/' } });
   for (const c of items) {
     const lang = (a && a.lang) || 'en', what = c.kind === 'visit' ? L.visit : c.what;
-    const when = (c.date <= c.today ? L.tod : L.tom) + (c.time ? ' · ' + niceTime(c.time, lang) : '');
+    const when = (c.date <= c.today ? L.tod : c.date === c.tomorrow ? L.tom : niceDay(c.date, lang)) + (c.time ? ' · ' + niceTime(c.time, lang) : '');
     const text = L.msg.replace('{p}', c.person || '').replace('{me}', c.me || '').replace('{w}', c.kind === 'visit' ? L.w : c.what).replace('{c}', c.company)
       .replace('{d}', niceDay(c.date, lang) + (c.time ? L.at + niceTime(c.time, lang) : '')).replace(/\s+,/g, ',').replace(/ {2,}/g, ' ') + (c.mapUrl ? '\n📍 ' + c.mapUrl : '');
     const actions = c.phone ? [{ action: 'call', title: L.call }, { action: 'wa', title: L.wa }] : [];
-    await self.registration.showNotification('🚩 ' + when + ' — ' + what, {
-      body: [c.company, c.person, c.phone].filter(Boolean).join(' · '), icon, badge: icon, tag: 'sss-' + c.id, renotify: false, requireInteraction: true, vibrate: [200, 100, 200],
+    await self.registration.showNotification((c.test ? '✅ ' + L.test + ' · ' : '🚩 ') + when + ' — ' + what, {
+      body: [c.company, c.person, c.phone].filter(Boolean).join(' · ') + (c.location ? '\n📍 ' + c.location : ''), icon, badge: BADGE, tag: 'sss-' + c.id, renotify: false, requireInteraction: true, vibrate: [200, 100, 200],
       actions, data: { url: './#/?notif=1', tel: c.phone ? telNum(c.phone) : '', wa: c.phone ? 'https://wa.me/' + waNum(c.phone) + '?text=' + encodeURIComponent(text) : '' }
     });
   }
