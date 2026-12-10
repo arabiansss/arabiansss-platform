@@ -5,6 +5,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
@@ -42,6 +43,7 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
@@ -300,7 +302,7 @@ function msgPaint() {
     const p = m.mine ? m.to : m.from, un = !m.mine && !m.read;
     return `<button class="mrow ${un ? 'unread' : ''}" data-id="${esc(m.id)}"><span class="avatar sm">${avatarHTML(p)}</span>
       <span class="mmain"><span class="mtop"><b>${esc(p.name)}</b><em>${t(p.role)}</em><time>${fmtDate(m.createdAt)}</time></span>
-      <span class="mprev">${m.proj ? `<i class="mtag">${lico('clip')} ${esc(m.proj.company)}</i> ` : ''}${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
+      <span class="mprev">${m.voice ? `<i class="mtag vn">${lico('mic')} ${fmtDur(m.voiceDur)}</i> ` : ''}${m.proj ? `<i class="mtag">${lico('clip')} ${esc(m.proj.company)}</i> ` : ''}${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
   }).join('') : `<div class="empty">${t(MSG.tab === 'inbox' ? 'noMsgs' : 'noSent')}</div>`;
   $('#mList').querySelectorAll('.mrow').forEach(b => b.onclick = () => openMsg(MSG.items.find(m => m.id === b.dataset.id)));
 }
@@ -310,9 +312,10 @@ function openMsg(m) {
   const p = m.mine ? m.to : m.from;
   $('#modalHost').innerHTML = `<div class="pop wide"><div class="mdh"><span class="avatar sm">${avatarHTML(p)}</span>
     <div><b>${t(m.mine ? 'to' : 'from')}: ${esc(p.name)}</b><small>${t(p.role)} · ${fmtDate(m.createdAt)}</small></div></div>
-    <div class="mbody">${esc(m.body)}</div>${m.proj ? `<label>${t('pjAttached')}</label>${projCard(m.proj)}` : ''}<div class="vacts" id="xActs"></div>
+    ${m.body ? `<div class="mbody">${esc(m.body)}</div>` : ''}${m.voice ? `<div class="vnmsg">${vnPlayerHTML('vnM', m.voiceDur)}</div>` : ''}${m.proj ? `<label>${t('pjAttached')}</label>${projCard(m.proj)}` : ''}<div class="vacts" id="xActs"></div>
     <div class="row2"><button class="btn ghost" id="xc">${t('close')}</button>${m.mine ? '' : `<button class="btn" id="xr">${t('reply')}</button>`}</div></div>`;
   openOverlay(closeAll); $('#xc').onclick = closeAll;
+  if (m.voice) vnPlayerBind('vnM', m.voiceDur, () => vnRemote(m.id));
   if (!m.mine) $('#xr').onclick = () => composeMsg(m.from, m.proj);
   $('#modalHost').querySelectorAll('.pjcard').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
   msgPeople(m).then(P => { const box = $('#xActs'); if (box) box.innerHTML = msgIntents(m, P).join(''); });
@@ -332,10 +335,14 @@ async function composeMsg(pre, preProj) {
     ${ddHTML('cD', DEPTS, dept, t('pickDept'))}
     <div id="cP" class="plist"></div>
     <label>${t('writeMsg')}</label><textarea id="cB" rows="5" maxlength="2000"></textarea>
-    <div id="pjSel"></div><button type="button" class="btn ghost sm" id="pjAdd">${lico('clip')} ${t('pjAttach')}</button><div id="pjBox"></div>
+    <div id="vnBox"></div><div id="pjSel"></div>
+    <div class="ctools"><button type="button" class="btn ghost sm" id="vnRec">${lico('mic')} ${t('vnRec')}</button><button type="button" class="btn ghost sm" id="pjAdd">${lico('clip')} ${t('pjAttach')}</button></div><div id="pjBox"></div>
     <div class="err" id="cE"></div>
     <div class="row2"><button class="btn ghost" id="cC">${t('cancel')}</button><button class="btn" id="cS">${t('send')}</button></div></div>`;
-  openOverlay(closeAll); $('#cC').onclick = closeAll;
+  openOverlay(closeAll);
+  const vr = vnRecorder($('#vnBox'), st => { $('#vnRec').hidden = st !== 'idle'; if (st !== 'rec') $('#cE').textContent = ''; });
+  $('#vnRec').onclick = () => { $('#cE').textContent = ''; vr.start(); };
+  $('#cC').onclick = () => { vr.stop(false); closeAll(); };
   const people = () => {
     const box = $('#cP'), list = MSG.dir.filter(u => u.role === dept);
     box.innerHTML = !dept ? '' : list.length ? list.map(u => `<button class="prow ${to && to.phone === u.phone ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(showPhone(u.phone))}</small></span></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
@@ -350,10 +357,12 @@ async function composeMsg(pre, preProj) {
   $('#pjAdd').onclick = () => { if ($('#pjBox').innerHTML) { $('#pjBox').innerHTML = ''; return; } projPicker(o => { proj = o; $('#pjBox').innerHTML = ''; showProj(); }); };
   showProj();
   $('#cS').onclick = async () => {
-    const body = $('#cB').value.trim();
-    if (!to || !body) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
+    const body = $('#cB').value.trim(), clip = vr.clip;
+    if (vr.recording()) return ($('#cE').textContent = t('vnStopFirst'));
+    if (!to || (!body && !clip)) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
+    if (clip && clip.blob.size > 2e6) return ($('#cE').textContent = t('vnTooLong'));
     $('#cS').disabled = true; $('#cE').textContent = '';
-    const r = await api('sendMessage', { toPhone: to.phone, body, projId: proj ? proj.id : '' });
+    const r = await api('sendMessage', { toPhone: to.phone, body, projId: proj ? proj.id : '', ...(clip ? { voice: await blobB64(clip.blob), voiceMime: clip.mime, voiceDur: Math.round(clip.dur) } : {}) });
     if (!r.ok) { $('#cS').disabled = false; return ($('#cE').textContent = t(r.error) || r.error); }
     const name = to.name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
     if ($('#mList')) { MSG.tab = 'sent'; msgLoad(); }
@@ -376,6 +385,7 @@ const LI = {
   file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>',
   clip: '<path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"/>'
 };
 const lico = k => `<svg viewBox="0 0 24 24">${LI[k]}</svg>`;
@@ -1233,7 +1243,7 @@ function visitDetails(v) {
     <div class="vhero"><span class="vdate">${VIC.cal}<b>${whenLbl(v.visitDate)}</b><small>${fmtDay(v.visitDate)}${v.visitTime ? ' · ' + fmtTime(v.visitTime) : ''}</small></span><h3>${esc(v.company)}</h3>${v.location ? `<small>${VIC.pin} ${esc(v.location)}</small>` : ''}</div>
     <dl class="tv">${row('oActivity', v.activity)}${row('oKey', v.keyPerson)}${row('phone', showPhone(v.phone))}${row('oEmail', v.email)}${row('oService', v.service)}${row('oNeeds', v.needs)}${row('oNotes', v.notes)}${row('oStage', t('st_' + v.stage))}${row('vOwner', v.ownerName)}</dl>
     <div class="vacts">${contactBtns({ kind: 'visit', date: v.visitDate, time: v.visitTime, person: v.keyPerson, phone: v.phone, company: v.company })}
-      ${v.reportId ? `<a class="btn sm ghost" href="#/report/${esc(v.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}<a class="btn sm ghost" href="${gcalLink(v)}" target="_blank" rel="noopener">${VIC.cal} ${t('vAddCal')}</a></div></div>`;
+      ${v.reportId ? `<a class="btn sm ghost" href="#/report/${esc(v.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}<a class="btn sm ghost" href="${gcalLink(v)}" target="_blank" rel="noopener"><img class="calic sm" src="assets/cal-google.png" alt=""> ${t('vAddCal')}</a></div></div>`;
   openOverlay(closeAll); $('#vB').onclick = openVisits;
   $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
 }
@@ -1253,7 +1263,7 @@ async function calPopup(first) {
   openOverlay(closeAll); $('#calLater').onclick = closeAll;
   const u = await calUrls(); if (!$('#calBox')) return;
   if (!u) { $('#calBox').innerHTML = `<p class="err">${t('outFail')}</p>`; return; }
-  const g = `<a class="btn calbtn" href="${u.google}" target="_blank" rel="noopener"><span class="cg">G</span> ${t('calGoogle')}</a>`, a = `<a class="btn calbtn ghost" href="${u.webcal}"><span class="ca"></span> ${t('calApple')}</a>`;
+  const g = `<a class="btn calbtn" href="${u.google}" target="_blank" rel="noopener"><img class="calic" src="assets/cal-google.png" alt=""> ${t('calGoogle')}</a>`, a = `<a class="btn calbtn ghost" href="${u.webcal}"><img class="calic" src="assets/cal-apple.png" alt=""> ${t('calApple')}</a>`;
   $('#calBox').innerHTML = (ios ? a + g : g + a) + `<button class="btn ghost sm" id="calCopy" style="margin-top:8px">${lico('clip')} ${t('calCopy')}</button>`;
   $('#calCopy').onclick = async () => { try { await navigator.clipboard.writeText(u.https); $('#calCopy').textContent = t('linkCopied'); } catch (e) { prompt(t('calCopy'), u.https); } };
 }
@@ -1336,6 +1346,84 @@ async function projectBind() {
       <button class="btn sm ghost" id="pjSend">${lico('clip')} ${t('pjSend')}</button>${o.canEdit ? `<button class="btn sm" id="pjEdit">${t('edit')}</button>` : ''}<a class="btn sm ghost" href="#/library/track">${lico('track')} ${t('lib_track')}</a></div>`;
   $('#pjSend').onclick = () => composeMsg(null, o);
   if ($('#pjEdit')) $('#pjEdit').onclick = () => { OPP.ro = false; oppPop(o); };
+}
+
+/* ===== voice.js ===== */
+// Voice notes in messages: record (MediaRecorder) -> base64 -> server keeps it in a PRIVATE Drive folder -> recipient streams it via msgVoice.
+const VN = { cache: {}, max: 180 };
+const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const vnMime = () => !window.MediaRecorder || !navigator.mediaDevices ? null
+  : ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+const blobB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(b); });
+const VN_PLAY = '<svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 001.5.86l10.4-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+function vnRecorder(host, onState) {
+  let rec = null, stream = null, chunks = [], t0 = 0, tick = 0, clip = null, ac = null, an = null, keep = false;
+  const idle = () => {
+    host.innerHTML = clip ? `<div class="vnclip">${vnPlayerHTML('vnPrev', clip.dur)}<button type="button" class="pjx" id="vnDel" aria-label="${t('vnDelete')}">×</button></div>` : '';
+    if (clip) { vnPlayerBind('vnPrev', clip.dur, () => Promise.resolve(clip.url)); $('#vnDel').onclick = () => { URL.revokeObjectURL(clip.url); clip = null; idle(); }; }
+    onState(clip ? 'clip' : 'idle');
+  };
+  const release = () => { clearInterval(tick); if (stream) stream.getTracks().forEach(x => x.stop()); stream = null; if (ac) ac.close().catch(() => {}); ac = an = null; };
+  const stop = (k = true) => { keep = k; if (rec && rec.state !== 'inactive') rec.stop(); else release(); };
+  const start = async () => {
+    const mime = vnMime();
+    if (mime === null) { host.innerHTML = `<div class="err">${t('vnNoSupport')}</div>`; return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { host.innerHTML = `<div class="err">${t('vnDenied')}</div>`; return; }
+    chunks = []; keep = false;
+    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined); } catch (e) { rec = new MediaRecorder(stream); }
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const dur = (Date.now() - t0) / 1000; release();
+      if (keep && chunks.length && dur >= 1) { const blob = new Blob(chunks, { type: (rec.mimeType || mime || 'audio/webm').split(';')[0] }); clip = { blob, dur, mime: blob.type, url: URL.createObjectURL(blob) }; }
+      idle();
+    };
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 256; ac.createMediaStreamSource(stream).connect(an); } catch (e) { an = null; }
+    rec.start(250); t0 = Date.now(); onState('rec');
+    host.innerHTML = `<div class="vnrec"><i class="vndot"></i><b id="vnT">0:00</b><span class="vnwave" id="vnW">${'<i></i>'.repeat(24)}</span>
+      <button type="button" class="vnic no" id="vnCancel" aria-label="${t('cancel')}">×</button><button type="button" class="btn sm" id="vnStop">${t('vnStop')}</button></div>`;
+    const buf = an ? new Uint8Array(an.fftSize) : null, lv = Array(24).fill(0.08);
+    tick = setInterval(() => {
+      const el = $('#vnT'); if (!el) return stop(false);          // popup closed while recording -> drop it, free the mic
+      const s = (Date.now() - t0) / 1000; el.textContent = fmtDur(s);
+      if (buf) { an.getByteTimeDomainData(buf); let q = 0; for (const v of buf) q += (v - 128) * (v - 128); lv.shift(); lv.push(Math.min(1, Math.sqrt(q / buf.length) / 40 + 0.08)); }
+      else { lv.shift(); lv.push(0.15 + Math.random() * 0.5); }
+      document.querySelectorAll('#vnW i').forEach((b, i) => b.style.transform = `scaleY(${lv[i]})`);
+      if (s >= VN.max) stop(true);
+    }, 100);
+    $('#vnStop').onclick = () => stop(true); $('#vnCancel').onclick = () => stop(false);
+  };
+  return { start, stop, get clip() { return clip; }, recording: () => !!(rec && rec.state === 'recording') };
+}
+const vnPlayerHTML = (id, dur) => `<div class="vnp" id="${id}"><button type="button" class="vnplay" aria-label="Play">${VN_PLAY}</button><span class="vnbar"><i></i></span><time>${fmtDur(dur)}</time></div>`;
+function vnPlayerBind(id, dur, getUrl) {
+  const el = document.getElementById(id); if (!el) return;
+  const btn = el.querySelector('.vnplay'), bar = el.querySelector('.vnbar'), fill = bar.querySelector('i'), tm = el.querySelector('time');
+  let au = null, busy = false;
+  const D = () => (au && isFinite(au.duration) && au.duration > 0 ? au.duration : dur || 1);
+  const fail = () => { el.classList.remove('on', 'ld'); el.classList.add('bad'); tm.textContent = t('vnFail'); };
+  const load = async () => {
+    if (au) return au; if (busy) return null; busy = true; el.classList.add('ld');
+    let url = null; try { url = await getUrl(); } catch (e) {} busy = false; el.classList.remove('ld');
+    if (!url) { fail(); return null; }
+    au = new Audio(url); au.preload = 'auto';
+    au.onplay = () => el.classList.add('on'); au.onpause = () => el.classList.remove('on');
+    au.onended = () => { el.classList.remove('on'); fill.style.width = '0'; tm.textContent = fmtDur(dur); };
+    au.ontimeupdate = () => { fill.style.width = Math.min(100, au.currentTime / D() * 100) + '%'; tm.textContent = fmtDur(au.currentTime); };
+    au.onerror = fail; return au;
+  };
+  btn.onclick = async () => { const a = await load(); if (!a) return; if (!a.paused) return a.pause(); document.querySelectorAll('audio').forEach(x => x.pause()); a.play().catch(fail); };
+  bar.onclick = async e => {
+    const a = await load(); if (!a) return; const r = bar.getBoundingClientRect();
+    let f = (e.clientX - r.left) / r.width; if (getComputedStyle(bar).direction === 'rtl') f = 1 - f;
+    a.currentTime = Math.max(0, Math.min(1, f)) * D(); if (a.paused) a.play().catch(fail);
+  };
+}
+async function vnRemote(id) {   // message id -> blob: URL (cached for the session)
+  if (VN.cache[id]) return VN.cache[id];
+  const r = await api('msgVoice', { id }); if (!r.ok) throw r.error;
+  const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return (VN.cache[id] = URL.createObjectURL(new Blob([u8], { type: r.mime })));
 }
 
 /* ===== log.js ===== */

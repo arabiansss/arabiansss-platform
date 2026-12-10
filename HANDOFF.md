@@ -189,3 +189,15 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
     3. "call me / كلمني" means the sender.
     4. Otherwise, the attached project's key person.
   - The buttons are `tel:` (opens the dialer), `wa.me` and `mailto:`.
+
+## Phase 10.2 — Voice notes + real calendar icons
+- **Voice notes:** New message has a 🎤 "Voice note" button (`voice.js` section: `vnRecorder`, `vnPlayerHTML/vnPlayerBind`, `vnRemote`).
+  - Recording uses MediaRecorder at 32 kbps, max 3 minutes. Formats: mp4/AAC where supported (iPhone, new Chrome), else webm/opus.
+  - The recording bar shows a live level meter and a timer, with Cancel (×) and Done. You can play the clip back before sending, or delete it.
+  - The text is optional when a voice note is attached.
+- **Server:** the Messages sheet gets new columns `voiceId, voiceDur, voiceMime`.
+  - `sendMessage` accepts `voice` as base64, up to about 2 MB (otherwise error `vnTooLong`). The file goes to the **private** Drive folder `ArabianSSS_Voice`, which is NOT shared by link.
+  - The `msgVoice {id}` action returns the audio only to the sender or the recipient.
+  - The notification body is `🎤 m:ss`.
+- **Player:** custom design (play/pause, seek bar, timer). It shows "Can't play" if the device can't decode the format.
+- **Calendar icons:** `assets/cal-google.png` and `assets/cal-apple.png` are used in the calendar popup and the visit "Add to calendar" button.
