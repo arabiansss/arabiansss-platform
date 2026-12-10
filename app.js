@@ -5,6 +5,12 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
+  vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
+  vWaVisit:'site visit',vWaMsg:'Hello {p}, this is {me} from Arabian SSS. A quick reminder of our {w} with {c} on {d}. Looking forward to it. Thank you.',
+  pg_created:'New opportunity',pg_details:'Needs added',pg_visit:'Visit booked',pg_moved:'Visit rescheduled',pgS1:'Created',pgS2:'Details',pgS3:'Visit',
+  remT:'Tomorrow',remToday:'Today',remVisit:'Site visit',visitRep:'Visit booked — report ready to fill',visitHl:'Visit',
+  calT:'Connect your calendar',calB:'All site visits (and your follow-ups) appear in your calendar automatically and stay up to date, with full details.',calGoogle:'Google Calendar',calApple:'Apple Calendar',calCopy:'Copy calendar link',calLater:'Later',calNote:'You only do this once. New or changed visits reach the calendar automatically (Google can take a few hours).',calH:'Calendar',calSub:'Subscribe once — visits and follow-ups sync to your calendar.',calOpen:'Connect calendar',
   trOutCreate:'Create report PDF',trOutHint:'Set the logos and the sign-off names. The PDF is saved to Drive and Library › Technical.',trRoleClient:'Client',trReviewedBy:'Reviewed by (optional)',trApprovedBy:'Approved by (optional)',trIncPhotos:'Include photos',trCoverPhoto:'Use the first photo on the cover',trOutDoneB:'Saved to Drive and Library › Technical.',trOutReady:'Report PDF ready',
   navHome:'Home',navMsg:'Messages',
   wkH:'Continue your work',wkNone:'You\'re all caught up — nothing waiting for you.',wkDraft:'Unsaved draft',wkDraftRep:'Technical report (not submitted)',wkDraftEditRep:'Report edit (not saved)',wkDraftOff:'Commercial offer (not submitted)',wkDraftEditOff:'Offer edit (not saved)',wkSaved:'saved',wkContinue:'Continue',wkDiscard:'Discard',wkDiscardQ:'Discard this draft?',
@@ -35,6 +41,12 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
+  vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
+  vWaVisit:'الزيارة',vWaMsg:'أهلاً {p}، معاك {me} من Arabian SSS. حابب أأكد ميعاد {w} مع {c} يوم {d}. في انتظار لقاء حضرتك، شكراً.',
+  pg_created:'فرصة جديدة',pg_details:'اتضافت الاحتياجات',pg_visit:'اتحدد ميعاد الزيارة',pg_moved:'اتغيّر ميعاد الزيارة',pgS1:'اتسجلت',pgS2:'التفاصيل',pgS3:'الزيارة',
+  remT:'بكرة',remToday:'النهارده',remVisit:'زيارة',visitRep:'اتحددت زيارة — التقرير جاهز تكمّله',visitHl:'زيارة',
+  calT:'اربط التقويم بتاعك',calB:'كل الزيارات (ومتابعاتك) هتظهر في التقويم بتاعك لوحدها وتفضل متحدّثة، وفيها كل التفاصيل.',calGoogle:'Google Calendar',calApple:'Apple Calendar',calCopy:'انسخ لينك التقويم',calLater:'بعدين',calNote:'بتعملها مرة واحدة بس. أي زيارة جديدة أو متغيّرة بتوصل التقويم لوحدها (جوجل ممكن ياخد كام ساعة).',calH:'التقويم',calSub:'اشترك مرة واحدة — الزيارات والمتابعات بتتزامن مع التقويم.',calOpen:'اربط التقويم',
   trOutCreate:'إنشاء PDF للتقرير',trOutHint:'حدد اللوجوهات وأسماء التوقيع. الملف هيتحفظ في Drive وفي المكتبة › الفني.',trRoleClient:'العميل',trReviewedBy:'راجعه (اختياري)',trApprovedBy:'اعتمده (اختياري)',trIncPhotos:'ضيف الصور',trCoverPhoto:'استخدم أول صورة في الغلاف',trOutDoneB:'اتحفظ في Drive وفي المكتبة › الفني.',trOutReady:'ملف التقرير جاهز',
   navHome:'الرئيسية',navMsg:'الرسائل',
   wkH:'كمّل شغلك',wkNone:'مفيش حاجة مستنياك دلوقتي 👌',wkDraft:'مسودة مش محفوظة',wkDraftRep:'تقرير فني (لسه ما اتبعتش)',wkDraftEditRep:'تعديل تقرير (لسه ما اتحفظش)',wkDraftOff:'عرض سعر (لسه ما اتبعتش)',wkDraftEditOff:'تعديل عرض (لسه ما اتحفظش)',wkSaved:'اتحفظت',wkContinue:'كمّل',wkDiscard:'امسح',wkDiscardQ:'تمسح المسودة دي؟',
@@ -172,9 +184,11 @@ function accountPage() {
     <div class="hint">${t('unRule')}</div>
     ${field('aO', 'lock', t('oldPass'), 'type="password" autocomplete="current-password"', true)}
     ${field('aP', 'lock', t('newPass'), 'type="password" autocomplete="new-password"', true)}
-    <div class="err" id="aE"></div><button class="btn" id="aS">${t('save')}</button></div>`;
+    <div class="err" id="aE"></div><button class="btn" id="aS">${t('save')}</button></div>
+    <div class="card auth calcard"><h3>${VIC.cal} ${t('calH')}</h3><p class="hint">${t('calSub')}</p><button class="btn ghost" id="aCal">${t('calOpen')}</button></div>`;
 }
 function accountBind() {
+  $('#aCal').onclick = () => calPopup(false);
   $('#aAv').onclick = pickPhoto; limitInput($('#aN'), /[^A-Za-z _-]/g);
   $('#aS').onclick = async () => {
     const name = $('#aN').value.trim().replace(/\s+/g, ' '), np = $('#aP').value, op = $('#aO').value;
@@ -538,7 +552,8 @@ function oppRow(o) {
   const contact = [o.keyPerson && esc(o.keyPerson), o.phone && `<a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>`, o.email && `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`].filter(Boolean).join(' · ');
   return `<div class="orow" data-id="${esc(o.id)}" style="--sc:${STAGE_COLOR[o.stage] || '#888'}">
     <div class="otop"><b>${esc(o.company)}</b><span class="chip st">${t('st_' + o.stage)}</span></div>
-    ${contact ? `<div class="osub">${contact}</div>` : ''}${o.service ? `<div class="osvc">${esc(o.service)}</div>` : ''}
+    ${contact ? `<div class="osub">${contact}</div>` : ''}${o.service ? `<div class="osvc">${esc(o.service)}</div>` : ''}${o.activity ? `<div class="osub">${esc(o.activity)}</div>` : ''}
+    ${o.visitDate || o.commitDate ? `<div class="ovis">${o.visitDate ? `<span class="vchip ${dayDiff(o.visitDate) >= 0 ? 'up' : ''}">${VIC.cal} ${t('remVisit')}: ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.commitDate ? `<span class="vchip c ${dayDiff(o.commitDate) <= 1 && dayDiff(o.commitDate) >= 0 ? 'hot' : ''}">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}${o.commitTime ? ' · ' + fmtTime(o.commitTime) : ''}</span>` : ''}</div>` : ''}
     <div class="ometa">${pri}<span>${t('oLast')}: ${fmtDay(o.lastContact)}</span>${o.source !== 'manual' ? `<span class="olock" title="${t('oLocked')}">${LOCK}${t('src_' + o.source)}</span>` : ''}<span class="oown">${esc(o.ownerName || '')}</span></div>
     ${o.notes ? `<div class="onote">${esc(o.notes)}</div>` : ''}</div>`;
 }
@@ -557,6 +572,13 @@ function oppPop(o) {
     ${inp('oPh', t('phone'), o && o.phone, 'inputmode="tel" maxlength="11"', ro)}
     ${inp('oEm', t('oEmail'), o && o.email, 'type="email" maxlength="80" autocapitalize="off"', ro)}
     ${inp('oSv', t('oService'), o && o.service, 'maxlength="200" autocomplete="off"', ro || !full)}
+    ${inp('oAc', t('oActivity'), o && o.activity, 'maxlength="200" autocomplete="off"', ro)}
+    ${inp('oLo', t('oLocation'), o && o.location, 'maxlength="160" autocomplete="off"', ro)}
+    <label for="oNd">${t('oNeeds')}</label><textarea id="oNd" rows="2" maxlength="1000" ${ro ? 'disabled' : ''}>${esc(o ? o.needs || '' : '')}</textarea>
+    <div class="osec"><h4>${VIC.cal} ${t('oVisitH')}</h4><div class="row2"><div style="flex:1.4">${inp('oVd', t('oVisitDate'), o && o.visitDate, 'type="date"', ro)}</div><div style="flex:1">${inp('oVt', t('oVisitTime'), o && o.visitTime, 'type="time"', ro)}</div></div>
+      ${o && o.reportId ? `<a class="lnk" href="#/report/${esc(o.reportId)}">${lico('file')} ${t('oVisitRep')}</a>` : ''}</div>
+    <div class="osec"><h4>${t('oCommitH')}</h4>${inp('oCw', t('oCommitWhat'), o && o.commitWhat, 'maxlength="120" autocomplete="off"', ro)}
+      <div class="row2"><div style="flex:1.4">${inp('oCd', t('oCommitDate'), o && o.commitDate, 'type="date"', ro)}</div><div style="flex:1">${inp('oCt', t('oVisitTime'), o && o.commitTime, 'type="time"', ro)}</div></div></div>
     <label>${t('oStage')}</label>${ddHTML('oSt', stOpts, stage)}
     <label>${t('oPri')}</label>${ddHTML('oPr', prOpts, pri)}
     ${inp('oLc', t('oLast'), o && o.lastContact, 'type="date"', ro)}
@@ -566,15 +588,17 @@ function oppPop(o) {
     ${!isNew && o.canDel ? `<button class="btn no" id="oD" style="margin-top:10px">${t('del')}</button>` : ''}</div>`;
   openOverlay(closeAll); $('#oC').onclick = closeAll;
   ddBind('oSt', stOpts); ddBind('oPr', prOpts);
+  $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
   if (ro) { $('#oSt').disabled = $('#oPr').disabled = true; return; }
   $('#oS').onclick = async () => {
-    const data = { company: $('#oCo').value, keyPerson: $('#oKp').value, phone: $('#oPh').value, email: $('#oEm').value, service: $('#oSv').value, stage: $('#oSt').dataset.v, priority: $('#oPr').dataset.v, lastContact: $('#oLc').value, notes: $('#oNt').value };
+    const data = { company: $('#oCo').value, keyPerson: $('#oKp').value, phone: $('#oPh').value, email: $('#oEm').value, service: $('#oSv').value, stage: $('#oSt').dataset.v, priority: $('#oPr').dataset.v, lastContact: $('#oLc').value, notes: $('#oNt').value,
+      activity: $('#oAc').value, location: $('#oLo').value, needs: $('#oNd').value, visitDate: $('#oVd').value, visitTime: $('#oVt').value, commitWhat: $('#oCw').value, commitDate: $('#oCd').value, commitTime: $('#oCt').value };
     if (!data.company.trim()) return ($('#oEr').textContent = t('oNeedCo'));
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) return ($('#oEr').textContent = t('oBadEmail'));
     $('#oS').disabled = true; $('#oEr').textContent = '';
     const r = await api(isNew ? 'oppAdd' : 'oppUpdate', isNew ? data : { id: o.id, ...data });
     if (!r.ok) { $('#oS').disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
-    closeAll(); oppLoad();
+    closeAll(); oppLoad(); loadNotifs(); if (data.visitDate) visitsCount();
   };
   if ($('#oD')) $('#oD').onclick = () => {
     $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${WARN}</div><h3>${t('del')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('confirmDel')}</p>
@@ -588,7 +612,7 @@ function oppPop(o) {
 const EQ = ['piping', 'vessels', 'hx', 'psv', 'other'], TR_ST = ['draft', 'review', 'issued'], METHS = ['VT', 'MT', 'UT', 'PT', 'RT', 'Borescope'];
 const isTech = () => S.user && S.user.role === 'technical';
 const TR = { items: [], loaded: false, q: '', photos: [], cur: null };
-const eqLabel = r => r.equipType === 'other' && r.equipOther ? r.equipOther : t('eq_' + r.equipType);
+const eqLabel = r => r.equipType === 'other' && r.equipOther ? r.equipOther : r.equipType ? t('eq_' + r.equipType) : '—';
 const IN_COLS = [['component', 'in_component'], ['material', 'in_material'], ['dim', 'in_dim'], ['indication', 'in_ind'], ['history', 'in_hist']];
 const WP_COLS = [['title', 'wp_title'], ['desc', 'wp_desc']], DI_COLS = [['finding', 'di_finding'], ['action', 'di_action']], IT_COLS = [['point', 'itp_point'], ['type', 'itp_type', ['hold', 'witness', 'review']]];
 
@@ -646,11 +670,14 @@ async function techBind() {
 }
 function trPaint() {
   if (!$('#trList')) return; const q = TR.q.trim().toLowerCase();
-  const list = TR.items.filter(r => !q || [r.client, r.plant, r.ref, r.createdByName].some(v => String(v || '').toLowerCase().includes(q)));
-  $('#trList').innerHTML = list.length ? list.map(r => `<div class="orow" data-id="${esc(r.id)}" style="--sc:var(--g)"><div class="otop"><b>${esc(r.client)}</b><span class="chip st">${t('stat_' + r.status)}</span></div>
-    <div class="osub">${esc(r.ref || '—')} · ${t('trRev')} ${esc(r.rev || '0')}${r.plant ? ' · ' + esc(r.plant) : ''}</div><div class="osvc">${esc(eqLabel(r))}</div>
+  const vis = r => r.oppId && r.status !== 'issued';
+  const list = TR.items.filter(r => !q || [r.client, r.plant, r.ref, r.createdByName].some(v => String(v || '').toLowerCase().includes(q)))
+    .sort((a, b) => (vis(b) - vis(a)) || (vis(a) && vis(b) ? (a.visitDate < b.visitDate ? -1 : 1) : 0));
+  $('#trList').innerHTML = list.length ? list.map(r => `<div class="orow ${vis(r) ? 'hl' : ''}" data-id="${esc(r.id)}" style="--sc:${vis(r) ? '#d9822b' : 'var(--g)'}"><div class="otop"><b>${esc(r.client)}</b><span class="chip st">${t('stat_' + r.status)}</span></div>
+    ${vis(r) ? `<div class="ovis"><span class="vchip up">${VIC.cal} ${t('visitHl')}: ${whenLbl(r.visitDate)} · ${fmtDay(r.visitDate)}${r.visitTime ? ' · ' + fmtTime(r.visitTime) : ''}</span><a class="btn sm" href="#/report/edit/${esc(r.id)}">${t('wkFinish')}</a></div>` : ''}
+    <div class="osub">${[r.ref, r.ref || r.rev !== '00' ? t('trRev') + ' ' + esc(r.rev || '0') : '', r.plant].filter(Boolean).map(esc).join(' · ') || '—'}</div>${r.equipType ? `<div class="osvc">${esc(eqLabel(r))}</div>` : ''}
     <div class="ometa"><span>${fmtDay(r.date)}</span><span class="oown">${esc(r.createdByName)}</span></div></div>`).join('') : `<div class="empty card">${t('trEmpty')}</div>`;
-  $('#trList').querySelectorAll('.orow').forEach(el => el.onclick = () => (location.hash = '#/report/' + el.dataset.id));
+  $('#trList').querySelectorAll('.orow').forEach(el => el.onclick = e => { if (!e.target.closest('a')) location.hash = '#/report/' + el.dataset.id; });
 }
 
 // ---------- report page: new form / read-only view ----------
@@ -1145,6 +1172,82 @@ function techPdf(x, { roles, logos, photos, cover, reviewed, approved }) {
   };
 }
 
+/* ===== visits.js ===== */
+// Upcoming visits timeline (everyone), day-before reminders with Call / WhatsApp (sales), calendar subscription (Google / Apple).
+const VIS = { items: [], today: '' };
+const waNum = p => { const d = String(p || '').replace(/\D/g, ''); return /^0\d{10}$/.test(d) ? '2' + d : /^1\d{9}$/.test(d) ? '20' + d : d; };
+const telNum = p => { const d = String(p || '').replace(/\D/g, ''); return /^1\d{9}$/.test(d) ? '0' + d : d; };
+const fmtTime = s => { if (!s) return ''; const [h, m] = s.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: 'numeric', minute: '2-digit' }); };
+const dayDiff = s => Math.round((new Date(s + 'T12:00:00') - new Date(new Date().toLocaleDateString('en-CA') + 'T12:00:00')) / 864e5);
+const whenLbl = s => { const n = dayDiff(s); return n === 0 ? t('vToday') : n === 1 ? t('vTomorrow') : n > 1 ? t('vInDays').replace('{n}', n) : fmtDay(s); };
+function waText(c) {
+  const what = c.kind === 'visit' ? t('vWaVisit') : c.what, when = fmtDay(c.date) + (c.time ? (lang === 'ar' ? ' الساعة ' : ' at ') + fmtTime(c.time) : '');
+  return t('vWaMsg').replace('{p}', c.person || '').replace('{me}', S.user.name).replace('{w}', what).replace('{c}', c.company).replace('{d}', when).replace(/\s+,/g, ',').replace(/ {2,}/g, ' ');
+}
+// Call / WhatsApp buttons (a web app cannot dial by itself: tel: opens the dialer with the number ready)
+function contactBtns(c) {
+  if (!c.phone) return '';
+  return `<a class="btn sm cbtn call" href="tel:${esc(telNum(c.phone))}">${VIC.call} ${t('vCall')}</a><a class="btn sm cbtn wa" href="https://wa.me/${esc(waNum(c.phone))}?text=${encodeURIComponent(waText(c))}" target="_blank" rel="noopener">${VIC.wa} WhatsApp</a>`;
+}
+const VIC = {
+  call: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>'
+};
+async function visitsCount() {
+  const r = await api('visits'); if (!r.ok) return; VIS.items = r.items; VIS.today = r.today;
+  const b = $('#vbadge'); if (b) { b.hidden = !r.items.length; b.textContent = r.items.length; }
+}
+async function openVisits() {
+  closeAll();
+  $('#modalHost').innerHTML = `<div class="pop wide vpop"><div class="mhead"><h3>${t('vTitle')}</h3><button class="btn ghost sm" id="vX">${t('close')}</button></div><div id="vList"><div class="ldots" role="status"><i></i><i></i><i></i><i></i></div></div></div>`;
+  openOverlay(closeAll); $('#vX').onclick = closeAll;
+  await visitsCount(); if (!$('#vList')) return;
+  const L = VIS.items;
+  $('#vList').innerHTML = L.length ? `<div class="tl">${L.map((v, i) => `<button class="tli ${i === 0 ? 'next' : ''}" data-i="${i}"><span class="tld"><b>${new Date(v.visitDate + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric' })}</b><small>${new Date(v.visitDate + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'short' })}</small></span>
+    <span class="tlc">${i === 0 ? `<em class="tln">${t('vNext')}</em>` : ''}<b>${esc(v.company)}</b><small>${whenLbl(v.visitDate)}${v.visitTime ? ' · ' + fmtTime(v.visitTime) : ''}${v.location ? ' · ' + esc(v.location) : ''}</small>${v.service || v.activity ? `<small>${esc(v.service || v.activity)}</small>` : ''}</span><span class="tla">›</span></button>`).join('')}</div>`
+    : `<div class="empty">${VIC.cal}<p>${t('vNone')}</p></div>`;
+  $('#vList').querySelectorAll('.tli').forEach(b => b.onclick = () => visitDetails(L[b.dataset.i]));
+}
+function gcalLink(v) {   // one-off "add to Google Calendar" for this visit
+  const d = v.visitDate.replace(/-/g, ''), st = v.visitTime ? v.visitTime.replace(':', '') + '00' : '', end = v.visitTime ? String(Math.min(23, +v.visitTime.slice(0, 2) + 2)).padStart(2, '0') + v.visitTime.slice(3) + '00' : '';
+  const nx = new Date(new Date(v.visitDate + 'T12:00:00').getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+  const det = [['Company', v.company], ['Activity', v.activity], ['Key person', v.keyPerson], ['Phone', v.phone], ['Service', v.service], ['Needs / problem', v.needs]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n') + '\n\n— ArabianSSS platform';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Site visit — ' + v.company) + '&dates=' + (st ? d + 'T' + st + '/' + d + 'T' + end + '&ctz=Africa/Cairo' : d + '/' + nx) + '&details=' + encodeURIComponent(det) + (v.location ? '&location=' + encodeURIComponent(v.location) : '');
+}
+function visitDetails(v) {
+  const row = (l, x) => x ? `<dt>${t(l)}</dt><dd>${esc(x)}</dd>` : '';
+  $('#modalHost').innerHTML = `<div class="pop wide vpop"><div class="mhead"><button class="btn ghost sm" id="vB">‹ ${t('vTitle')}</button></div>
+    <div class="vhero"><span class="vdate">${VIC.cal}<b>${whenLbl(v.visitDate)}</b><small>${fmtDay(v.visitDate)}${v.visitTime ? ' · ' + fmtTime(v.visitTime) : ''}</small></span><h3>${esc(v.company)}</h3>${v.location ? `<small>${VIC.pin} ${esc(v.location)}</small>` : ''}</div>
+    <dl class="tv">${row('oActivity', v.activity)}${row('oKey', v.keyPerson)}${row('phone', showPhone(v.phone))}${row('oEmail', v.email)}${row('oService', v.service)}${row('oNeeds', v.needs)}${row('oNotes', v.notes)}${row('oStage', t('st_' + v.stage))}${row('vOwner', v.ownerName)}</dl>
+    <div class="vacts">${contactBtns({ kind: 'visit', date: v.visitDate, time: v.visitTime, person: v.keyPerson, phone: v.phone, company: v.company })}
+      ${v.reportId ? `<a class="btn sm ghost" href="#/report/${esc(v.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}<a class="btn sm ghost" href="${gcalLink(v)}" target="_blank" rel="noopener">${VIC.cal} ${t('vAddCal')}</a></div></div>`;
+  openOverlay(closeAll); $('#vB').onclick = openVisits;
+  $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
+}
+// ---------- calendar subscription ----------
+async function calUrls() {
+  const r = await api('calLink'); if (!r.ok) return null;
+  const https = CFG.API_URL + '?cal=' + r.token, webcal = https.replace(/^https?:\/\//, 'webcal://');
+  return { https, webcal, google: 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal) };
+}
+const calAskedKey = () => 'sss_cal_' + (S.user ? S.user.phone : '');
+async function calPopup(first) {
+  localStorage.setItem(calAskedKey(), '1');
+  const ios = /iphone|ipad|ipod|macintosh/i.test(navigator.userAgent);
+  $('#modalHost').innerHTML = `<div class="pop wide"><div class="ic">${VIC.cal}</div><h3>${t('calT')}</h3><p style="color:var(--mut);margin:8px 0 12px">${t('calB')}</p>
+    <div id="calBox"><div class="ldots" role="status"><i></i><i></i><i></i><i></i></div></div><p class="hint">${t('calNote')}</p>
+    <button class="btn ghost" id="calLater" style="margin-top:10px">${t(first ? 'calLater' : 'close')}</button></div>`;
+  openOverlay(closeAll); $('#calLater').onclick = closeAll;
+  const u = await calUrls(); if (!$('#calBox')) return;
+  if (!u) { $('#calBox').innerHTML = `<p class="err">${t('outFail')}</p>`; return; }
+  const g = `<a class="btn calbtn" href="${u.google}" target="_blank" rel="noopener"><span class="cg">G</span> ${t('calGoogle')}</a>`, a = `<a class="btn calbtn ghost" href="${u.webcal}"><span class="ca"></span> ${t('calApple')}</a>`;
+  $('#calBox').innerHTML = (ios ? a + g : g + a) + `<button class="btn ghost sm" id="calCopy" style="margin-top:8px">${lico('clip')} ${t('calCopy')}</button>`;
+  $('#calCopy').onclick = async () => { try { await navigator.clipboard.writeText(u.https); $('#calCopy').textContent = t('linkCopied'); } catch (e) { prompt(t('calCopy'), u.https); } };
+}
+function calOnboard() { if (S.user && !localStorage.getItem(calAskedKey())) setTimeout(() => { if (S.user && !$('#modalHost').innerHTML && (location.hash || '#/') === '#/') calPopup(true); }, 1200); }
+
 /* ===== log.js ===== */
 // Phase 9: edit history (report / offer pages) + admin Activity log (#/log)
 const LOG_ENT = ['report', 'offer', 'opportunity', 'library', 'user'];
@@ -1240,7 +1343,8 @@ async function homeWork() {
   const R = Object.fromEntries(calls.map((a, i) => [a, res[i].ok ? res[i].items : []]));
   if (role === 'technical') {
     R.reqList.filter(q => q.status === 'open').forEach(q => rows.push(wkRow('#d9822b', 'req', q.company, `${t('wkReq')} · ${esc(q.work)} · ${esc(q.createdByName)}`, [{ l: t('wkStart'), href: '#/report/new/' + encodeURIComponent(q.id) }])));
-    R.trList.filter(r => sameP(r.createdBy, u.phone) && r.status !== 'issued').forEach(r => rows.push(wkRow('#3b82c4', 'rep', r.client, `${t('wkRepOpen')} · ${t('stat_' + r.status)} · ${esc(eqLabel(r))}`, [{ l: t('wkView'), href: '#/report/' + r.id, ghost: 1 }, { l: t('wkFinish'), href: '#/report/edit/' + r.id }])));
+    R.trList.filter(r => r.oppId && r.status !== 'issued').sort((a, b) => (a.visitDate < b.visitDate ? -1 : 1)).forEach(r => rows.push(wkRow('#d9822b', 'rep', r.client, `${t('visitRep')} · ${whenLbl(r.visitDate)}${r.visitTime ? ' ' + fmtTime(r.visitTime) : ''}`, [{ l: t('wkView'), href: '#/report/' + r.id, ghost: 1 }, { l: t('wkFinish'), href: '#/report/edit/' + r.id }])));
+    R.trList.filter(r => sameP(r.createdBy, u.phone) && r.status !== 'issued' && !r.oppId).forEach(r => rows.push(wkRow('#3b82c4', 'rep', r.client, `${t('wkRepOpen')} · ${t('stat_' + r.status)} · ${esc(eqLabel(r))}`, [{ l: t('wkView'), href: '#/report/' + r.id, ghost: 1 }, { l: t('wkFinish'), href: '#/report/edit/' + r.id }])));
   } else if (role === 'financial') {
     const mine = R.offList.filter(o => sameP(o.createdBy, u.phone));
     mine.filter(o => o.status === 'rejected').forEach(o => rows.push(wkRow('#e5484d', 'off', o.preparedFor, `${t('wkRejected')} · ${esc(o.title)}`, [{ l: t('wkFix'), href: '#/offer/edit/' + o.id }])));
@@ -1341,7 +1445,7 @@ function render() {
 window.addEventListener('hashchange', render);
 
 function home() {
-  if (S.user) return `<div class="nbar"><button id="bell" class="nbell" aria-label="${t('notif')}"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span>${t('notif')}</span><b id="badge" ${unreadN ? '' : 'hidden'}>${unreadN}</b></button></div><div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
+  if (S.user) return `<div class="nbar"><button id="bell" class="nbell" aria-label="${t('notif')}"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span>${t('notif')}</span><b id="badge" ${unreadN ? '' : 'hidden'}>${unreadN}</b></button><button id="vbtn" class="nbell" aria-label="${t('vTitle')}">${VIC.cal}<span>${t('vTitle')}</span><b id="vbadge" class="vb" ${VIS.items.length ? '' : 'hidden'}>${VIS.items.length}</b></button></div><div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
     <div style="display:flex;gap:8px"><a class="btn sm" href="#/hub" style="text-decoration:none">${t('hub')}</a><button class="btn sm no" id="out">${t('logout')}</button></div></div><div id="homeWork"></div>`;
   const reg = AUTH.mode === 'reg';
   return `<div class="authwrap"><div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
@@ -1371,7 +1475,7 @@ async function doInstall() {
 function hub() { return isSalesUser() ? salesPage(false) : isTech() ? techPage() : isFin() ? finPage() : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
 
 function bindPage(path) {
-  if (path === '/' && S.user) { $('#out').onclick = logout; $('#bell').onclick = openNotifs; homeWork(); }
+  if (path === '/' && S.user) { $('#out').onclick = logout; $('#bell').onclick = openNotifs; $('#vbtn').onclick = openVisits; visitsCount(); homeWork(); calOnboard(); }
   if (path === '/' && !S.user) {
     if ($('#inst')) $('#inst').onclick = doInstall;
     ddBind('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), v => AUTH.role = v);
@@ -1420,7 +1524,7 @@ async function loadNotifs() {
 function renderNotifs() {
   const p = $('#notifPanel'); if (p.hidden) return;
   p.innerHTML = `<h3>${t('notif')}</h3>` + (notifs.length ? notifs.map(n => {
-    const reg = n.type === 'registration', msg = n.type === 'message', lib = n.type === 'library', res = n.type === 'libres', rp = n.type === 'report', of = n.type === 'offer', adm = S.user.role === 'admin';
+    let hot = false; const reg = n.type === 'registration', msg = n.type === 'message', lib = n.type === 'library', res = n.type === 'libres', rp = n.type === 'report', of = n.type === 'offer', adm = S.user.role === 'admin';
     let title = esc(n.title), body = esc(n.body), go = msg ? '#/messages' : '', act = '';
     if (reg) title = t('newReq');
     if (rp) { title = t('newRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
@@ -1428,6 +1532,12 @@ function renderNotifs() {
     if (of) { title = t('newOffer'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/offer/' + n.refId; }
     if (n.type === 'offres') { title = t(n.body === 'approved' ? 'offerApproved' : 'offerRejected'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'repedit') { title = t('repEdited'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
+    if (n.type === 'oppprog') { const [st, act, when, by] = String(n.body).split('|'), k = { created: 1, details: 2, visit: 3, moved: 3 }[st] || 1;
+      title = t('pg_' + st) + ' · ' + esc(n.title); body = [act && esc(act), when && '📅 ' + esc(when), by && esc(by)].filter(Boolean).join(' · ') + `<span class="pgbar">${['pgS1', 'pgS2', 'pgS3'].map((x, i) => `<i class="${i < k ? 'on' : ''}">${t(x)}</i>`).join('')}</span>`; go = '#/hub'; }
+    if (n.type === 'visitrep') { title = t('visitRep'); body = esc(n.title) + ' · 📅 ' + esc(n.body); go = '#/report/' + n.refId; }
+    if (n.type === 'remind') { let c = {}; try { c = JSON.parse(n.body); } catch (e) {}
+      hot = true; title = `<span class="rflag">⚑</span> ${dayDiff(c.date) <= 0 ? t('remToday') : t('remT')}: ${esc(c.kind === 'visit' ? t('remVisit') : c.what)} — ${esc(c.company || n.title)}`;
+      body = [c.time && fmtTime(c.time), c.person && esc(c.person), c.phone && esc(showPhone(c.phone))].filter(Boolean).join(' · '); act = `<div class="act">${contactBtns(c)}</div>`; }
     if (n.type === 'trout') { title = t('trOutReady'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/report/' + n.refId; }
     if (n.type === 'offout') { title = t('outReady'); body = esc(n.title); go = '#/offer/' + n.refId; }
     if (n.type === 'reqrep') { title = t('newReqRep'); body = esc(n.title) + ' — ' + esc(n.body); go = '#/hub'; }
@@ -1436,8 +1546,9 @@ function renderNotifs() {
     if (res) { const [st, ty] = String(n.body).split('|'); title = t(st === 'approved' ? 'libApproved' : 'libRejected'); body = esc(n.title); go = '#/library/' + ty; }
     const kind = lib ? 'data-l="1"' : of ? 'data-o="1"' : '';
     if ((reg || lib || of) && adm) act = n.status === 'pending' ? `<div class="act"><button class="btn sm" data-d="1" data-p="${esc(n.refId)}" ${kind}>${t('approve')}</button><button class="btn sm no" data-d="0" data-p="${esc(n.refId)}" ${kind}>${t('reject')}</button></div>` : `<div class="act"><span>${t(n.status)}</span></div>`;
-    return `<div class="nitem ${n.read ? '' : 'unread'} ${go ? 'go' : ''}" data-id="${n.id}" ${go ? `data-go="${go}"` : ''}><b>${title}</b>${body}<br><span>${new Date(n.createdAt).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB')}</span>${act}</div>`;
+    return `<div class="nitem ${n.read ? '' : 'unread'} ${hot ? 'hot' : ''} ${go ? 'go' : ''}" data-id="${n.id}" ${go ? `data-go="${go}"` : ''}><b>${title}</b>${body}<br><span>${new Date(n.createdAt).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB')}</span>${act}</div>`;
   }).join('') : `<div class="empty">${t('none')}</div>`);
+  p.querySelectorAll('.cbtn').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
   p.querySelectorAll('[data-go]').forEach(el => el.onclick = () => { const g = el.dataset.go; if (location.hash === g) render(); else location.hash = g; });
   p.querySelectorAll('[data-d]').forEach(b => b.onclick = async e => {
     e.stopPropagation(); b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true); const done = busyRow(b.parentNode);
@@ -1454,7 +1565,7 @@ async function openNotifs() {
   const r = bell ? bell.getBoundingClientRect() : { bottom: 70, left: innerWidth };
   p.style.top = Math.round(r.bottom + 8) + 'px';
   if (r.left + r.width / 2 > innerWidth / 2) { p.style.right = '12px'; p.style.left = 'auto'; } else { p.style.left = '12px'; p.style.right = 'auto'; }
-  p.hidden = false; openOverlay(closeAll); renderNotifs();
+  p.hidden = false; openOverlay(closeAll); renderNotifs(); loadNotifs();   // show what we have, refresh right away
   const ids = notifs.filter(x => !x.read).map(x => x.id);
   if (ids.length) { await api('markRead', { ids }); notifs.forEach(x => x.read = true); setBadge(0); }
 }

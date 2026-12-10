@@ -10,13 +10,14 @@ const SALT = PROPS.getProperty('SALT') || 'change-this-secret-salt';
 const ADMIN_PHONE = '01030764766', ADMIN_NAME = 'Admin-Omar';
 const ADMIN_PASS = PROPS.getProperty('ADMIN_PASS') || '';
 const SCHEMA = {
-  Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt'],
+  Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt', 'calToken'],
   Sessions: ['token', 'phone', 'expires'],
   Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy'],
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
-  Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt'],
-  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt'],
+  Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
+    'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded'],
+  TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'oppId', 'visitDate', 'visitTime'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
     'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'updatedBy', 'updatedByName', 'updatedAt'],
   ReportRequests: ['id', 'company', 'plant', 'work', 'notes', 'status', 'reportId', 'createdBy', 'createdByName', 'createdAt'],
@@ -31,6 +32,96 @@ const autoPri = st => ({ negotiation: 'high', proposal: 'high', meeting: 'medium
 const oppTxt = (v, n) => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, n);
 const oppDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
 const isSales = u => u.role === 'sales' || u.role === 'admin';
+// ---- Visits & commitments ----
+// Sheets turns '2026-12-11' / '10:00' typed into a cell into date/time values: read them back as plain text.
+const CAL_TZ = 'Africa/Cairo';
+const sheetTz = () => { try { return ss().getSpreadsheetTimeZone() || CAL_TZ; } catch (e) { return CAL_TZ; } };
+const dv = v => v instanceof Date ? Utilities.formatDate(v, sheetTz(), 'yyyy-MM-dd') : oppDay(v);
+const tv = v => v instanceof Date ? Utilities.formatDate(v, sheetTz(), 'HH:mm') : (/^\d{1,2}:\d{2}/.test(String(v || '')) ? String(v).slice(0, 5).padStart(5, '0') : '');
+const oppTime = v => /^\d{2}:\d{2}$/.test(String(v || '')) ? String(v) : '';
+const cairoDay = (plus) => Utilities.formatDate(new Date(Date.now() + (plus || 0) * 864e5), CAL_TZ, 'yyyy-MM-dd');
+// visit + next commitment of an opportunity, as plain objects
+function oppCommits(o) {
+  const out = [], vd = dv(o.visitDate), cd = dv(o.commitDate);
+  if (vd) out.push({ kind: 'visit', date: vd, time: tv(o.visitTime), what: 'Site visit' });
+  if (cd) out.push({ kind: 'commit', date: cd, time: tv(o.commitTime), what: String(o.commitWhat || '') || 'Follow-up' });
+  return out;
+}
+// steps a new opportunity goes through until the visit is booked (shown as progress in everyone's notifications)
+function oppProgress(me, o, step) {
+  notify({ toRole: 'all', type: 'oppprog', title: o.company, body: [step, o.activity || o.service || '', step === 'visit' ? dv(o.visitDate) + (tv(o.visitTime) ? ' ' + tv(o.visitTime) : '') : '', me.name].join('|'), refId: o.id });
+}
+// visit booked -> technical report draft prefilled from the Track Sheet, highlighted in the technical hub
+function visitReport(me, o) {
+  const vd = dv(o.visitDate), vt = tv(o.visitTime);
+  if (o.visitReportId) {
+    const r = find('TechReports', 'id', o.visitReportId);
+    if (r) { if (r.status !== 'issued') set('TechReports', r._row, { visitDate: vd, visitTime: vt, date: vd }); return r.id; }
+  }
+  const id = Utilities.getUuid();
+  const obj = [o.needs && 'Client needs / problem: ' + o.needs, o.service && 'Requested service: ' + o.service].filter(Boolean).join('\n') || 'Site visit to ' + o.company;
+  const notes = [o.activity && 'Company activity: ' + o.activity, o.keyPerson && 'Key person: ' + o.keyPerson + (o.phone ? ' (' + o.phone + ')' : ''), o.notes && 'Sales notes: ' + o.notes].filter(Boolean).join('\n');
+  add('TechReports', { id, ref: '', rev: '00', client: o.company, plant: o.location || '', date: vd, status: 'draft', equipType: '', equipOther: '', objective: obj, inputs: '[]', hypotheses: '', wps: JSON.stringify(o.service ? [{ title: o.service, desc: '' }] : []),
+    optional: notes, methods: '[]', methNotes: '', disp: '[]', itp: '[]', photos: '[]', createdBy: me.phone, createdByName: me.name, createdAt: now(), oppId: o.id, visitDate: vd, visitTime: vt });
+  set('Opportunities', find('Opportunities', 'id', o.id)._row, { visitReportId: id });
+  logEdit(me, 'report', id, o.company, 'create');
+  notify({ toRole: 'technical', type: 'visitrep', title: o.company, body: vd + (vt ? ' ' + vt : ''), refId: id });
+  return id;
+}
+// day-before reminders: created lazily when anyone polls notifications (no time trigger needed). One per commitment date.
+function dueReminders() {
+  const lock = LockService.getScriptLock(); try { lock.waitLock(5000); } catch (e) { return; }
+  try {
+    const today = cairoDay(0), tomorrow = cairoDay(1);
+    all('Opportunities').forEach(o => {
+      if (['won', 'lost'].indexOf(o.stage) >= 0) return;
+      const done = String(o.reminded || '').split(';'), add2 = [];
+      oppCommits(o).forEach(c => {
+        const key = c.kind + ':' + c.date + ' ' + c.time;
+        if (c.date < today || c.date > tomorrow || done.indexOf(key) >= 0) return;
+        const body = JSON.stringify({ kind: c.kind, date: c.date, time: c.time, what: c.what, person: o.keyPerson || '', phone: String(o.phone || ''), company: o.company });
+        notify(o.ownerPhone ? { toPhone: o.ownerPhone, type: 'remind', title: o.company, body, refId: o.id, status: 'high' } : { toRole: 'sales', type: 'remind', title: o.company, body, refId: o.id, status: 'high' });
+        add2.push(key);
+      });
+      if (add2.length) set('Opportunities', o._row, { reminded: done.filter(Boolean).concat(add2).slice(-10).join(';') });
+    });
+  } finally { lock.releaseLock(); }
+}
+// ---- calendar feed (Google / Apple Calendar subscribe to it once): GET <exec>?cal=<user token> ----
+function icsText(v) { return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFold(line) {   // RFC 5545: lines of at most 75 bytes (UTF-8), continuation lines start with a space
+  const out = []; let cur = '', n = 0;
+  for (const ch of line) { const b = ch.charCodeAt(0) < 0x80 ? 1 : ch.charCodeAt(0) < 0x800 ? 2 : ch.length > 1 ? 4 : 3; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; n = 0; } cur += ch; n += b; }
+  out.push(cur); return out.join('\r\n ');
+}
+function icsUtc(day, time) { return Utilities.formatDate(Utilities.parseDate(day + ' ' + time, CAL_TZ, 'yyyy-MM-dd HH:mm'), 'UTC', "yyyyMMdd'T'HHmmss'Z'"); }
+function calFeed(token) {
+  const u = token ? all('Users').filter(x => x.calToken && String(x.calToken) === String(token) && x.status === 'approved')[0] : null;
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ArabianSSS//Platform//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:ArabianSSS', 'X-WR-TIMEZONE:' + CAL_TZ, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H'];
+  if (u) {
+    const from = cairoDay(-60), stamp = Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'"), seeAll = u.role === 'admin';
+    all('Opportunities').forEach(o => oppCommits(o).forEach(c => {
+      if (c.date < from) return;
+      if (c.kind === 'commit' && !seeAll && !(u.role === 'sales' && samePhone(o.ownerPhone, u.phone))) return;   // visits: everyone; follow-ups: their sales owner + admin
+      const title = (c.kind === 'visit' ? 'Site visit — ' : c.what + ' — ') + o.company;
+      const info = [['Company', o.company], ['Activity', o.activity], ['Location', o.location], ['Key person', o.keyPerson], ['Phone', o.phone], ['Email', o.email], ['Service', o.service], ['Needs / problem', o.needs], ['Stage', o.stage], ['Sales owner', o.ownerName]]
+        .filter(r => String(r[1] || '').trim()).map(r => r[0] + ': ' + r[1]);
+      const desc = [title, ''].concat(info, ['', '— ArabianSSS platform']).join('\n');
+      L.push('BEGIN:VEVENT', 'UID:' + o.id + '-' + c.kind + '@arabiansss', 'DTSTAMP:' + stamp, 'SUMMARY:' + icsText(title), 'DESCRIPTION:' + icsText(desc));
+      if (c.time) { L.push('DTSTART:' + icsUtc(c.date, c.time), 'DURATION:' + (c.kind === 'visit' ? 'PT2H' : 'PT30M')); }
+      else { const nx = Utilities.formatDate(new Date(Utilities.parseDate(c.date, CAL_TZ, 'yyyy-MM-dd').getTime() + 36 * 3600e3), CAL_TZ, 'yyyyMMdd'); L.push('DTSTART;VALUE=DATE:' + c.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + nx); }
+      if (o.location) L.push('LOCATION:' + icsText(o.location));
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
+    }));
+  }
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.cal) return ContentService.createTextOutput(calFeed(p.cal)).setMimeType(ContentService.MimeType.ICAL);
+  return ContentService.createTextOutput('ArabianSSS');
+}
 // Rows created from approved reports/offers (phases 6-7) call this: one row per sourceRef, locked for sales (they keep editing contact/stage/notes only).
 function upsertOpportunity(src) {
   const ex = src.sourceRef ? all('Opportunities').filter(o => o.source === src.source && o.sourceRef === src.sourceRef)[0] : null;
@@ -229,6 +320,7 @@ function route(d) {
     set('Users', me._row, patch); return { ok: true, user: pub(me) };
   }
   if (d.action === 'notifications') {
+    try { dueReminders(); } catch (e) { console.log('dueReminders: ' + e); }
     const items = all('Notifications').filter(n => n.toPhone === me.phone || n.toRole === me.role || n.toRole === 'all')
       .sort((a, b) => b.createdAt < a.createdAt ? -1 : 1).slice(0, 50)
       .map(n => ({ id: n.id, type: n.type, title: n.title, body: n.body, refId: n.refId, status: n.status, createdAt: n.createdAt, read: String(n.readBy).split(',').includes(me.phone) }));
@@ -302,12 +394,12 @@ function route(d) {
   }
   // ---- Phase 5: Sales (opportunities) ----
   if (d.action === 'trList') {      // everyone can read reports
-    return { ok: true, items: all('TechReports').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(r => ({ id: r.id, ref: r.ref, rev: r.rev, client: r.client, plant: r.plant, date: r.date, status: r.status, equipType: r.equipType, equipOther: r.equipOther, createdBy: r.createdBy, createdByName: r.createdByName })) };
+    return { ok: true, items: all('TechReports').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1)).map(r => ({ id: r.id, ref: r.ref, rev: r.rev, client: r.client, plant: r.plant, date: dv(r.date), status: r.status, equipType: r.equipType, equipOther: r.equipOther, oppId: r.oppId || '', visitDate: dv(r.visitDate), visitTime: tv(r.visitTime), createdBy: r.createdBy, createdByName: r.createdByName })) };
   }
   if (d.action === 'trGet') {
     const r = find('TechReports', 'id', d.id); if (!r) return { ok: false, error: 'notfound' };
     const J = s => { try { return JSON.parse(s || '[]'); } catch (e) { return []; } };
-    return { ok: true, item: Object.assign({}, r, { inputs: J(r.inputs), wps: J(r.wps), methods: J(r.methods), disp: J(r.disp), itp: J(r.itp), photos: J(r.photos), canEdit: canEditReport(me) }) };
+    return { ok: true, item: Object.assign({}, r, { date: dv(r.date), visitDate: dv(r.visitDate), visitTime: tv(r.visitTime), inputs: J(r.inputs), wps: J(r.wps), methods: J(r.methods), disp: J(r.disp), itp: J(r.itp), photos: J(r.photos), canEdit: canEditReport(me) }) };
   }
   if (d.action === 'trAdd') {
     if (!canEditReport(me)) return { ok: false, error: 'forbidden' };
@@ -448,10 +540,21 @@ function route(d) {
     return { ok: true, items: all('ReportRequests').filter(r => isFin || r.status === 'open').sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1))
       .map(r => ({ id: r.id, company: r.company, plant: r.plant, work: r.work, notes: r.notes, status: r.status, reportId: r.reportId, createdByName: r.createdByName, createdAt: r.createdAt })) };
   }
+  if (d.action === 'calLink') {     // personal token for the calendar feed (created once)
+    let tok = String(me.calToken || ''); if (!tok || d.reset) { tok = Utilities.getUuid().replace(/-/g, ''); set('Users', me._row, { calToken: tok }); }
+    return { ok: true, token: tok };
+  }
+  if (d.action === 'visits') {       // everyone: upcoming visits timeline (today and later), details from the Track Sheet
+    const today = cairoDay(0);
+    const items = all('Opportunities').filter(o => dv(o.visitDate) && dv(o.visitDate) >= today && o.stage !== 'lost').map(o => ({ id: o.id, company: o.company, activity: o.activity, location: o.location, needs: o.needs, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email,
+      service: o.service, stage: o.stage, notes: o.notes, ownerName: o.ownerName, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), reportId: o.visitReportId || '' }))
+      .sort((a, b) => (a.visitDate + a.visitTime < b.visitDate + b.visitTime ? -1 : 1));
+    return { ok: true, items, today };
+  }
   if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
     const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {
       const own = String(o.ownerPhone) === String(me.phone), adm = me.role === 'admin', locked = o.locked === 'yes';
-      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: o.lastContact, notes: o.notes, source: o.source || 'manual', locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
+      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: dv(o.lastContact), notes: o.notes, source: o.source || 'manual', activity: o.activity, location: o.location, needs: o.needs, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitWhat: o.commitWhat, commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), reportId: o.visitReportId || '', locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
         canEdit: adm || (me.role === 'sales' && own), fullEdit: adm || (me.role === 'sales' && own && !locked), canDel: adm || (me.role === 'sales' && own && !locked) };
     });
     return { ok: true, items };
@@ -461,8 +564,12 @@ function route(d) {
     const company = oppTxt(d.company, 120); if (!company) return { ok: false, error: 'req' };
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : 'lead', man = OPP_PRI.includes(d.priority);
     const id = Utilities.getUuid();
-    add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppPhone(d.phone), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now() });
+    add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppPhone(d.phone), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now(),
+      activity: oppTxt(d.activity, 200), location: oppTxt(d.location, 160), needs: oppTxt(d.needs, 1000), visitDate: oppDay(d.visitDate), visitTime: oppTime(d.visitTime), commitWhat: oppTxt(d.commitWhat, 120), commitDate: oppDay(d.commitDate), commitTime: oppTime(d.commitTime), visitReportId: '', reminded: '' });
     logEdit(me, 'opportunity', id, company, 'create');
+    const o = find('Opportunities', 'id', id);
+    oppProgress(me, o, 'created'); if (o.needs) oppProgress(me, o, 'details');
+    if (dv(o.visitDate)) { oppProgress(me, o, 'visit'); visitReport(me, o); }
     return { ok: true, id };
   }
   if (d.action === 'oppUpdate') {
@@ -474,11 +581,18 @@ function route(d) {
     if (d.phone !== undefined) patch.phone = oppPhone(d.phone);
     if (full) { if (d.company !== undefined) { const c = oppTxt(d.company, 120); if (!c) return { ok: false, error: 'req' }; patch.company = c; } if (d.service !== undefined) patch.service = oppTxt(d.service, 200); }
     if (d.lastContact !== undefined) patch.lastContact = oppDay(d.lastContact);
+    ['activity:200', 'location:160', 'needs:1000', 'commitWhat:120'].forEach(f => { const [k, n] = f.split(':'); if (d[k] !== undefined) patch[k] = oppTxt(d[k], n); });
+    ['visitDate', 'commitDate'].forEach(k => { if (d[k] !== undefined) patch[k] = oppDay(d[k]); });
+    ['visitTime', 'commitTime'].forEach(k => { if (d[k] !== undefined) patch[k] = oppTime(d[k]); });
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : o.stage; patch.stage = stage;
     if (d.priority === 'auto') { patch.priority = autoPri(stage); patch.priorityManual = ''; }
     else if (OPP_PRI.includes(d.priority)) { patch.priority = d.priority; patch.priorityManual = 'yes'; }
     else if (o.priorityManual !== 'yes') patch.priority = autoPri(stage);
-    patch.updatedAt = now(); logEdit(me, 'opportunity', o.id, patch.company || o.company, 'update', o, patch); set('Opportunities', o._row, patch);
+    patch.updatedAt = now(); logEdit(me, 'opportunity', o.id, patch.company || o.company, 'update', Object.assign({}, o, { visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), lastContact: dv(o.lastContact) }), patch); set('Opportunities', o._row, patch);
+    // progress until the visit is booked; booking (or moving) the visit prepares / updates the technical report
+    const n = find('Opportunities', 'id', o.id), hadVisit = dv(o.visitDate), hasVisit = dv(n.visitDate);
+    if (!hadVisit && !o.needs && n.needs) oppProgress(me, n, 'details');
+    if (hasVisit && (hasVisit !== hadVisit || tv(n.visitTime) !== tv(o.visitTime))) { oppProgress(me, n, hadVisit ? 'moved' : 'visit'); visitReport(me, n); }
     return { ok: true };
   }
   if (d.action === 'oppDelete') {
