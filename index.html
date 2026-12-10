@@ -513,6 +513,22 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 .tochip button{background:none;border:0;color:var(--mut);font-size:1.05rem;line-height:1;cursor:pointer;padding:0 6px}
 .avatar.xs{width:22px;height:22px;font-size:.6rem}
 .avatar.grp{background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 60%,#06a));color:#fff;font-weight:800}
+
+
+/* home action tiles: notifications · visits · messages in one row */
+.nbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nbar .nbell{flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:64px;padding:10px 6px;border-radius:16px;font-size:.78rem}
+.nbar .nbell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nbar .nbell svg{width:22px;height:22px}
+.nbar .nbell #badge,.nbar .nbell .vb,.nbar .nbell .mb{position:absolute;top:7px;inset-inline-end:calc(50% - 26px);margin:0;box-shadow:0 0 0 2px var(--card)}
+/* ---- home Messages pill ---- */
+#mbtn{text-decoration:none}
+.nbell .mb{position:static;background:var(--g);color:#fff;font-size:.65rem;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;margin-inline-start:2px}
+#mbtn.new{border-color:color-mix(in srgb,var(--g) 55%,var(--bd));background:color-mix(in srgb,var(--g) 12%,var(--card))}
+#mbtn.new svg{color:var(--g)}
+#mbtn.pulse{animation:mpulse .9s ease-out 2}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--g) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){#mbtn.pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -540,6 +556,6 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

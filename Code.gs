@@ -350,7 +350,8 @@ function route(d) {
     const items = all('Notifications').filter(n => n.toPhone === me.phone || n.toRole === me.role || n.toRole === 'all')
       .sort((a, b) => b.createdAt < a.createdAt ? -1 : 1).slice(0, 50)
       .map(n => ({ id: n.id, type: n.type, title: n.title, body: n.body, refId: n.refId, status: n.status, createdAt: n.createdAt, read: String(n.readBy).split(',').includes(me.phone) }));
-    return { ok: true, items };
+    const unreadMsgs = all('Messages').filter(m => String(m.toPhone) === String(me.phone) && !m.readAt).length;   // drives the Messages pill on home + the bottom-nav badge
+    return { ok: true, items, unreadMsgs };
   }
   if (d.action === 'markRead') {
     all('Notifications').filter(n => (d.ids || []).includes(n.id)).forEach(n => set('Notifications', n._row, { readBy: String(n.readBy ? n.readBy + ',' : '') + me.phone }));

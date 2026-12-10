@@ -8,7 +8,7 @@ window.I18N = {
   vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
   mpGps:'My current location',mpPick:'Choose on Google Maps',mpStep1:'Open Google Maps and find the place.',mpStep2:'Tap Share › Copy link, come back and paste it here.',mpOpenG:'Open Google Maps',mpPasteH:'Paste the Google Maps link',mpPaste:'Paste',mpBad:'That isn\'t a Google Maps link.',mpGpsFail:'Couldn\'t get your location. Allow location access and try again.',mpGpsWait:'Getting your location…',mpOpenIn:'Open in Google Maps',mpDir:'Directions',mpSet:'Location pinned',
   shH:'Shared project',shRo:'View only',shTeam:'Open in the app',shLogin:'Team member? Log in',shStop:'Stop sharing',shStopped:'Sharing stopped. The old link no longer works.',shExpired:'This link is not available. It may have been stopped by the project owner.',shBy:'Sales contact',saving:'Saving…',shShared:'Shared by link',
-  toLbl:'To',selAll:'Select all',selNone:'Clear',msgSentN:'people',recips:'recipients',
+  nbNotif:'Notifications',nbVisits:'Visits',nbMsgs:'Messages',toLbl:'To',selAll:'Select all',selNone:'Clear',msgSentN:'people',recips:'recipients',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
@@ -49,7 +49,7 @@ window.I18N = {
   vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
   mpGps:'موقعي الحالي',mpPick:'اختار من Google Maps',mpStep1:'افتح Google Maps ودوّر على المكان.',mpStep2:'دوس مشاركة › نسخ الرابط، وارجع الصق اللينك هنا.',mpOpenG:'افتح Google Maps',mpPasteH:'الصق لينك Google Maps',mpPaste:'لصق',mpBad:'ده مش لينك Google Maps.',mpGpsFail:'مش قادر يحدد موقعك. اسمح بالوصول للموقع وجرب تاني.',mpGpsWait:'بيحدد موقعك…',mpOpenIn:'افتح في Google Maps',mpDir:'الاتجاهات',mpSet:'تم تحديد الموقع',
   shH:'مشروع متشارك',shRo:'عرض فقط',shTeam:'افتح في التطبيق',shLogin:'من الفريق؟ سجّل دخول',shStop:'وقف المشاركة',shStopped:'المشاركة اتوقفت. اللينك القديم مش هيشتغل.',shExpired:'اللينك ده مش متاح. ممكن صاحب المشروع وقف المشاركة.',shBy:'مسؤول المبيعات',saving:'بيحفظ…',shShared:'متشارك بلينك',
-  toLbl:'إلى',selAll:'اختار الكل',selNone:'إلغاء الكل',msgSentN:'أشخاص',recips:'مستلمين',
+  nbNotif:'الإشعارات',nbVisits:'الزيارات',nbMsgs:'الرسائل',toLbl:'إلى',selAll:'اختار الكل',selNone:'إلغاء الكل',msgSentN:'أشخاص',recips:'مستلمين',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
@@ -302,7 +302,7 @@ function msgPaint() {
   if (!$('#mList')) return;
   document.querySelectorAll('#mTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === MSG.tab));
   const inbox = MSG.items.filter(m => !m.mine), unread = inbox.filter(m => !m.read).length;
-  const c = $('#mCnt'); c.hidden = !unread; c.textContent = unread;
+  const c = $('#mCnt'); c.hidden = !unread; c.textContent = unread; setMsgBadge(unread);
   // sent to several people at once (same batchId) = one row in "Sent"
   let list = MSG.tab === 'inbox' ? inbox : MSG.items.filter(m => m.mine);
   if (MSG.tab !== 'inbox') { const g = {}; list = list.filter(m => { if (!m.batchId) return true; if (g[m.batchId]) { g[m.batchId].group.push(m.to); return false; } m.group = [m.to]; g[m.batchId] = m; return true; }); }
@@ -1734,7 +1734,7 @@ function render() {
 window.addEventListener('hashchange', render);
 
 function home() {
-  if (S.user) return `<div class="nbar"><button id="bell" class="nbell" aria-label="${t('notif')}"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span>${t('notif')}</span><b id="badge" ${unreadN ? '' : 'hidden'}>${unreadN}</b></button><button id="vbtn" class="nbell" aria-label="${t('vTitle')}">${VIC.cal}<span>${t('vTitle')}</span><b id="vbadge" class="vb" ${VIS.items.length ? '' : 'hidden'}>${VIS.items.length}</b></button></div><div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
+  if (S.user) return `<div class="nbar"><button id="bell" class="nbell" aria-label="${t('notif')}"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span>${t('nbNotif')}</span><b id="badge" ${unreadN ? '' : 'hidden'}>${unreadN}</b></button><button id="vbtn" class="nbell" aria-label="${t('vTitle')}">${VIC.cal}<span>${t('nbVisits')}</span><b id="vbadge" class="vb" ${VIS.items.length ? '' : 'hidden'}>${VIS.items.length}</b></button><a id="mbtn" class="nbell ${unreadMsgN ? 'new' : ''}" href="#/messages" aria-label="${t('messages')}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>${t('nbMsgs')}</span><b id="mbadge" class="mb" ${unreadMsgN ? '' : 'hidden'}>${unreadMsgN}</b></a></div><div class="card hello"><div><h1>${t('hi')}, ${esc(S.user.name)}</h1><span class="role">${t(S.user.role)}</span></div>
     <div style="display:flex;gap:8px"><a class="btn sm" href="#/hub" style="text-decoration:none">${t('hub')}</a><button class="btn sm no" id="out">${t('logout')}</button></div></div><div id="homeWork"></div>`;
   const reg = AUTH.mode === 'reg';
   return `<div class="authwrap"><div class="card auth"><h1 id="aT">${t(reg ? 'create' : 'welcome')}</h1><p class="sub" id="aS">${t(reg ? 'subCreate' : 'subLogin')}</p>
@@ -1808,7 +1808,7 @@ async function loadNotifs() {
   const sig = notifs.filter(x => x.type === 'message').map(x => x.id).join();   // new message arrived while Messaging Center is open => refresh it
   if (msgSig !== null && sig !== msgSig && location.hash === '#/messages') msgLoad();
   msgSig = sig;
-  setBadge(n); const m = notifs.filter(x => x.type === 'message' && !x.read).length; $('#bmsg').hidden = !m; $('#bmsg').textContent = m; if (!$('#notifPanel').hidden) renderNotifs();
+  setBadge(n); setMsgBadge(typeof r.unreadMsgs === 'number' ? r.unreadMsgs : notifs.filter(x => x.type === 'message' && !x.read).length); if (!$('#notifPanel').hidden) renderNotifs();
 }
 function renderNotifs() {
   const p = $('#notifPanel'); if (p.hidden) return;
@@ -1848,6 +1848,12 @@ function renderNotifs() {
 }
 // bell lives on the home page (above the hello card); the panel opens right under it
 let unreadN = 0;
+let unreadMsgN = 0;
+function setMsgBadge(n) {   // unread messages: home Messages pill + bottom nav
+  const was = unreadMsgN; unreadMsgN = n;
+  [$('#mbadge'), $('#bmsg')].forEach(b => { if (b) { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; } });
+  const p = $('#mbtn'); if (p) { p.classList.toggle('new', !!n); if (n > was) { p.classList.remove('pulse'); void p.offsetWidth; p.classList.add('pulse'); } }
+}
 function setBadge(n) { unreadN = n; const b = $('#badge'); if (b) { b.hidden = !n; b.textContent = n; } }
 async function openNotifs() {
   const p = $('#notifPanel'), bell = $('#bell'); if (!p.hidden) return closeAll();

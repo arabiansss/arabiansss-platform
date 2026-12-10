@@ -233,3 +233,10 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - Each recipient gets their own row and notification. A voice note is uploaded once and shared through the same `voiceId`.
   - Copies of one send share a `batchId`, a new column on the Messages sheet.
 - **Sent tab:** copies with the same `batchId` show as one row ("A, B · n recipients" with a count avatar). Opening it lists all recipients.
+
+## Phase 10.6 — Messages button on home
+- **Home tiles:** the home bar is now three equal tiles: Notifications · Visits · **Messages** (`#mbtn` goes to `#/messages`).
+- **Unread messages:** the `notifications` response now also returns `unreadMsgs`, the real number of unread messages, refreshed by the 30-second poll.
+  - `setMsgBadge(n)` updates the Messages tile badge and the bottom-nav badge `#bmsg`.
+  - When a new message arrives, the tile is highlighted and pulses.
+  - Reading messages in the Messaging Center lowers the count right away (`msgPaint`).
