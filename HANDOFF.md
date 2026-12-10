@@ -225,3 +225,11 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - Logged-in team members get an "Open in the app" button that goes to `#/project/<id>`.
   - Logged-out visitors see the page with no bottom nav or drawer (`body.pubmode`).
 - **Busy buttons:** `btnBusy(btn, on, label)` shows a spinner plus "Saving…" and disables the button. Used for saving an opportunity, sending a message and sharing.
+
+## Phase 10.5 — Messages to several people
+- **Compose:** recipients are multi-select across departments. Each person row has a checkbox, and "Select all · n" picks a whole department. Picked people show as chips under the list ("To (n)", × removes one). Reply still pre-selects the sender.
+- **Server:** `sendMessage` accepts `toPhones[]` (deduplicated, max 60; `toPhone` still works).
+  - It validates every recipient first; one bad recipient means nothing is sent.
+  - Each recipient gets their own row and notification. A voice note is uploaded once and shared through the same `voiceId`.
+  - Copies of one send share a `batchId`, a new column on the Messages sheet.
+- **Sent tab:** copies with the same `batchId` show as one row ("A, B · n recipients" with a count avatar). Opening it lists all recipients.

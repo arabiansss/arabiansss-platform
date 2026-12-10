@@ -500,6 +500,19 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .pubv .empty svg{width:34px;height:34px;display:block;margin:0 auto 8px;fill:none;stroke:currentColor;stroke-width:1.8}
 body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 .pubv .btn{text-decoration:none}
+
+/* ---- multi-recipient compose ---- */
+.pchk{margin-inline-start:auto;width:22px;height:22px;border-radius:7px;border:2px solid var(--bd);flex:none;display:grid;place-items:center;transition:.15s}
+.prow.on .pchk{background:var(--g);border-color:var(--g)}.prow.on .pchk::after{content:'';width:10px;height:5px;border:2px solid #fff;border-top:0;border-inline-end:0;transform:translateY(-1px) rotate(-45deg)}
+[dir=rtl] .prow.on .pchk::after{transform:translateY(-1px) rotate(45deg) scaleX(-1)}
+.prow{width:100%}.prow>span:nth-child(2){flex:1;min-width:0}
+.pall{align-self:flex-end;background:none;border:0;color:var(--g);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;padding:2px 4px}
+.tochips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.tochips:empty{display:none}
+.tolbl{font-size:.78rem;color:var(--mut);margin-inline-end:2px}
+.tochip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 4px;padding-inline-end:2px;border-radius:999px;background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 35%,var(--bd));font-size:.8rem;font-weight:600}
+.tochip button{background:none;border:0;color:var(--mut);font-size:1.05rem;line-height:1;cursor:pointer;padding:0 6px}
+.avatar.xs{width:22px;height:22px;font-size:.6rem}
+.avatar.grp{background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 60%,#06a));color:#fff;font-weight:800}
 </style>
 </head>
 <body>
@@ -527,6 +540,6 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

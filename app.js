@@ -8,6 +8,7 @@ window.I18N = {
   vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
   mpGps:'My current location',mpPick:'Choose on Google Maps',mpStep1:'Open Google Maps and find the place.',mpStep2:'Tap Share › Copy link, come back and paste it here.',mpOpenG:'Open Google Maps',mpPasteH:'Paste the Google Maps link',mpPaste:'Paste',mpBad:'That isn\'t a Google Maps link.',mpGpsFail:'Couldn\'t get your location. Allow location access and try again.',mpGpsWait:'Getting your location…',mpOpenIn:'Open in Google Maps',mpDir:'Directions',mpSet:'Location pinned',
   shH:'Shared project',shRo:'View only',shTeam:'Open in the app',shLogin:'Team member? Log in',shStop:'Stop sharing',shStopped:'Sharing stopped. The old link no longer works.',shExpired:'This link is not available. It may have been stopped by the project owner.',shBy:'Sales contact',saving:'Saving…',shShared:'Shared by link',
+  toLbl:'To',selAll:'Select all',selNone:'Clear',msgSentN:'people',recips:'recipients',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
@@ -48,6 +49,7 @@ window.I18N = {
   vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
   mpGps:'موقعي الحالي',mpPick:'اختار من Google Maps',mpStep1:'افتح Google Maps ودوّر على المكان.',mpStep2:'دوس مشاركة › نسخ الرابط، وارجع الصق اللينك هنا.',mpOpenG:'افتح Google Maps',mpPasteH:'الصق لينك Google Maps',mpPaste:'لصق',mpBad:'ده مش لينك Google Maps.',mpGpsFail:'مش قادر يحدد موقعك. اسمح بالوصول للموقع وجرب تاني.',mpGpsWait:'بيحدد موقعك…',mpOpenIn:'افتح في Google Maps',mpDir:'الاتجاهات',mpSet:'تم تحديد الموقع',
   shH:'مشروع متشارك',shRo:'عرض فقط',shTeam:'افتح في التطبيق',shLogin:'من الفريق؟ سجّل دخول',shStop:'وقف المشاركة',shStopped:'المشاركة اتوقفت. اللينك القديم مش هيشتغل.',shExpired:'اللينك ده مش متاح. ممكن صاحب المشروع وقف المشاركة.',shBy:'مسؤول المبيعات',saving:'بيحفظ…',shShared:'متشارك بلينك',
+  toLbl:'إلى',selAll:'اختار الكل',selNone:'إلغاء الكل',msgSentN:'أشخاص',recips:'مستلمين',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
@@ -301,11 +303,13 @@ function msgPaint() {
   document.querySelectorAll('#mTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === MSG.tab));
   const inbox = MSG.items.filter(m => !m.mine), unread = inbox.filter(m => !m.read).length;
   const c = $('#mCnt'); c.hidden = !unread; c.textContent = unread;
-  const list = MSG.tab === 'inbox' ? inbox : MSG.items.filter(m => m.mine);
+  // sent to several people at once (same batchId) = one row in "Sent"
+  let list = MSG.tab === 'inbox' ? inbox : MSG.items.filter(m => m.mine);
+  if (MSG.tab !== 'inbox') { const g = {}; list = list.filter(m => { if (!m.batchId) return true; if (g[m.batchId]) { g[m.batchId].group.push(m.to); return false; } m.group = [m.to]; g[m.batchId] = m; return true; }); }
   $('#mList').innerHTML = list.length ? list.map(m => {
-    const p = m.mine ? m.to : m.from, un = !m.mine && !m.read;
-    return `<button class="mrow ${un ? 'unread' : ''}" data-id="${esc(m.id)}"><span class="avatar sm">${avatarHTML(p)}</span>
-      <span class="mmain"><span class="mtop"><b>${esc(p.name)}</b><em>${t(p.role)}</em><time>${fmtDate(m.createdAt)}</time></span>
+    const p = m.mine ? m.to : m.from, un = !m.mine && !m.read, grp = m.group && m.group.length > 1;
+    return `<button class="mrow ${un ? 'unread' : ''}" data-id="${esc(m.id)}"><span class="avatar sm ${grp ? 'grp' : ''}">${grp ? m.group.length : avatarHTML(p)}</span>
+      <span class="mmain"><span class="mtop"><b>${grp ? esc(m.group.map(u => u.name).join(', ')) : esc(p.name)}</b><em>${grp ? m.group.length + ' ' + t('recips') : t(p.role)}</em><time>${fmtDate(m.createdAt)}</time></span>
       <span class="mprev">${m.voice ? `<i class="mtag vn">${lico('mic')} ${fmtDur(m.voiceDur)}</i> ` : ''}${m.proj ? `<i class="mtag">${lico('clip')} ${esc(m.proj.company)}</i> ` : ''}${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
   }).join('') : `<div class="empty">${t(MSG.tab === 'inbox' ? 'noMsgs' : 'noSent')}</div>`;
   $('#mList').querySelectorAll('.mrow').forEach(b => b.onclick = () => openMsg(MSG.items.find(m => m.id === b.dataset.id)));
@@ -313,9 +317,9 @@ function msgPaint() {
 
 function openMsg(m) {
   if (!m) return;
-  const p = m.mine ? m.to : m.from;
-  $('#modalHost').innerHTML = `<div class="pop wide"><div class="mdh"><span class="avatar sm">${avatarHTML(p)}</span>
-    <div><b>${t(m.mine ? 'to' : 'from')}: ${esc(p.name)}</b><small>${t(p.role)} · ${fmtDate(m.createdAt)}</small></div></div>
+  const p = m.mine ? m.to : m.from, grp = m.group && m.group.length > 1;
+  $('#modalHost').innerHTML = `<div class="pop wide"><div class="mdh"><span class="avatar sm ${grp ? 'grp' : ''}">${grp ? m.group.length : avatarHTML(p)}</span>
+    <div><b>${t(m.mine ? 'to' : 'from')}: ${grp ? esc(m.group.map(u => u.name).join(', ')) : esc(p.name)}</b><small>${grp ? m.group.length + ' ' + t('recips') : t(p.role)} · ${fmtDate(m.createdAt)}</small></div></div>
     ${m.body ? `<div class="mbody">${esc(m.body)}</div>` : ''}${m.voice ? `<div class="vnmsg">${vnPlayerHTML('vnM', m.voiceDur)}</div>` : ''}${m.proj ? `<label>${t('pjAttached')}</label>${projCard(m.proj)}` : ''}<div class="vacts" id="xActs"></div>
     <div class="row2"><button class="btn ghost" id="xc">${t('close')}</button>${m.mine ? '' : `<button class="btn" id="xr">${t('reply')}</button>`}</div></div>`;
   openOverlay(closeAll); $('#xc').onclick = closeAll;
@@ -333,11 +337,12 @@ async function composeMsg(pre, preProj) {
     MSG.dir = r.items;
   }
   const DEPTS = ['admin', 'technical', 'sales', 'financial'].map(r => ({ v: r, l: t(r) }));
-  let dept = pre ? pre.role : '', to = pre || null;
+  let dept = pre ? pre.role : '', sel = pre ? [pre] : [];
+  const has = ph => sel.some(u => u.phone === ph);
   $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('newMsg')}</h3>
     <label>${t('selectDept')}</label>
     ${ddHTML('cD', DEPTS, dept, t('pickDept'))}
-    <div id="cP" class="plist"></div>
+    <div id="cP" class="plist"></div><div id="cTo" class="tochips"></div>
     <label>${t('writeMsg')}</label><textarea id="cB" rows="5" maxlength="2000"></textarea>
     <div id="vnBox"></div><div id="pjSel"></div>
     <div class="ctools"><button type="button" class="btn ghost sm" id="vnRec">${lico('mic')} ${t('vnRec')}</button><button type="button" class="btn ghost sm" id="pjAdd">${lico('clip')} ${t('pjAttach')}</button></div><div id="pjBox"></div>
@@ -347,12 +352,18 @@ async function composeMsg(pre, preProj) {
   const vr = vnRecorder($('#vnBox'), st => { $('#vnRec').hidden = st !== 'idle'; if (st !== 'rec') $('#cE').textContent = ''; });
   $('#vnRec').onclick = () => { $('#cE').textContent = ''; vr.start(); };
   $('#cC').onclick = () => { vr.stop(false); closeAll(); };
-  const people = () => {
-    const box = $('#cP'), list = MSG.dir.filter(u => u.role === dept);
-    box.innerHTML = !dept ? '' : list.length ? list.map(u => `<button class="prow ${to && to.phone === u.phone ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(showPhone(u.phone))}</small></span></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
-    box.querySelectorAll('.prow').forEach(b => b.onclick = () => { to = MSG.dir.find(u => u.phone === b.dataset.p); people(); $('#cB').focus(); });
+  const chips = () => {   // everyone picked so far, from any department
+    $('#cTo').innerHTML = sel.length ? `<span class="tolbl">${t('toLbl')} (${sel.length})</span>` + sel.map(u => `<span class="tochip"><span class="avatar xs">${avatarHTML(u)}</span>${esc(u.name)}<button type="button" data-x="${esc(u.phone)}" aria-label="${t('pjRemove')}">×</button></span>`).join('') : '';
+    $('#cTo').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sel = sel.filter(u => u.phone !== b.dataset.x); people(); });
   };
-  ddBind('cD', DEPTS, v => { dept = v; if (to && to.role !== dept) to = null; people(); });
+  const people = () => {
+    const box = $('#cP'), list = MSG.dir.filter(u => u.role === dept), allOn = list.length && list.every(u => has(u.phone));
+    box.innerHTML = !dept ? '' : list.length ? (list.length > 1 ? `<button type="button" class="pall" id="cAll">${allOn ? t('selNone') : t('selAll')} · ${list.length}</button>` : '') + list.map(u => `<button type="button" class="prow ${has(u.phone) ? 'on' : ''}" data-p="${esc(u.phone)}"><span class="avatar sm">${avatarHTML(u)}</span><span><b>${esc(u.name)}</b><small>${esc(showPhone(u.phone))}</small></span><i class="pchk"></i></button>`).join('') : `<div class="empty">${t('noPeople')}</div>`;
+    box.querySelectorAll('.prow').forEach(b => b.onclick = () => { const u = MSG.dir.find(x => x.phone === b.dataset.p); sel = has(u.phone) ? sel.filter(x => x.phone !== u.phone) : [...sel, u]; $('#cE').textContent = ''; people(); });
+    if ($('#cAll')) $('#cAll').onclick = () => { sel = allOn ? sel.filter(u => u.role !== dept) : [...sel, ...list.filter(u => !has(u.phone))]; people(); };
+    chips();
+  };
+  ddBind('cD', DEPTS, v => { dept = v; people(); });
   people();
   let proj = preProj || null;
   const showProj = () => { $('#pjSel').innerHTML = proj ? projCard(proj, `<button type="button" class="pjx" aria-label="${t('pjRemove')}">×</button>`) : ''; $('#pjAdd').hidden = !!proj;
@@ -363,12 +374,12 @@ async function composeMsg(pre, preProj) {
   $('#cS').onclick = async () => {
     const body = $('#cB').value.trim(), clip = vr.clip;
     if (vr.recording()) return ($('#cE').textContent = t('vnStopFirst'));
-    if (!to || (!body && !clip)) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
+    if (!sel.length || (!body && !clip)) return ($('#cE').textContent = t(sel.length ? 'req' : 'pickPerson'));
     if (clip && clip.blob.size > 2e6) return ($('#cE').textContent = t('vnTooLong'));
     btnBusy($('#cS'), true, t('send') + '…'); $('#cE').textContent = '';
-    const r = await api('sendMessage', { toPhone: to.phone, body, projId: proj ? proj.id : '', ...(clip ? { voice: await blobB64(clip.blob), voiceMime: clip.mime, voiceDur: Math.round(clip.dur) } : {}) });
+    const r = await api('sendMessage', { toPhones: sel.map(u => u.phone), body, projId: proj ? proj.id : '', ...(clip ? { voice: await blobB64(clip.blob), voiceMime: clip.mime, voiceDur: Math.round(clip.dur) } : {}) });
     if (!r.ok) { btnBusy($('#cS'), false); return ($('#cE').textContent = t(r.error) || r.error); }
-    const name = to.name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
+    const name = sel.length > 1 ? sel.length + ' ' + t('msgSentN') + ': ' + sel.map(u => u.name).join(lang === 'ar' ? '، ' : ', ') : sel[0].name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
     if ($('#mList')) { MSG.tab = 'sent'; msgLoad(); }
   };
 }
