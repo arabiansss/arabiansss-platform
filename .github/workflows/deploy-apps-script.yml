@@ -10,6 +10,12 @@ on:
     branches: [main]
     paths: [Code.gs]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'deploy = update the live Web App; push-only = update the editor code only (live app untouched, e.g. to approve new permissions first)'
+        type: choice
+        options: [deploy, push-only]
+        default: deploy
 concurrency: deploy-apps-script
 jobs:
   deploy:
@@ -36,4 +42,5 @@ jobs:
           find . -maxdepth 1 \( -name '*.js' -o -name '*.gs' \) -delete
           cp ../Code.gs Code.js           # the repo's Code.gs becomes the whole script code
           clasp push --force
+          if [ "${{ github.event.inputs.mode }}" = "push-only" ]; then echo "push-only: editor code updated, live deployment unchanged"; exit 0; fi
           clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "${GITHUB_SHA::7} $(date -u +%F)"
