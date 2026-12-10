@@ -8,6 +8,7 @@ window.I18N = {
   vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
   mpGps:'My current location',mpPick:'Choose on Google Maps',mpStep1:'Open Google Maps and find the place.',mpStep2:'Tap Share › Copy link, come back and paste it here.',mpOpenG:'Open Google Maps',mpPasteH:'Paste the Google Maps link',mpPaste:'Paste',mpBad:'That isn\'t a Google Maps link.',mpGpsFail:'Couldn\'t get your location. Allow location access and try again.',mpGpsWait:'Getting your location…',mpOpenIn:'Open in Google Maps',mpDir:'Directions',mpSet:'Location pinned',
   shH:'Shared project',shRo:'View only',shTeam:'Open in the app',shLogin:'Team member? Log in',shStop:'Stop sharing',shStopped:'Sharing stopped. The old link no longer works.',shExpired:'This link is not available. It may have been stopped by the project owner.',shBy:'Sales contact',saving:'Saving…',shShared:'Shared by link',
+  puH:'Phone notifications',puSub:'Get a notification on your phone a day before each visit and follow-up — with Call and WhatsApp buttons right on it.',puOn:'Turn on',puIsOn:'On for this phone',puTest:'Send a test',puTestSent:'Test sent — it should arrive in a few seconds.',puBlocked:'Notifications are blocked for this app. Allow them in your phone / browser settings.',puNoSupport:'This browser can\'t receive notifications.',puIos:'On iPhone: first install the app (Share › Add to Home Screen), open it from the home screen, then turn this on.',puT:'Turn on phone reminders',puLater:'Later',puDone:'Phone notifications are on',puDoneB:'You\'ll get reminders with Call and WhatsApp buttons.',puWait:'Not ready yet on the server. Ask the admin to finish setup.',cnH:'Call',cnTap:'Tap to call',puFail:'Couldn\'t turn on notifications. Check the internet and try again.',
   nbNotif:'Notifications',nbVisits:'Visits',nbMsgs:'Messages',toLbl:'To',selAll:'Select all',selNone:'Clear',msgSentN:'people',recips:'recipients',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
@@ -49,6 +50,7 @@ window.I18N = {
   vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
   mpGps:'موقعي الحالي',mpPick:'اختار من Google Maps',mpStep1:'افتح Google Maps ودوّر على المكان.',mpStep2:'دوس مشاركة › نسخ الرابط، وارجع الصق اللينك هنا.',mpOpenG:'افتح Google Maps',mpPasteH:'الصق لينك Google Maps',mpPaste:'لصق',mpBad:'ده مش لينك Google Maps.',mpGpsFail:'مش قادر يحدد موقعك. اسمح بالوصول للموقع وجرب تاني.',mpGpsWait:'بيحدد موقعك…',mpOpenIn:'افتح في Google Maps',mpDir:'الاتجاهات',mpSet:'تم تحديد الموقع',
   shH:'مشروع متشارك',shRo:'عرض فقط',shTeam:'افتح في التطبيق',shLogin:'من الفريق؟ سجّل دخول',shStop:'وقف المشاركة',shStopped:'المشاركة اتوقفت. اللينك القديم مش هيشتغل.',shExpired:'اللينك ده مش متاح. ممكن صاحب المشروع وقف المشاركة.',shBy:'مسؤول المبيعات',saving:'بيحفظ…',shShared:'متشارك بلينك',
+  puH:'إشعارات الموبايل',puSub:'يجيلك إشعار على الموبايل قبل كل زيارة أو التزام بيوم — وعليه زرار اتصال وزرار واتساب.',puOn:'تفعيل',puIsOn:'متفعّل على الموبايل ده',puTest:'ابعت تجربة',puTestSent:'اتبعتت تجربة — هتوصل خلال ثواني.',puBlocked:'الإشعارات مقفولة للتطبيق ده. اسمح بيها من إعدادات الموبايل / المتصفح.',puNoSupport:'المتصفح ده مش بيستقبل إشعارات.',puIos:'على الآيفون: نزّل التطبيق الأول (مشاركة › إضافة إلى الشاشة الرئيسية)، افتحه من الشاشة الرئيسية، وبعدين فعّل.',puT:'فعّل تذكيرات الموبايل',puLater:'بعدين',puDone:'إشعارات الموبايل اتفعّلت',puDoneB:'هيجيلك التذكير وعليه زرار اتصال وواتساب.',puWait:'لسه مش جاهز على السيرفر. كلّم الأدمن يكمّل الإعداد.',cnH:'اتصال',cnTap:'دوس للاتصال',puFail:'مقدرناش نفعّل الإشعارات. اتأكد من النت وجرب تاني.',
   nbNotif:'الإشعارات',nbVisits:'الزيارات',nbMsgs:'الرسائل',toLbl:'إلى',selAll:'اختار الكل',selNone:'إلغاء الكل',msgSentN:'أشخاص',recips:'مستلمين',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
@@ -195,10 +197,11 @@ function accountPage() {
     ${field('aO', 'lock', t('oldPass'), 'type="password" autocomplete="current-password"', true)}
     ${field('aP', 'lock', t('newPass'), 'type="password" autocomplete="new-password"', true)}
     <div class="err" id="aE"></div><button class="btn" id="aS">${t('save')}</button></div>
-    <div class="card auth calcard"><h3>${VIC.cal} ${t('calH')}</h3><p class="hint">${t('calSub')}</p><button class="btn ghost" id="aCal">${t('calOpen')}</button></div>`;
+    <div class="card auth calcard"><h3>${VIC.cal} ${t('calH')}</h3><p class="hint">${t('calSub')}</p><button class="btn ghost" id="aCal">${t('calOpen')}</button></div>
+    <div class="card auth calcard"><h3>${PUSH_BELL} ${t('puH')}</h3><p class="hint">${t('puSub')}</p><div id="aPush"></div></div>`;
 }
 function accountBind() {
-  $('#aCal').onclick = () => calPopup(false);
+  $('#aCal').onclick = () => calPopup(false); pushCard();
   $('#aAv').onclick = pickPhoto; limitInput($('#aN'), /[^A-Za-z _-]/g);
   $('#aS').onclick = async () => {
     const name = $('#aN').value.trim().replace(/\s+/g, ' '), np = $('#aP').value, op = $('#aO').value;
@@ -1369,6 +1372,73 @@ async function projectBind() {
   if ($('#pjEdit')) $('#pjEdit').onclick = () => { OPP.ro = false; oppPop(o); };
 }
 
+/* ===== push.js ===== */
+// Phone notifications (Web Push). The server pushes an empty message; sw.js asks pushPending and shows the reminder with Call / WhatsApp buttons.
+const PUSH_BELL = '<svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/><path d="M19 3l2 2M5 3L3 5"/></svg>';
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const u8key = b => { const s = atob(b.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b.length + 3) % 4)); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+let authSig = '';
+function authSync() {   // the service worker cannot read localStorage: keep token + API + language in a small cache entry
+  if (!('caches' in window)) return; const sig = (S.token || '') + lang; if (sig === authSig) return; authSig = sig;
+  caches.open('sss-auth').then(c => S.token ? c.put('/__auth', new Response(JSON.stringify({ token: S.token, api: CFG.API_URL, lang }), { headers: { 'Content-Type': 'application/json' } })) : c.delete('/__auth')).catch(() => {});
+}
+async function pushSubNow() { if (!pushOk()) return null; const reg = await navigator.serviceWorker.getRegistration(); return reg ? reg.pushManager.getSubscription() : null; }
+async function pushState() {
+  if (!pushOk()) return isIOS() && !isStandalone() ? 'ios' : 'none';
+  if (Notification.permission === 'denied') return 'blocked';
+  return Notification.permission === 'granted' && (await pushSubNow()) ? 'on' : 'off';
+}
+async function pushEnable() {   // must run from a tap (the browser asks for permission)
+  if (!pushOk()) return { ok: false, error: isIOS() && !isStandalone() ? 'puIos' : 'puNoSupport' };
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') return { ok: false, error: 'puBlocked' };
+  const k = await api('pushKey'); if (!k.ok) return { ok: false, error: 'puWait' };
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8key(k.key) });
+    const r = await api('pushSub', { sub: sub.toJSON(), ua: navigator.userAgent }); if (!r.ok) return { ok: false, error: 'puWait' };
+    localStorage.setItem('sss_push_' + S.user.phone, '1'); return { ok: true };
+  } catch (e) { return { ok: false, error: 'puFail' }; }
+}
+async function pushResync() {   // keeps the server's copy of this phone's subscription fresh (reinstalls, renewed endpoints)
+  try { if (S.user && pushOk() && Notification.permission === 'granted') { const sub = await pushSubNow(); if (sub) api('pushSub', { sub: sub.toJSON(), ua: navigator.userAgent }); } } catch (e) {}
+}
+const pushWanted = () => S.user && ['sales', 'admin'].includes(S.user.role);   // reminders go to sales (and admin) — others aren't asked
+function pushOnboard() {
+  if (!pushWanted() || localStorage.getItem('sss_push_' + S.user.phone) || !localStorage.getItem(calAskedKey())) return;
+  pushState().then(st => {
+    if (st === 'on' || st === 'blocked' || st === 'none') return;
+    setTimeout(() => {
+      if (!S.user || $('#modalHost').innerHTML || (location.hash || '#/') !== '#/') return;
+      $('#modalHost').innerHTML = `<div class="pop pupop"><div class="ic pu">${PUSH_BELL}</div><h3>${t('puT')}</h3><p class="hint">${t('puSub')}</p>
+        <div class="pudemo"><b>🚩 ${t('remT')} · 10:00 — ${t('remVisit')}</b><small>Abu Qir Fertilizers · Eng. Hany</small><span><i>📞 ${t('vCall')}</i><i>💬 WhatsApp</i></span></div>
+        ${st === 'ios' ? `<p class="hint">${t('puIos')}</p>` : ''}<div class="err" id="puE"></div>
+        <div class="row2"><button class="btn ghost" id="puL">${t('puLater')}</button>${st === 'ios' ? '' : `<button class="btn" id="puY">${t('puOn')}</button>`}</div></div>`;
+      openOverlay(closeAll);
+      $('#puL').onclick = () => { localStorage.setItem('sss_push_' + S.user.phone, 'later'); closeAll(); };
+      if ($('#puY')) $('#puY').onclick = async () => { btnBusy($('#puY'), true, ''); const r = await pushEnable(); btnBusy($('#puY'), false);
+        if (!r.ok) return ($('#puE').textContent = t(r.error)); closeAll(); modal(CHECK, t('puDone'), t('puDoneB')); };
+    }, 1500);
+  });
+}
+async function pushCard() {   // My Account
+  const box = $('#aPush'); if (!box) return;
+  const st = await pushState();
+  box.innerHTML = st === 'on' ? `<div class="chip ok">✓ ${t('puIsOn')}</div><button class="btn ghost sm" id="puTest">${t('puTest')}</button>`
+    : st === 'blocked' ? `<p class="hint">${t('puBlocked')}</p>` : st === 'ios' ? `<p class="hint">${t('puIos')}</p>` : st === 'none' ? `<p class="hint">${t('puNoSupport')}</p>`
+    : `<button class="btn" id="puOn">${t('puOn')}</button>`;
+  box.insertAdjacentHTML('beforeend', '<div class="err" id="puE"></div>');
+  if ($('#puOn')) $('#puOn').onclick = async () => { btnBusy($('#puOn'), true); const r = await pushEnable(); if (!r.ok) { btnBusy($('#puOn'), false); return ($('#puE').textContent = t(r.error)); } pushCard(); };
+  if ($('#puTest')) $('#puTest').onclick = async () => { btnBusy($('#puTest'), true, ''); const r = await api('pushTest'); btnBusy($('#puTest'), false); $('#puE').textContent = r.ok ? t('puTestSent') : t('puWait'); $('#puE').classList.toggle('okmsg', r.ok); };
+}
+// #/call/<number>: opened from the notification's Call button when the phone won't dial straight from the notification
+function callPage() {
+  const tel = decodeURIComponent(location.hash.split('/')[2] || '').replace(/[^\d+]/g, '');
+  return `<div class="card callpg"><h1>${t('cnH')}</h1><a class="btn callbig" id="cnGo" href="tel:${esc(tel)}">${VIC.call}<span>${esc(showPhone(tel))}</span></a><p class="hint">${t('cnTap')}</p></div>`;
+}
+function callBind() { const a = $('#cnGo'); if (a) setTimeout(() => { try { location.href = a.href; } catch (e) {} }, 300); }
+
 /* ===== share.js ===== */
 // Share a Track Sheet project: a link (#/p/<token>) that opens a read-only page — no login, nothing can be changed.
 const SHARE_IC = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg>';
@@ -1718,7 +1788,7 @@ function loading(on) {
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
 // ---------- router (hash based => device Back goes to previous page) ----------
-const routes = { '/p': pubPage, '/project': projectPage, '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
+const routes = { '/call': callPage, '/p': pubPage, '/project': projectPage, '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
 function render() {
   closeAll();
   const path = location.hash.slice(1) || '/';
@@ -1726,9 +1796,10 @@ function render() {
   const pub = path.startsWith('/p/'); document.body.classList.toggle('pubmode', pub && !S.user);
   if (path !== '/' && !pub && !S.user) return (location.hash = '#/');
   refreshAvatarBtn(); navPaint(path);
-  const key = pub ? '/p' : path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path.startsWith('/project') ? '/project' : path;   // /library/<section> shares one page
+  const key = pub ? '/p' : path.startsWith('/call/') ? '/call' : path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path.startsWith('/project') ? '/project' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
-  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (key === '/project') projectBind(); if (key === '/p') pubBind(); if (path === '/log') logBind();
+  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (key === '/project') projectBind(); if (key === '/p') pubBind(); if (key === '/call') callBind();
+  authSync(); if (path === '/log') logBind();
   bindEyes();
 }
 window.addEventListener('hashchange', render);
@@ -1764,7 +1835,7 @@ async function doInstall() {
 function hub() { return isSalesUser() ? salesPage(false) : isTech() ? techPage() : isFin() ? finPage() : `<div class="card"><h1>${t('hub')}</h1><p class="soon">${t('soon')}</p></div>`; }
 
 function bindPage(path) {
-  if (path === '/' && S.user) { $('#out').onclick = logout; $('#bell').onclick = openNotifs; $('#vbtn').onclick = openVisits; visitsCount(); homeWork(); calOnboard(); }
+  if (path === '/' && S.user) { $('#out').onclick = logout; $('#bell').onclick = openNotifs; $('#vbtn').onclick = openVisits; visitsCount(); homeWork(); calOnboard(); pushOnboard(); }
   if (path === '/' && !S.user) {
     if ($('#inst')) $('#inst').onclick = doInstall;
     ddBind('rl', ['technical', 'sales', 'financial', 'admin'].map(r => ({ v: r, l: t(r) })), v => AUTH.role = v);
@@ -1864,7 +1935,7 @@ async function openNotifs() {
   const ids = notifs.filter(x => !x.read).map(x => x.id);
   if (ids.length) { await api('markRead', { ids }); notifs.forEach(x => x.read = true); setBadge(0); }
 }
-function start() { if (S.user) { loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
+function start() { authSync(); if (S.user) { pushResync(); loadNotifs(); clearInterval(poll); poll = setInterval(loadNotifs, 30000); } }
 
 initDrawer(); applyPrefs(); start(); render();
 // intro: opens dark, flips the whole app to light for 1s, then back to dark — shows that a light mode exists.

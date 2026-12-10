@@ -240,3 +240,25 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - `setMsgBadge(n)` updates the Messages tile badge and the bottom-nav badge `#bmsg`.
   - When a new message arrives, the tile is highlighted and pulses.
   - Reading messages in the Messaging Center lowers the count right away (`msgPaint`).
+
+## Phase 10.7 — Phone push notifications for reminders (Call / WhatsApp on the notification)
+- **How it works:** standard Web Push with VAPID, no Firebase.
+  - The server sends an **empty** push. On `push`, `sw.js` reads the token, API URL and language from the `sss-auth` cache (written by `authSync()` in the app), calls `pushPending`, and shows one notification per reminder.
+  - Each notification has a 🚩 title (Tomorrow/Today · time — what), a body (company · key person · phone), `requireInteraction`, and two actions: **📞 Call** and **💬 WhatsApp**.
+  - WhatsApp opens `wa.me` with the reminder text plus the map link. Call opens `tel:`; if the browser refuses `tel:` from a notification, it opens `#/call/<number>`, which dials or shows a big Call button.
+  - Android shows the action buttons. iPhone (iOS 16.4+, installed app only) shows the notification without buttons, and tapping it opens the app.
+- **Server:** `P256` does ES256 in pure JS with BigInt and RFC 6979, verified against Node crypto.
+  - `vapidKeys()` creates the key pair once and keeps it in Script Properties (`VAPID_D`, `VAPID_PUB`).
+  - Actions: `pushKey`, `pushSub`, `pushUnsub`, `pushPending`, and `pushTest` (sends a "✅ working" notification).
+  - New sheet `PushSubs`. New `pushedAt` column on Notifications.
+  - `flushPush()` sends each reminder once, only between 8:00 and 21:59 Cairo time (night reminders wait for the morning). Dead subscriptions (404/410) are cleared.
+  - Only known push hosts are accepted (FCM, Mozilla, Windows, Apple).
+- **Timer:** `pushCron()` runs every hour once `setupPush()` has been run once from the editor. Pushes also go out when anyone opens the app (the lazy `notifications` path).
+- **⚠ One-time owner step after deploying:** this adds the `UrlFetchApp` (external request) and `ScriptApp` (triggers) permissions. Until the owner approves them, the web app returns an authorization error.
+  - Open the Apps Script project.
+  - Choose function `setupPush` › **Run** › Review permissions › Allow.
+  - Done: the timer is created and the app works again.
+- **App side:**
+  - Sales and admin get a one-time "Turn on phone reminders" popup, after the calendar popup.
+  - My Account › Phone notifications card: Turn on / On ✓ / Send a test, with hints when notifications are blocked or on iPhone before the app is installed.
+  - `pushResync()` re-sends the subscription on each start.
