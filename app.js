@@ -5,6 +5,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 /* ================= i18n.js ================= */
 window.I18N = {
  en:{
+  pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
   vWaVisit:'site visit',vWaMsg:'Hello {p}, this is {me} from Arabian SSS. A quick reminder of our {w} with {c} on {d}. Looking forward to it. Thank you.',
@@ -41,6 +42,7 @@ window.I18N = {
   st_lead:'Lead',st_first:'First Contact',st_meeting:'Meeting / Site Visit',st_proposal:'Proposal Sent',st_negotiation:'Negotiation',st_won:'Won',st_lost:'Lost',st_hold:'On Hold',
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
+  pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
   vWaVisit:'الزيارة',vWaMsg:'أهلاً {p}، معاك {me} من Arabian SSS. حابب أأكد ميعاد {w} مع {c} يوم {d}. في انتظار لقاء حضرتك، شكراً.',
@@ -298,7 +300,7 @@ function msgPaint() {
     const p = m.mine ? m.to : m.from, un = !m.mine && !m.read;
     return `<button class="mrow ${un ? 'unread' : ''}" data-id="${esc(m.id)}"><span class="avatar sm">${avatarHTML(p)}</span>
       <span class="mmain"><span class="mtop"><b>${esc(p.name)}</b><em>${t(p.role)}</em><time>${fmtDate(m.createdAt)}</time></span>
-      <span class="mprev">${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
+      <span class="mprev">${m.proj ? `<i class="mtag">${lico('clip')} ${esc(m.proj.company)}</i> ` : ''}${esc(m.body)}</span></span>${un ? '<i class="dot"></i>' : ''}</button>`;
   }).join('') : `<div class="empty">${t(MSG.tab === 'inbox' ? 'noMsgs' : 'noSent')}</div>`;
   $('#mList').querySelectorAll('.mrow').forEach(b => b.onclick = () => openMsg(MSG.items.find(m => m.id === b.dataset.id)));
 }
@@ -308,14 +310,16 @@ function openMsg(m) {
   const p = m.mine ? m.to : m.from;
   $('#modalHost').innerHTML = `<div class="pop wide"><div class="mdh"><span class="avatar sm">${avatarHTML(p)}</span>
     <div><b>${t(m.mine ? 'to' : 'from')}: ${esc(p.name)}</b><small>${t(p.role)} · ${fmtDate(m.createdAt)}</small></div></div>
-    <div class="mbody">${esc(m.body)}</div>
+    <div class="mbody">${esc(m.body)}</div>${m.proj ? `<label>${t('pjAttached')}</label>${projCard(m.proj)}` : ''}<div class="vacts" id="xActs"></div>
     <div class="row2"><button class="btn ghost" id="xc">${t('close')}</button>${m.mine ? '' : `<button class="btn" id="xr">${t('reply')}</button>`}</div></div>`;
   openOverlay(closeAll); $('#xc').onclick = closeAll;
-  if (!m.mine) $('#xr').onclick = () => composeMsg(m.from);
+  if (!m.mine) $('#xr').onclick = () => composeMsg(m.from, m.proj);
+  $('#modalHost').querySelectorAll('.pjcard').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
+  msgPeople(m).then(P => { const box = $('#xActs'); if (box) box.innerHTML = msgIntents(m, P).join(''); });
   if (!m.mine && !m.read) { m.read = true; msgPaint(); api('markMsgRead', { ids: [m.id] }); }
 }
 
-async function composeMsg(pre) {
+async function composeMsg(pre, preProj) {
   if (!MSG.dir) {
     const r = await api('directory');
     if (!r.ok) return modal(WARN, t('messages'), t(r.error) || r.error);
@@ -328,6 +332,7 @@ async function composeMsg(pre) {
     ${ddHTML('cD', DEPTS, dept, t('pickDept'))}
     <div id="cP" class="plist"></div>
     <label>${t('writeMsg')}</label><textarea id="cB" rows="5" maxlength="2000"></textarea>
+    <div id="pjSel"></div><button type="button" class="btn ghost sm" id="pjAdd">${lico('clip')} ${t('pjAttach')}</button><div id="pjBox"></div>
     <div class="err" id="cE"></div>
     <div class="row2"><button class="btn ghost" id="cC">${t('cancel')}</button><button class="btn" id="cS">${t('send')}</button></div></div>`;
   openOverlay(closeAll); $('#cC').onclick = closeAll;
@@ -338,11 +343,17 @@ async function composeMsg(pre) {
   };
   ddBind('cD', DEPTS, v => { dept = v; if (to && to.role !== dept) to = null; people(); });
   people();
+  let proj = preProj || null;
+  const showProj = () => { $('#pjSel').innerHTML = proj ? projCard(proj, `<button type="button" class="pjx" aria-label="${t('pjRemove')}">×</button>`) : ''; $('#pjAdd').hidden = !!proj;
+    const x = $('#pjSel .pjx'); if (x) x.onclick = e => { e.preventDefault(); proj = null; showProj(); };
+    const a = $('#pjSel .pjcard'); if (a) a.onclick = e => e.preventDefault(); };
+  $('#pjAdd').onclick = () => { if ($('#pjBox').innerHTML) { $('#pjBox').innerHTML = ''; return; } projPicker(o => { proj = o; $('#pjBox').innerHTML = ''; showProj(); }); };
+  showProj();
   $('#cS').onclick = async () => {
     const body = $('#cB').value.trim();
     if (!to || !body) return ($('#cE').textContent = t(to ? 'req' : 'pickPerson'));
     $('#cS').disabled = true; $('#cE').textContent = '';
-    const r = await api('sendMessage', { toPhone: to.phone, body });
+    const r = await api('sendMessage', { toPhone: to.phone, body, projId: proj ? proj.id : '' });
     if (!r.ok) { $('#cS').disabled = false; return ($('#cE').textContent = t(r.error) || r.error); }
     const name = to.name; closeAll(); modal(CHECK, t('msgSent'), t('msgSentTo') + ' ' + name);
     if ($('#mList')) { MSG.tab = 'sent'; msgLoad(); }
@@ -1248,6 +1259,85 @@ async function calPopup(first) {
 }
 function calOnboard() { if (S.user && !localStorage.getItem(calAskedKey())) setTimeout(() => { if (S.user && !$('#modalHost').innerHTML && (location.hash || '#/') === '#/') calPopup(true); }, 1200); }
 
+/* ===== msgx.js ===== */
+// Messages + projects: attach a Track Sheet project (current opportunity or past project) to a message; the message reads
+// "call / WhatsApp / email <someone>" and offers the matching action for the person it is about.
+const PJ = { items: null };
+async function projList(force) { if (!PJ.items || force) { const r = await api('oppList'); PJ.items = r.ok ? r.items : []; } return PJ.items; }
+const PAST = ['won', 'lost', 'hold'];
+const projCard = (o, x = '') => o ? `<a class="pjcard" href="#/project/${esc(o.id)}" style="--sc:${STAGE_COLOR[o.stage] || '#888'}"><i class="pjic">${lico('companies')}</i><span><b>${esc(o.company)}</b><small>${t('st_' + o.stage)}${o.service ? ' · ' + esc(o.service) : ''}${o.keyPerson ? ' · ' + esc(o.keyPerson) : ''}</small></span>${x || '<em>›</em>'}</a>` : '';
+// picker inside the compose popup
+function projPicker(onPick) {
+  const box = $('#pjBox'); let tab = 'open', q = '';
+  const paint = async () => {
+    const L = (await projList()).filter(o => (tab === 'open' ? !PAST.includes(o.stage) : PAST.includes(o.stage)) && (!q || [o.company, o.keyPerson, o.service].some(v => String(v || '').toLowerCase().includes(q))));
+    if (!$('#pjList')) return;
+    $('#pjList').innerHTML = L.length ? L.slice(0, 40).map(o => `<button type="button" class="pjrow" data-id="${esc(o.id)}" style="--sc:${STAGE_COLOR[o.stage] || '#888'}"><b>${esc(o.company)}</b><small>${t('st_' + o.stage)}${o.service ? ' · ' + esc(o.service) : ''}</small></button>`).join('') : `<div class="empty">${t('oEmpty')}</div>`;
+    $('#pjList').querySelectorAll('.pjrow').forEach(b => b.onclick = () => onPick(PJ.items.find(o => o.id === b.dataset.id)));
+  };
+  box.innerHTML = `<div class="pjpick"><div class="tabs sm"><button type="button" data-t="open" class="on">${t('pjOpen')}</button><button type="button" data-t="past">${t('pjPast')}</button></div>
+    <input type="search" id="pjQ" placeholder="${t('oSearch')}"><div id="pjList"><div class="ldots"><i></i><i></i><i></i><i></i></div></div></div>`;
+  box.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; box.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); paint(); });
+  $('#pjQ').oninput = e => { q = e.target.value.trim().toLowerCase(); paint(); };
+  paint();
+}
+// ---------- understanding the message ----------
+const normAr = s => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const TITLES = /^(eng|dr|mr|mrs|ms|prof|م|مهندس|مهندسه|دكتور|د|استاذ|استاذه|ا)\.?$/;
+const INTENT = {
+  call: /(\bcall\b|\bphone\b|\bring\b|\bcalls?\b|اتصل|اتصال|تتصل|هتتصل|كلم|تكلم|كلمه|رن|ترن|رنه)/,
+  wa: /(whats ?app|\bwa\b|واتس|واتساب|وتس)/,
+  mail: /(e-?mail|\bmail\b|ايميل|اميل|ميل)/,
+  me: /(\bcall me\b|\bme\b|كلمني|اتصل بيا|اتصل بي|رن عليا|كلميني|ابعتلي|كلموني)/
+};
+function msgIntents(m, people) {
+  const txt = normAr(m.body), acts = [], seen = {};
+  const txtP = txt.replace(/(^|[^\p{L}])(?:لل|ل|ب|و|ف)(?=\p{L}{3})/gu, '$1');   // Arabic prefixes: لمنى / بهاني / وكريم -> منى / هاني / كريم
+  const want = { call: INTENT.call.test(txt), wa: INTENT.wa.test(txt), mail: INTENT.mail.test(txt) };
+  if (!want.call && !want.wa && !want.mail) return [];
+  // who is it about? names / companies mentioned in the text, phone numbers written in it, else the attached project's key person, "call me" = the sender
+  const found = [];
+  people.forEach(p => {
+    if (!p.name || !(p.phone || p.email)) return;
+    const n = normAr(p.name).trim(), toks = n.split(/\s+/).filter(w => !TITLES.test(w) && w.length >= 3);
+    const hit = (n.length >= 3 && txt.includes(n)) || toks.map(w => new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u')).some(re => re.test(txt) || re.test(txtP)) || (p.company && normAr(p.company).length >= 3 && txt.includes(normAr(p.company)));
+    if (hit) found.push(p);
+  });
+  (m.body.match(/(?:\+?\d[\d\s-]{8,14}\d)/g) || []).forEach(x => { const d = x.replace(/\D/g, ''); if (d.length >= 10) found.push({ name: x.trim(), phone: d }); });
+  if (!found.length && INTENT.me.test(txt) && !m.mine) found.push({ name: m.from.name, phone: m.from.phone });
+  if (!found.length && m.proj && (m.proj.phone || m.proj.email)) found.push({ name: m.proj.keyPerson || m.proj.company, phone: m.proj.phone, email: m.proj.email, company: m.proj.company });
+  found.forEach(p => {
+    const k = String(p.phone || p.email); if (seen[k]) return; seen[k] = 1;
+    if (want.call && p.phone) acts.push(`<a class="btn sm cbtn call" href="tel:${esc(telNum(p.phone))}">${VIC.call} ${t('vCall')} ${esc(p.name)}</a>`);
+    if (want.wa && p.phone) acts.push(`<a class="btn sm cbtn wa" href="https://wa.me/${esc(waNum(p.phone))}" target="_blank" rel="noopener">${VIC.wa} WhatsApp ${esc(p.name)}</a>`);
+    if (want.mail && p.email) acts.push(`<a class="btn sm ghost" href="mailto:${esc(p.email)}">✉ ${esc(p.email)}</a>`);
+  });
+  return acts.slice(0, 6);
+}
+async function msgPeople(m) {   // everyone the text could be about: team members, Track Sheet contacts, the attached project
+  const [projs] = await Promise.all([projList(), MSG.dir ? null : api('directory').then(r => { if (r.ok) MSG.dir = r.items; })]);
+  const L = (MSG.dir || []).map(u => ({ name: u.name, phone: u.phone }));
+  projs.forEach(o => { if (o.keyPerson) L.push({ name: o.keyPerson, phone: o.phone, email: o.email, company: o.company }); });
+  if (m.proj && m.proj.keyPerson) L.unshift({ name: m.proj.keyPerson, phone: m.proj.phone, email: m.proj.email, company: m.proj.company });
+  return L;
+}
+// ---------- project page: #/project/<id> (the link sent in messages) ----------
+function projectPage() { return `<div class="card" id="pjView"><div class="empty">${t('loading')}</div></div>`; }
+async function projectBind() {
+  const id = location.hash.split('/')[2], L = await projList(true); if (!$('#pjView')) return;
+  const o = L.find(x => x.id === id);
+  if (!o) { $('#pjView').innerHTML = `<div class="empty">${t('notfound')}</div>`; return; }
+  const row = (l, x) => x ? `<dt>${t(l)}</dt><dd>${esc(x)}</dd>` : '';
+  $('#pjView').innerHTML = `<div class="mhead"><div><h1>${esc(o.company)}</h1><p class="sub" style="margin:2px 0 0">${esc(o.activity || o.service || '')}</p></div><span class="chip st" style="--sc:${STAGE_COLOR[o.stage]}">${t('st_' + o.stage)}</span></div>
+    ${o.visitDate || o.commitDate ? `<div class="ovis" style="margin-bottom:10px">${o.visitDate ? `<span class="vchip up">${VIC.cal} ${t('remVisit')}: ${whenLbl(o.visitDate)} · ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.commitDate ? `<span class="vchip c">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}</span>` : ''}</div>` : ''}
+    <dl class="tv">${row('oKey', o.keyPerson)}${row('phone', showPhone(o.phone))}${row('oEmail', o.email)}${row('oService', o.service)}${row('oLocation', o.location)}${row('oNeeds', o.needs)}${row('oNotes', o.notes)}${row('oLast', o.lastContact ? fmtDay(o.lastContact) : '')}${row('vOwner', o.ownerName)}</dl>
+    <div class="vacts">${contactBtns({ kind: 'visit', date: o.visitDate, time: o.visitTime, person: o.keyPerson, phone: o.phone, company: o.company }).replace(/\?text=[^"]*/, '')}
+      ${o.email ? `<a class="btn sm ghost" href="mailto:${esc(o.email)}">✉ ${t('oEmail')}</a>` : ''}${o.reportId ? `<a class="btn sm ghost" href="#/report/${esc(o.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}
+      <button class="btn sm ghost" id="pjSend">${lico('clip')} ${t('pjSend')}</button>${o.canEdit ? `<button class="btn sm" id="pjEdit">${t('edit')}</button>` : ''}<a class="btn sm ghost" href="#/library/track">${lico('track')} ${t('lib_track')}</a></div>`;
+  $('#pjSend').onclick = () => composeMsg(null, o);
+  if ($('#pjEdit')) $('#pjEdit').onclick = () => { OPP.ro = false; oppPop(o); };
+}
+
 /* ===== log.js ===== */
 // Phase 9: edit history (report / offer pages) + admin Activity log (#/log)
 const LOG_ENT = ['report', 'offer', 'opportunity', 'library', 'user'];
@@ -1430,16 +1520,16 @@ function loading(on) {
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
 // ---------- router (hash based => device Back goes to previous page) ----------
-const routes = { '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
+const routes = { '/project': projectPage, '/': home, '/hub': hub, '/account': accountPage, '/library': libraryPage, '/messages': messagesPage, '/report': reportPage, '/offer': offerPage, '/log': logPage };
 function render() {
   closeAll();
   const path = location.hash.slice(1) || '/';
   document.body.classList.toggle('inner', path !== '/');
   if (path !== '/' && !S.user) return (location.hash = '#/');
   refreshAvatarBtn(); navPaint(path);
-  const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path;   // /library/<section> shares one page
+  const key = path.startsWith('/library') ? '/library' : path.startsWith('/report') ? '/report' : path.startsWith('/offer') ? '/offer' : path.startsWith('/project') ? '/project' : path;   // /library/<section> shares one page
   $('#view').innerHTML = `<div class="page">${(routes[key] || home)()}</div>`;
-  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (path === '/log') logBind();
+  bindPage(path); if (path === '/account') accountBind(); if (path === '/messages') messagesBind(); if (key === '/library') libraryBind(); if (path === '/hub' && isSalesUser()) salesBind(); if (path === '/hub' && isTech()) techBind(); if (key === '/report') reportBind(); if (path === '/hub' && isFin()) finBind(); if (key === '/offer') offerBind(); if (key === '/project') projectBind(); if (path === '/log') logBind();
   bindEyes();
 }
 window.addEventListener('hashchange', render);

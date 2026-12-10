@@ -431,6 +431,22 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .cg{width:22px;height:22px;border-radius:50%;background:#fff;color:#4285f4;font-weight:800;display:grid;place-items:center;font-size:.85rem}
 .ca{width:20px;height:20px;border-radius:5px;background:linear-gradient(#ff5f57 0 32%,#fff 32%);box-shadow:inset 0 0 0 1px #0002}
 .calcard{margin-top:14px}.calcard h3{display:flex;align-items:center;gap:8px;font-size:1rem}
+
+/* ---- messages: attached projects + smart actions ---- */
+.pjcard{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;border-radius:14px;border:1px solid var(--bd);border-inline-start:4px solid var(--sc);background:color-mix(in srgb,var(--sc) 8%,var(--bg));color:var(--tx);text-decoration:none}
+.pjcard span{flex:1;min-width:0;display:flex;flex-direction:column}.pjcard small{color:var(--mut);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjcard em{font-style:normal;color:var(--mut);font-size:1.3rem}
+.pjic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.pjic svg,.mtag svg,#pjAdd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pjx{background:none;border:0;color:var(--mut);font-size:1.4rem;cursor:pointer;padding:0 4px}
+#pjAdd{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
+.pjpick{margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.pjpick .tabs{margin-bottom:8px}.pjpick input{margin-bottom:8px}
+#pjList{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.pjrow{display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:9px 12px;border-radius:12px;border:1px solid var(--bd);border-inline-start:4px solid var(--sc);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.pjrow small{color:var(--mut);font-size:.75rem}.pjrow:hover{border-color:var(--g)}
+.mtag{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-size:.72rem;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent);padding:1px 7px;border-radius:999px;margin-inline-end:4px}
+#xActs:empty{display:none}#xActs{margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -458,6 +474,6 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

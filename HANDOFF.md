@@ -175,3 +175,17 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
 - **Calendar**: personal feed `GET <exec>?cal=<Users.calToken>` (`doGet` → `calFeed`, iCalendar). Visits are for everyone; follow-up commitments are for their sales owner + admin. Events have full details and end with "— ArabianSSS platform", with a 1-day alarm. Times are sent in UTC. After the first login a popup offers **Google Calendar** (`calendar.google.com/calendar/r?cid=webcal://…`) / **Apple Calendar** (`webcal://…`) / copy link; it is also in My Account › Calendar. `calLink` creates the token once (`reset:true` makes a new one).
 - Sheets turn typed dates/times into date cells: `dv()` / `tv()` read them back as `yyyy-MM-dd` / `HH:mm` (also used for lastContact and report dates).
 - Limits: a web app cannot place a call by itself (the dialer opens with the number) and cannot write into a calendar directly (subscription instead). Google refreshes subscribed calendars every few hours; Apple about hourly. Reminders appear inside the app (no push when the app is closed); the calendar alarm covers that case.
+
+## Phase 10.1 — Projects in messages + smart actions
+- **Attach a project:** the New message popup has an "Attach a project" button. It opens a picker with tabs (current opportunities / past projects: Won or Lost), plus a search box. Only one project per message. The server checks `projId` against Opportunities and stores it in the `projId` column of the Messages sheet.
+- **Recipient:** `messages` returns a `proj` summary (company, stage, key person, phone, email, service, activity, location, visit, sales owner).
+  - The message shows a project card that links to `#/project/<id>`, a read-only project page with call/WhatsApp buttons, an edit option for the owner, and a "Send in a message" button.
+  - The list shows a 📎 company label.
+- **Smart actions** (`msgIntents`, rule-based, no AI):
+  - It detects a request to call / WhatsApp / email, in Arabic or English.
+  - It then finds who the request is about, in this order:
+    1. Names or companies mentioned in the text, looked up in the team directory and the Track Sheet contacts. Arabic prefixes are handled (لمنى, بهاني) and titles such as Eng./م. are ignored.
+    2. Phone numbers written in the message.
+    3. "call me / كلمني" means the sender.
+    4. Otherwise, the attached project's key person.
+  - The buttons are `tel:` (opens the dialer), `wa.me` and `mailto:`.

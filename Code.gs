@@ -13,7 +13,7 @@ const SCHEMA = {
   Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt', 'calToken'],
   Sessions: ['token', 'phone', 'expires'],
   Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy'],
-  Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt'],
+  Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt', 'projId'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
     'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded'],
@@ -340,8 +340,9 @@ function route(d) {
     if (body.length > 2000) return { ok: false, error: 'tooLong' };
     const to = find('Users', 'phone', d.toPhone);
     if (!to || to.status !== 'approved' || String(to.phone) === String(me.phone)) return { ok: false, error: 'notfound' };
+    const proj = d.projId ? find('Opportunities', 'id', d.projId) : null; if (d.projId && !proj) return { ok: false, error: 'notfound' };
     const id = Utilities.getUuid();
-    add('Messages', { id, fromPhone: me.phone, toPhone: to.phone, body, createdAt: now(), readAt: '' });
+    add('Messages', { id, fromPhone: me.phone, toPhone: to.phone, body, createdAt: now(), readAt: '', projId: proj ? proj.id : '' });
     notify({ toPhone: to.phone, type: 'message', title: me.name, body: body.slice(0, 80), refId: id });
     return { ok: true, id };
   }
@@ -350,7 +351,11 @@ function route(d) {
     const who = p => users[String(p)] || { phone: String(p), name: String(p), role: '', avatar: '' };
     const items = all('Messages').filter(m => String(m.fromPhone) === String(me.phone) || String(m.toPhone) === String(me.phone))
       .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 300)
-      .map(m => ({ id: m.id, from: who(m.fromPhone), to: who(m.toPhone), body: m.body, createdAt: m.createdAt, read: !!m.readAt, mine: String(m.fromPhone) === String(me.phone) }));
+      .map(m => ({ id: m.id, from: who(m.fromPhone), to: who(m.toPhone), body: m.body, createdAt: m.createdAt, read: !!m.readAt, mine: String(m.fromPhone) === String(me.phone), projId: m.projId || '' }));
+    // attached projects (Track Sheet rows), summarized once
+    const ids = {}; items.forEach(m => { if (m.projId) ids[m.projId] = 1; });
+    const projects = {}; if (Object.keys(ids).length) all('Opportunities').filter(o => ids[o.id]).forEach(o => projects[o.id] = { id: o.id, company: o.company, stage: o.stage, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email, service: o.service, activity: o.activity, location: o.location, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), ownerName: o.ownerName });
+    items.forEach(m => { if (m.projId) m.proj = projects[m.projId] || null; });
     return { ok: true, items };
   }
   if (d.action === 'markMsgRead') {
