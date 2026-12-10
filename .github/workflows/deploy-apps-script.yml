@@ -41,6 +41,7 @@ jobs:
           clasp pull                      # keeps the live appsscript.json (scopes, timezone, web app settings)
           find . -maxdepth 1 \( -name '*.js' -o -name '*.gs' \) -delete
           cp ../Code.gs Code.js           # the repo's Code.gs becomes the whole script code
-          clasp push --force
+          clasp push --force 2>&1 | tee push.log
+          if grep -qE 'GaxiosError|Syntax error|ParseError' push.log; then echo '::error::Apps Script rejected the code (see above) - nothing deployed'; exit 1; fi
           if [ "${{ github.event.inputs.mode }}" = "push-only" ]; then echo "push-only: editor code updated, live deployment unchanged"; exit 0; fi
           clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "${GITHUB_SHA::7} $(date -u +%F)"

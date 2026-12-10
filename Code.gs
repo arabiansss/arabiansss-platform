@@ -127,20 +127,21 @@ function oppLL(v) { v = String(v || '').replace(/\s/g, ''); const m = v.match(/^
 // ================= Web Push (no payload: the service worker fetches pushPending) =================
 // VAPID needs an ES256 (P-256 ECDSA) signature; Apps Script has none built in, so it is done here with BigInt (RFC 6979 deterministic k).
 const P256 = (() => {
-  const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn, N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n, A = P - 3n;
-  const G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n];
-  const md = (a, m) => { a %= m; return a < 0n ? a + m : a; };
-  const inv = (a, m) => { let r0 = md(a, m), r1 = m, s0 = 1n, s1 = 0n; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return md(s0, m); };
+  const Z0 = BigInt(0), Z1 = BigInt(1), Z2 = BigInt(2), Z3 = BigInt(3), Z8 = BigInt(8), Z255 = BigInt(255);   // no 1n literals: the Apps Script parser rejects them
+  const P = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'), A = P - Z3;
+  const G = [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'), BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')];
+  const md = (a, m) => { a %= m; return a < Z0 ? a + m : a; };
+  const inv = (a, m) => { let r0 = md(a, m), r1 = m, s0 = Z1, s1 = Z0; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return md(s0, m); };
   const add = (p, q) => {
     if (!p) return q; if (!q) return p;
     let l;
-    if (p[0] === q[0]) { if (md(p[1] + q[1], P) === 0n) return null; l = md((3n * p[0] * p[0] + A) * inv(2n * p[1], P), P); }
+    if (p[0] === q[0]) { if (md(p[1] + q[1], P) === Z0) return null; l = md((Z3 * p[0] * p[0] + A) * inv(Z2 * p[1], P), P); }
     else l = md((q[1] - p[1]) * inv(q[0] - p[0], P), P);
     const x = md(l * l - p[0] - q[0], P); return [x, md(l * (p[0] - x) - p[1], P)];
   };
-  const mul = (k, p) => { let r = null; for (; k > 0n; k >>= 1n) { if (k & 1n) r = add(r, p); p = add(p, p); } return r; };
-  const b2n = b => b.reduce((a, x) => (a << 8n) + BigInt(x & 255), 0n);
-  const n2b = n => { const o = []; for (let i = 0; i < 32; i++) { o.unshift(Number(n & 255n)); n >>= 8n; } return o; };
+  const mul = (k, p) => { let r = null; for (; k > Z0; k >>= Z1) { if (k & Z1) r = add(r, p); p = add(p, p); } return r; };
+  const b2n = b => b.reduce((a, x) => (a << Z8) + BigInt(x & 255), Z0);
+  const n2b = n => { const o = []; for (let i = 0; i < 32; i++) { o.unshift(Number(n & Z255)); n >>= Z8; } return o; };
   const sb = a => a.map(x => (x & 255) > 127 ? (x & 255) - 256 : x & 255);
   const hmac = (k, m) => Utilities.computeHmacSha256Signature(sb(m), sb(k)).map(x => x & 255);
   const sha = str => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8).map(x => x & 255);
@@ -150,13 +151,13 @@ const P256 = (() => {
     K = hmac(K, V.concat([0], x, h1)); V = hmac(K, V); K = hmac(K, V.concat([1], x, h1)); V = hmac(K, V);
     for (;;) {
       V = hmac(K, V); const k = b2n(V);
-      if (k > 0n && k < N) { const R = mul(k, G), r = md(R[0], N), s = md(inv(k, N) * (z + r * d), N); if (r && s) return n2b(r).concat(n2b(s)); }
+      if (k > Z0 && k < N) { const R = mul(k, G), r = md(R[0], N), s = md(inv(k, N) * (z + r * d), N); if (r && s) return n2b(r).concat(n2b(s)); }
       K = hmac(K, V.concat([0])); V = hmac(K, V);
     }
   }
   function keyPair() {
     const seed = sha(Utilities.getUuid() + Utilities.getUuid() + Date.now()).concat(sha(Utilities.getUuid() + Utilities.getUuid()));
-    const d = md(b2n(seed), N - 1n) + 1n, Q = mul(d, G);
+    const d = md(b2n(seed), N - Z1) + Z1, Q = mul(d, G);
     return { d: d.toString(16), pub: [4].concat(n2b(Q[0]), n2b(Q[1])) };
   }
   return { sign, keyPair, pubOf: d => { const Q = mul(BigInt('0x' + d), G); return [4].concat(n2b(Q[0]), n2b(Q[1])); } };
