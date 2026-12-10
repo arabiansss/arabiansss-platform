@@ -6,6 +6,7 @@ window.CFG = { API_URL: 'https://script.google.com/macros/s/AKfycbyx8B0i7fhACUYB
 window.I18N = {
  en:{
   vnRec:'Voice note',vnStop:'Done',vnDelete:'Delete',vnNoSupport:'Voice recording isn\'t supported on this browser.',vnDenied:'Microphone access was blocked. Allow it in your browser / phone settings and try again.',vnFail:'Can\'t play',vnStopFirst:'Finish the recording first (tap Done).',vnTooLong:'The voice note is too long.',vnRecording:'Recording…',
+  mpGps:'My current location',mpPick:'Choose on Google Maps',mpStep1:'Open Google Maps and find the place.',mpStep2:'Tap Share › Copy link, come back and paste it here.',mpOpenG:'Open Google Maps',mpPasteH:'Paste the Google Maps link',mpPaste:'Paste',mpBad:'That isn\'t a Google Maps link.',mpGpsFail:'Couldn\'t get your location. Allow location access and try again.',mpGpsWait:'Getting your location…',mpOpenIn:'Open in Google Maps',mpDir:'Directions',mpSet:'Location pinned',
   pjAttach:'Attach a project',pjSend:'Send in a message',pjOpen:'Opportunities',pjPast:'Past projects',pjRemove:'Remove',pjAttached:'Attached project',notfound:'Not found.',
   oActivity:'What the company does',oLocation:'Location / site',oNeeds:'Problem / what they need',oVisitH:'Site visit',oVisitDate:'Visit date',oVisitTime:'Time',oCommitH:'Next commitment',oCommitWhat:'What (e.g. send proposal, call back)',oCommitDate:'Date',oCompanyH:'Company',oPipeH:'Pipeline',oVisitRep:'Visit report',
   vTitle:'Upcoming visits',vNone:'No visits booked yet.',vNext:'Next',vToday:'Today',vTomorrow:'Tomorrow',vInDays:'In {n} days',vCall:'Call',vReport:'Open visit report',vAddCal:'Add to Google Calendar',vOwner:'Sales owner',vVisits:'Visits',
@@ -44,6 +45,7 @@ window.I18N = {
   pr_auto:'Auto (by stage)',pr_high:'High',pr_medium:'Medium',pr_low:'Low',pr_none:'None'},
  ar:{
   vnRec:'رسالة صوتية',vnStop:'تم',vnDelete:'امسح',vnNoSupport:'التسجيل الصوتي مش مدعوم في المتصفح ده.',vnDenied:'الميكروفون مقفول. اسمح بيه من إعدادات المتصفح / الموبايل وجرب تاني.',vnFail:'مش قادر يشغّل',vnStopFirst:'خلّص التسجيل الأول (دوس تم).',vnTooLong:'الرسالة الصوتية طويلة.',vnRecording:'بيسجّل…',
+  mpGps:'موقعي الحالي',mpPick:'اختار من Google Maps',mpStep1:'افتح Google Maps ودوّر على المكان.',mpStep2:'دوس مشاركة › نسخ الرابط، وارجع الصق اللينك هنا.',mpOpenG:'افتح Google Maps',mpPasteH:'الصق لينك Google Maps',mpPaste:'لصق',mpBad:'ده مش لينك Google Maps.',mpGpsFail:'مش قادر يحدد موقعك. اسمح بالوصول للموقع وجرب تاني.',mpGpsWait:'بيحدد موقعك…',mpOpenIn:'افتح في Google Maps',mpDir:'الاتجاهات',mpSet:'تم تحديد الموقع',
   pjAttach:'إرفاق مشروع',pjSend:'ابعته في رسالة',pjOpen:'الفرص الحالية',pjPast:'مشاريع سابقة',pjRemove:'شيل',pjAttached:'المشروع المرفق',notfound:'مش موجود.',
   oActivity:'الشركة شغالة في إيه',oLocation:'الموقع / المصنع',oNeeds:'المشكلة / محتاجين إيه',oVisitH:'الزيارة',oVisitDate:'ميعاد الزيارة',oVisitTime:'الساعة',oCommitH:'الالتزام الجاي',oCommitWhat:'إيه (مثلاً: ابعت عرض، اتصل تاني)',oCommitDate:'التاريخ',oCompanyH:'الشركة',oPipeH:'المرحلة',oVisitRep:'تقرير الزيارة',
   vTitle:'الزيارات الجاية',vNone:'مفيش زيارات متحددة لسه.',vNext:'الأقرب',vToday:'النهارده',vTomorrow:'بكرة',vInDays:'بعد {n} أيام',vCall:'اتصال',vReport:'افتح تقرير الزيارة',vAddCal:'ضيفها لـ Google Calendar',vOwner:'مسؤول المبيعات',vVisits:'الزيارات',
@@ -565,7 +567,7 @@ function oppPaint() {
   const q = OPP.q.trim().toLowerCase();
   const list = OPP.items.filter(o => (!OPP.stage || o.stage === OPP.stage) && (!q || [o.company, o.keyPerson, o.service, o.phone, o.email].some(v => String(v || '').toLowerCase().includes(q))));
   $('#oList').innerHTML = list.length ? list.map(oppRow).join('') : `<div class="empty card">${t('oEmpty')}</div>`;
-  $('#oList').querySelectorAll('.orow').forEach(r => r.onclick = () => oppPop(OPP.items.find(o => o.id === r.dataset.id)));
+  $('#oList').querySelectorAll('.orow').forEach(r => r.onclick = e => !e.target.closest('a') && oppPop(OPP.items.find(o => o.id === r.dataset.id)));
   $('#oList').querySelectorAll('.orow a').forEach(a => a.onclick = e => e.stopPropagation());
 }
 function oppRow(o) {
@@ -574,7 +576,7 @@ function oppRow(o) {
   return `<div class="orow" data-id="${esc(o.id)}" style="--sc:${STAGE_COLOR[o.stage] || '#888'}">
     <div class="otop"><b>${esc(o.company)}</b><span class="chip st">${t('st_' + o.stage)}</span></div>
     ${contact ? `<div class="osub">${contact}</div>` : ''}${o.service ? `<div class="osvc">${esc(o.service)}</div>` : ''}${o.activity ? `<div class="osub">${esc(o.activity)}</div>` : ''}
-    ${o.visitDate || o.commitDate ? `<div class="ovis">${o.visitDate ? `<span class="vchip ${dayDiff(o.visitDate) >= 0 ? 'up' : ''}">${VIC.cal} ${t('remVisit')}: ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.commitDate ? `<span class="vchip c ${dayDiff(o.commitDate) <= 1 && dayDiff(o.commitDate) >= 0 ? 'hot' : ''}">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}${o.commitTime ? ' · ' + fmtTime(o.commitTime) : ''}</span>` : ''}</div>` : ''}
+    ${o.visitDate || o.commitDate || o.mapUrl ? `<div class="ovis">${o.visitDate ? `<span class="vchip ${dayDiff(o.visitDate) >= 0 ? 'up' : ''}">${VIC.cal} ${t('remVisit')}: ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.mapUrl ? `<a class="vchip map" href="${esc(o.mapUrl)}" target="_blank" rel="noopener">${GPIN} ${esc(o.location || t('mpOpenIn'))}</a>` : ''}${o.commitDate ? `<span class="vchip c ${dayDiff(o.commitDate) <= 1 && dayDiff(o.commitDate) >= 0 ? 'hot' : ''}">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}${o.commitTime ? ' · ' + fmtTime(o.commitTime) : ''}</span>` : ''}</div>` : ''}
     <div class="ometa">${pri}<span>${t('oLast')}: ${fmtDay(o.lastContact)}</span>${o.source !== 'manual' ? `<span class="olock" title="${t('oLocked')}">${LOCK}${t('src_' + o.source)}</span>` : ''}<span class="oown">${esc(o.ownerName || '')}</span></div>
     ${o.notes ? `<div class="onote">${esc(o.notes)}</div>` : ''}</div>`;
 }
@@ -594,7 +596,7 @@ function oppPop(o) {
     ${inp('oEm', t('oEmail'), o && o.email, 'type="email" maxlength="80" autocapitalize="off"', ro)}
     ${inp('oSv', t('oService'), o && o.service, 'maxlength="200" autocomplete="off"', ro || !full)}
     ${inp('oAc', t('oActivity'), o && o.activity, 'maxlength="200" autocomplete="off"', ro)}
-    ${inp('oLo', t('oLocation'), o && o.location, 'maxlength="160" autocomplete="off"', ro)}
+    ${inp('oLo', t('oLocation'), o && o.location, 'maxlength="160" autocomplete="off"', ro)}<div id="mapW"></div>
     <label for="oNd">${t('oNeeds')}</label><textarea id="oNd" rows="2" maxlength="1000" ${ro ? 'disabled' : ''}>${esc(o ? o.needs || '' : '')}</textarea>
     <div class="osec"><h4>${VIC.cal} ${t('oVisitH')}</h4><div class="row2"><div style="flex:1.4">${inp('oVd', t('oVisitDate'), o && o.visitDate, 'type="date"', ro)}</div><div style="flex:1">${inp('oVt', t('oVisitTime'), o && o.visitTime, 'type="time"', ro)}</div></div>
       ${o && o.reportId ? `<a class="lnk" href="#/report/${esc(o.reportId)}">${lico('file')} ${t('oVisitRep')}</a>` : ''}</div>
@@ -608,12 +610,13 @@ function oppPop(o) {
     <div class="row2"><button class="btn ghost" id="oC">${t(ro ? 'close' : 'cancel')}</button>${ro ? '' : `<button class="btn" id="oS">${t('save')}</button>`}</div>
     ${!isNew && o.canDel ? `<button class="btn no" id="oD" style="margin-top:10px">${t('del')}</button>` : ''}</div>`;
   openOverlay(closeAll); $('#oC').onclick = closeAll;
+  const mp = { mapUrl: (o && o.mapUrl) || '', mapLL: (o && o.mapLL) || '' }; mapField($('#mapW'), mp, ro);
   ddBind('oSt', stOpts); ddBind('oPr', prOpts);
   $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
   if (ro) { $('#oSt').disabled = $('#oPr').disabled = true; return; }
   $('#oS').onclick = async () => {
     const data = { company: $('#oCo').value, keyPerson: $('#oKp').value, phone: $('#oPh').value, email: $('#oEm').value, service: $('#oSv').value, stage: $('#oSt').dataset.v, priority: $('#oPr').dataset.v, lastContact: $('#oLc').value, notes: $('#oNt').value,
-      activity: $('#oAc').value, location: $('#oLo').value, needs: $('#oNd').value, visitDate: $('#oVd').value, visitTime: $('#oVt').value, commitWhat: $('#oCw').value, commitDate: $('#oCd').value, commitTime: $('#oCt').value };
+      activity: $('#oAc').value, location: $('#oLo').value, needs: $('#oNd').value, visitDate: $('#oVd').value, visitTime: $('#oVt').value, commitWhat: $('#oCw').value, commitDate: $('#oCd').value, commitTime: $('#oCt').value, mapUrl: mp.mapUrl, mapLL: mp.mapLL };
     if (!data.company.trim()) return ($('#oEr').textContent = t('oNeedCo'));
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) return ($('#oEr').textContent = t('oBadEmail'));
     $('#oS').disabled = true; $('#oEr').textContent = '';
@@ -1241,8 +1244,8 @@ function visitDetails(v) {
   const row = (l, x) => x ? `<dt>${t(l)}</dt><dd>${esc(x)}</dd>` : '';
   $('#modalHost').innerHTML = `<div class="pop wide vpop"><div class="mhead"><button class="btn ghost sm" id="vB">‹ ${t('vTitle')}</button></div>
     <div class="vhero"><span class="vdate">${VIC.cal}<b>${whenLbl(v.visitDate)}</b><small>${fmtDay(v.visitDate)}${v.visitTime ? ' · ' + fmtTime(v.visitTime) : ''}</small></span><h3>${esc(v.company)}</h3>${v.location ? `<small>${VIC.pin} ${esc(v.location)}</small>` : ''}</div>
-    <dl class="tv">${row('oActivity', v.activity)}${row('oKey', v.keyPerson)}${row('phone', showPhone(v.phone))}${row('oEmail', v.email)}${row('oService', v.service)}${row('oNeeds', v.needs)}${row('oNotes', v.notes)}${row('oStage', t('st_' + v.stage))}${row('vOwner', v.ownerName)}</dl>
-    <div class="vacts">${contactBtns({ kind: 'visit', date: v.visitDate, time: v.visitTime, person: v.keyPerson, phone: v.phone, company: v.company })}
+    <dl class="tv">${row('oActivity', v.activity)}${row('oKey', v.keyPerson)}${row('phone', showPhone(v.phone))}${row('oEmail', v.email)}${row('oService', v.service)}${row('oNeeds', v.needs)}${row('oNotes', v.notes)}${row('oStage', t('st_' + v.stage))}${row('vOwner', v.ownerName)}</dl>${mapCardHTML(v, v.location)}
+    <div class="vacts">${v.mapUrl ? `<a class="btn sm" href="${esc(mapDir(v))}" target="_blank" rel="noopener">${GPIN} ${t('mpDir')}</a>` : ''}${contactBtns({ kind: 'visit', date: v.visitDate, time: v.visitTime, person: v.keyPerson, phone: v.phone, company: v.company })}
       ${v.reportId ? `<a class="btn sm ghost" href="#/report/${esc(v.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}<a class="btn sm ghost" href="${gcalLink(v)}" target="_blank" rel="noopener"><img class="calic sm" src="assets/cal-google.png" alt=""> ${t('vAddCal')}</a></div></div>`;
   openOverlay(closeAll); $('#vB').onclick = openVisits;
   $('#modalHost').querySelectorAll('a[href^="#/"]').forEach(a => a.addEventListener('click', () => setTimeout(closeAll, 0)));
@@ -1340,12 +1343,68 @@ async function projectBind() {
   const row = (l, x) => x ? `<dt>${t(l)}</dt><dd>${esc(x)}</dd>` : '';
   $('#pjView').innerHTML = `<div class="mhead"><div><h1>${esc(o.company)}</h1><p class="sub" style="margin:2px 0 0">${esc(o.activity || o.service || '')}</p></div><span class="chip st" style="--sc:${STAGE_COLOR[o.stage]}">${t('st_' + o.stage)}</span></div>
     ${o.visitDate || o.commitDate ? `<div class="ovis" style="margin-bottom:10px">${o.visitDate ? `<span class="vchip up">${VIC.cal} ${t('remVisit')}: ${whenLbl(o.visitDate)} · ${fmtDay(o.visitDate)}${o.visitTime ? ' · ' + fmtTime(o.visitTime) : ''}</span>` : ''}${o.commitDate ? `<span class="vchip c">⚑ ${esc(o.commitWhat || t('oCommitH'))}: ${fmtDay(o.commitDate)}</span>` : ''}</div>` : ''}
-    <dl class="tv">${row('oKey', o.keyPerson)}${row('phone', showPhone(o.phone))}${row('oEmail', o.email)}${row('oService', o.service)}${row('oLocation', o.location)}${row('oNeeds', o.needs)}${row('oNotes', o.notes)}${row('oLast', o.lastContact ? fmtDay(o.lastContact) : '')}${row('vOwner', o.ownerName)}</dl>
-    <div class="vacts">${contactBtns({ kind: 'visit', date: o.visitDate, time: o.visitTime, person: o.keyPerson, phone: o.phone, company: o.company }).replace(/\?text=[^"]*/, '')}
+    <dl class="tv">${row('oKey', o.keyPerson)}${row('phone', showPhone(o.phone))}${row('oEmail', o.email)}${row('oService', o.service)}${row('oLocation', o.location)}${row('oNeeds', o.needs)}${row('oNotes', o.notes)}${row('oLast', o.lastContact ? fmtDay(o.lastContact) : '')}${row('vOwner', o.ownerName)}</dl>${mapCardHTML(o, o.location)}
+    <div class="vacts">${o.mapUrl ? `<a class="btn sm" href="${esc(mapDir(o))}" target="_blank" rel="noopener">${GPIN} ${t('mpDir')}</a>` : ''}${contactBtns({ kind: 'visit', date: o.visitDate, time: o.visitTime, person: o.keyPerson, phone: o.phone, company: o.company }).replace(/\?text=[^"]*/, '')}
       ${o.email ? `<a class="btn sm ghost" href="mailto:${esc(o.email)}">✉ ${t('oEmail')}</a>` : ''}${o.reportId ? `<a class="btn sm ghost" href="#/report/${esc(o.reportId)}">${lico('file')} ${t('vReport')}</a>` : ''}
       <button class="btn sm ghost" id="pjSend">${lico('clip')} ${t('pjSend')}</button>${o.canEdit ? `<button class="btn sm" id="pjEdit">${t('edit')}</button>` : ''}<a class="btn sm ghost" href="#/library/track">${lico('track')} ${t('lib_track')}</a></div>`;
   $('#pjSend').onclick = () => composeMsg(null, o);
   if ($('#pjEdit')) $('#pjEdit').onclick = () => { OPP.ro = false; oppPop(o); };
+}
+
+/* ===== maps.js ===== */
+// Opportunity location from Google Maps (no API key): GPS pin, or a link copied from the Google Maps app/site. Saved as mapUrl (+ "lat,lng" when known).
+const GPIN = '<svg class="gpin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>';
+const MAP_RE = /^https:\/\/((www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8}\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/)[^\s"'<>]*$/i;
+function mapLLFrom(u) {
+  u = decodeURIComponent(String(u || '').replace(/\+/g, ' '));
+  const m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/[?&](?:q|query|ll|destination|center|daddr)=(?:loc:)?\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/) || u.match(/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/);
+  return m ? (+m[1]).toFixed(6) + ',' + (+m[2]).toFixed(6) : '';
+}
+const mapPlace = u => { const m = String(u || '').match(/\/maps\/place\/([^/@?]+)/); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (e) { return ''; } };
+const mapEmbed = q => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
+const mapDir = o => o.mapLL ? `https://www.google.com/maps/dir/?api=1&destination=${o.mapLL}` : o.mapUrl;
+function mapCardHTML(o, label, removable) {
+  if (!o || !o.mapUrl) return '';
+  const q = o.mapLL || label || '';
+  return `<div class="mapcard">${q ? `<iframe loading="lazy" src="${esc(mapEmbed(q))}" title="${esc(label || 'map')}" referrerpolicy="no-referrer-when-downgrade"></iframe>` : ''}
+    <div class="mapbar"><span><b>${GPIN}<em>${esc(label || t('mpSet'))}</em></b>${o.mapLL ? `<small>${esc(o.mapLL)}</small>` : ''}</span>
+    <a class="btn sm ghost" href="${esc(o.mapUrl)}" target="_blank" rel="noopener">${t('mpOpenIn')}</a>${removable ? `<button type="button" class="pjx" id="mpX" aria-label="${t('pjRemove')}">×</button>` : ''}</div></div>`;
+}
+// the field under "Location" in the opportunity form; state lives in `st` {mapUrl, mapLL}
+function mapField(host, st, ro) {
+  const loc = () => ($('#oLo') ? $('#oLo').value.trim() : ''), co = () => ($('#oCo') ? $('#oCo').value.trim() : '');
+  const draw = () => {
+    host.innerHTML = mapCardHTML(st, loc(), !ro) + (ro || st.mapUrl ? '' : `<div class="maptools"><button type="button" class="btn ghost sm" id="mpGps">${VIC.pin} ${t('mpGps')}</button><button type="button" class="btn ghost sm" id="mpG">${GPIN} ${t('mpPick')}</button></div>
+      <div class="mppanel" id="mpPanel" hidden><ol><li>${t('mpStep1')}</li><li>${t('mpStep2')}</li></ol>
+        <a class="btn sm" id="mpOpen" href="https://www.google.com/maps" target="_blank" rel="noopener">${GPIN} ${t('mpOpenG')}</a>
+        <div class="mppaste"><input id="mpUrl" inputmode="url" autocomplete="off" placeholder="${t('mpPasteH')}">${navigator.clipboard && navigator.clipboard.readText ? `<button type="button" class="btn sm ghost" id="mpPaste">${t('mpPaste')}</button>` : ''}</div></div><div class="err" id="mpErr"></div>`);
+    if (ro) return;
+    if ($('#mpX')) $('#mpX').onclick = () => { st.mapUrl = st.mapLL = ''; draw(); };
+    if (!$('#mpG')) return;
+    $('#mpG').onclick = () => { const pn = $('#mpPanel'); pn.hidden = !pn.hidden; if (!pn.hidden) $('#mpUrl').focus(); };
+    $('#mpOpen').onclick = () => { const q = loc() || co(); $('#mpOpen').href = q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : 'https://www.google.com/maps'; };
+    const take = txt => {
+      const u = (String(txt || '').match(/https?:\/\/\S+/) || [''])[0].replace(/[),.]+$/, '');
+      if (!u) return false;
+      if (!MAP_RE.test(u)) { $('#mpErr').textContent = t('mpBad'); return false; }
+      st.mapUrl = u; st.mapLL = mapLLFrom(u);
+      const nm = mapPlace(u) || String(txt).replace(u, '').trim().split('\n')[0].slice(0, 160);
+      if (!loc() && nm && $('#oLo')) $('#oLo').value = nm;
+      draw(); return true;
+    };
+    $('#mpUrl').oninput = e => { $('#mpErr').textContent = ''; take(e.target.value); };
+    if ($('#mpPaste')) $('#mpPaste').onclick = async () => { try { const x = await navigator.clipboard.readText(); if (!take(x)) $('#mpUrl').value = x; } catch (e) { $('#mpUrl').focus(); } };
+    $('#mpGps').onclick = () => {
+      if (!navigator.geolocation) return ($('#mpErr').textContent = t('mpGpsFail'));
+      $('#mpErr').textContent = t('mpGpsWait');
+      navigator.geolocation.getCurrentPosition(p => {
+        st.mapLL = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+        st.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + st.mapLL; draw();
+      }, () => { if ($('#mpErr')) $('#mpErr').textContent = t('mpGpsFail'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    };
+  };
+  draw();
+  if (!ro && $('#oLo')) $('#oLo').addEventListener('change', () => { if (st.mapUrl && !st.mapLL) draw(); });   // preview follows the typed place name
 }
 
 /* ===== voice.js ===== */

@@ -467,6 +467,23 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .vnbar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--g);border-radius:3px;transition:width .15s linear}
 .vnp time{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums;min-width:34px;text-align:end}.vnp.bad time{color:#e5484d;min-width:0}
 .vnmsg{margin:10px 0}.mtag.vn{color:#e5484d;background:color-mix(in srgb,#e5484d 12%,transparent)}
+
+/* ---- Google Maps location ---- */
+.gpin{width:17px;height:17px;flex:none;vertical-align:middle}
+.maptools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.maptools .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
+.maptools svg:not(.gpin){width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.mppanel{margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.mppanel ol{margin:0 0 10px;padding-inline-start:20px;color:var(--mut);font-size:.86rem;line-height:1.7}
+.mppanel #mpOpen{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;text-decoration:none}
+.mppaste{display:flex;gap:8px}.mppaste input{flex:1;margin:0}.mppaste .btn{margin:0;flex:none}
+.mapcard{margin-top:8px;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)}
+.mapcard iframe{display:block;width:100%;height:150px;border:0;filter:saturate(.9)}
+.mapbar{display:flex;align-items:center;gap:8px;padding:8px 10px}.mapbar>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mapbar b{display:flex;align-items:center;gap:5px;font-size:.88rem;min-width:0}.mapbar b em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapbar small{color:var(--mut);font-size:.72rem;padding-inline-start:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapbar .btn{margin:0;flex:none;text-decoration:none}
+.vchip.map{text-decoration:none;color:var(--tx)}.vchip.map .gpin{width:14px;height:14px}
+.vacts .btn .gpin{margin-inline-end:2px}
 </style>
 </head>
 <body>
@@ -494,6 +511,6 @@ body.nav main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

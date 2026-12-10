@@ -16,7 +16,7 @@ const SCHEMA = {
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt', 'projId', 'voiceId', 'voiceDur', 'voiceMime'],
   Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
-    'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded'],
+    'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded', 'mapUrl', 'mapLL'],
   TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'oppId', 'visitDate', 'visitTime'],
   Offers: ['id', 'reportId', 'ref', 'rev', 'date', 'docStatus', 'status', 'preparedFor', 'attention', 'title', 'subtitle', 'inspCo', 'repairCo', 'currency', 'vat', 'basis', 'summary',
     'itemsA', 'itemsB', 'subA', 'subB', 'total', 'banks', 'terms', 'clauses', 'signs', 'createdBy', 'createdByName', 'createdAt', 'decidedBy', 'decidedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'updatedBy', 'updatedByName', 'updatedAt'],
@@ -104,19 +104,25 @@ function calFeed(token) {
       if (c.date < from) return;
       if (c.kind === 'commit' && !seeAll && !(u.role === 'sales' && samePhone(o.ownerPhone, u.phone))) return;   // visits: everyone; follow-ups: their sales owner + admin
       const title = (c.kind === 'visit' ? 'Site visit — ' : c.what + ' — ') + o.company;
-      const info = [['Company', o.company], ['Activity', o.activity], ['Location', o.location], ['Key person', o.keyPerson], ['Phone', o.phone], ['Email', o.email], ['Service', o.service], ['Needs / problem', o.needs], ['Stage', o.stage], ['Sales owner', o.ownerName]]
+      const info = [['Company', o.company], ['Activity', o.activity], ['Location', o.location], ['Key person', o.keyPerson], ['Phone', o.phone], ['Email', o.email], ['Service', o.service], ['Needs / problem', o.needs], ['Stage', o.stage], ['Sales owner', o.ownerName], ['Map', o.mapUrl]]
         .filter(r => String(r[1] || '').trim()).map(r => r[0] + ': ' + r[1]);
       const desc = [title, ''].concat(info, ['', '— ArabianSSS platform']).join('\n');
       L.push('BEGIN:VEVENT', 'UID:' + o.id + '-' + c.kind + '@arabiansss', 'DTSTAMP:' + stamp, 'SUMMARY:' + icsText(title), 'DESCRIPTION:' + icsText(desc));
       if (c.time) { L.push('DTSTART:' + icsUtc(c.date, c.time), 'DURATION:' + (c.kind === 'visit' ? 'PT2H' : 'PT30M')); }
       else { const nx = Utilities.formatDate(new Date(Utilities.parseDate(c.date, CAL_TZ, 'yyyy-MM-dd').getTime() + 36 * 3600e3), CAL_TZ, 'yyyyMMdd'); L.push('DTSTART;VALUE=DATE:' + c.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + nx); }
-      if (o.location) L.push('LOCATION:' + icsText(o.location));
+      if (o.location || o.mapUrl) L.push('LOCATION:' + icsText(o.location || o.mapUrl));
+      if (oppLL(o.mapLL)) L.push('GEO:' + String(o.mapLL).replace(',', ';'));
+      if (o.mapUrl) L.push('URL:' + o.mapUrl);
       L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
     }));
   }
   L.push('END:VCALENDAR');
   return L.map(icsFold).join('\r\n') + '\r\n';
 }
+// Google Maps location of an opportunity: only real Google Maps links are stored (they are rendered as links), plus optional "lat,lng".
+const MAP_RE = /^https:\/\/((www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8}\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/)[^\s"'<>]*$/i;
+function oppMap(u) { u = String(u || '').trim(); return u.length <= 600 && MAP_RE.test(u) ? u : ''; }
+function oppLL(v) { v = String(v || '').replace(/\s/g, ''); const m = v.match(/^(-?\d{1,2}(?:\.\d{1,8})?),(-?\d{1,3}(?:\.\d{1,8})?)$/); return m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? v : ''; }
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.cal) return ContentService.createTextOutput(calFeed(p.cal)).setMimeType(ContentService.MimeType.ICAL);
@@ -362,7 +368,7 @@ function route(d) {
       .map(m => ({ id: m.id, from: who(m.fromPhone), to: who(m.toPhone), body: m.body, createdAt: m.createdAt, read: !!m.readAt, mine: String(m.fromPhone) === String(me.phone), projId: m.projId || '', voice: !!m.voiceId, voiceDur: Number(m.voiceDur) || 0 }));
     // attached projects (Track Sheet rows), summarized once
     const ids = {}; items.forEach(m => { if (m.projId) ids[m.projId] = 1; });
-    const projects = {}; if (Object.keys(ids).length) all('Opportunities').filter(o => ids[o.id]).forEach(o => projects[o.id] = { id: o.id, company: o.company, stage: o.stage, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email, service: o.service, activity: o.activity, location: o.location, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), ownerName: o.ownerName });
+    const projects = {}; if (Object.keys(ids).length) all('Opportunities').filter(o => ids[o.id]).forEach(o => projects[o.id] = { id: o.id, company: o.company, stage: o.stage, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email, service: o.service, activity: o.activity, location: o.location, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), ownerName: o.ownerName, mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || '') });
     items.forEach(m => { if (m.projId) m.proj = projects[m.projId] || null; });
     return { ok: true, items };
   }
@@ -566,25 +572,26 @@ function route(d) {
   if (d.action === 'visits') {       // everyone: upcoming visits timeline (today and later), details from the Track Sheet
     const today = cairoDay(0);
     const items = all('Opportunities').filter(o => dv(o.visitDate) && dv(o.visitDate) >= today && o.stage !== 'lost').map(o => ({ id: o.id, company: o.company, activity: o.activity, location: o.location, needs: o.needs, keyPerson: o.keyPerson, phone: String(o.phone || ''), email: o.email,
-      service: o.service, stage: o.stage, notes: o.notes, ownerName: o.ownerName, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), reportId: o.visitReportId || '' }))
+      service: o.service, stage: o.stage, notes: o.notes, ownerName: o.ownerName, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), reportId: o.visitReportId || '', mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || '') }))
       .sort((a, b) => (a.visitDate + a.visitTime < b.visitDate + b.visitTime ? -1 : 1));
     return { ok: true, items, today };
   }
   if (d.action === 'oppList') {      // everyone can read (Library > Track Sheet); only sales/admin can write
     const items = all('Opportunities').sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)).map(o => {
       const own = String(o.ownerPhone) === String(me.phone), adm = me.role === 'admin', locked = o.locked === 'yes';
-      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: dv(o.lastContact), notes: o.notes, source: o.source || 'manual', activity: o.activity, location: o.location, needs: o.needs, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitWhat: o.commitWhat, commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), reportId: o.visitReportId || '', locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
+      return { id: o.id, company: o.company, keyPerson: o.keyPerson, phone: o.phone, email: o.email, service: o.service, stage: o.stage, priority: o.priority, priMan: o.priorityManual === 'yes', lastContact: dv(o.lastContact), notes: o.notes, source: o.source || 'manual', activity: o.activity, location: o.location, needs: o.needs, visitDate: dv(o.visitDate), visitTime: tv(o.visitTime), commitWhat: o.commitWhat, commitDate: dv(o.commitDate), commitTime: tv(o.commitTime), reportId: o.visitReportId || '', mapUrl: o.mapUrl || '', mapLL: String(o.mapLL || ''), locked, ownerName: o.ownerName, createdAt: o.createdAt, updatedAt: o.updatedAt,
         canEdit: adm || (me.role === 'sales' && own), fullEdit: adm || (me.role === 'sales' && own && !locked), canDel: adm || (me.role === 'sales' && own && !locked) };
     });
     return { ok: true, items };
   }
   if (d.action === 'oppAdd') {
+    const mp = oppMap(d.mapUrl);
     if (!isSales(me)) return { ok: false, error: 'forbidden' };
     const company = oppTxt(d.company, 120); if (!company) return { ok: false, error: 'req' };
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : 'lead', man = OPP_PRI.includes(d.priority);
     const id = Utilities.getUuid();
     add('Opportunities', { id, company, keyPerson: oppTxt(d.keyPerson, 80), phone: oppPhone(d.phone), email: oppTxt(d.email, 80), service: oppTxt(d.service, 200), stage, priority: man ? d.priority : autoPri(stage), priorityManual: man ? 'yes' : '', lastContact: oppDay(d.lastContact), notes: oppTxt(d.notes, 600), source: 'manual', sourceRef: '', locked: '', ownerPhone: me.phone, ownerName: me.name, createdAt: now(), updatedAt: now(),
-      activity: oppTxt(d.activity, 200), location: oppTxt(d.location, 160), needs: oppTxt(d.needs, 1000), visitDate: oppDay(d.visitDate), visitTime: oppTime(d.visitTime), commitWhat: oppTxt(d.commitWhat, 120), commitDate: oppDay(d.commitDate), commitTime: oppTime(d.commitTime), visitReportId: '', reminded: '' });
+      activity: oppTxt(d.activity, 200), location: oppTxt(d.location, 160), needs: oppTxt(d.needs, 1000), visitDate: oppDay(d.visitDate), visitTime: oppTime(d.visitTime), commitWhat: oppTxt(d.commitWhat, 120), commitDate: oppDay(d.commitDate), commitTime: oppTime(d.commitTime), visitReportId: '', reminded: '', mapUrl: mp, mapLL: mp ? oppLL(d.mapLL) : '' });
     logEdit(me, 'opportunity', id, company, 'create');
     const o = find('Opportunities', 'id', id);
     oppProgress(me, o, 'created'); if (o.needs) oppProgress(me, o, 'details');
@@ -602,6 +609,7 @@ function route(d) {
     if (d.lastContact !== undefined) patch.lastContact = oppDay(d.lastContact);
     ['activity:200', 'location:160', 'needs:1000', 'commitWhat:120'].forEach(f => { const [k, n] = f.split(':'); if (d[k] !== undefined) patch[k] = oppTxt(d[k], n); });
     ['visitDate', 'commitDate'].forEach(k => { if (d[k] !== undefined) patch[k] = oppDay(d[k]); });
+    if (d.mapUrl !== undefined) { patch.mapUrl = oppMap(d.mapUrl); patch.mapLL = patch.mapUrl ? oppLL(d.mapLL) : ''; }
     ['visitTime', 'commitTime'].forEach(k => { if (d[k] !== undefined) patch[k] = oppTime(d[k]); });
     const stage = OPP_STAGES.includes(d.stage) ? d.stage : o.stage; patch.stage = stage;
     if (d.priority === 'auto') { patch.priority = autoPri(stage); patch.priorityManual = ''; }

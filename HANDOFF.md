@@ -201,3 +201,15 @@ Tested with a Node fake of Apps Script (25 checks, permissions included) plus a 
   - The notification body is `🎤 m:ss`.
 - **Player:** custom design (play/pause, seek bar, timer). It shows "Can't play" if the device can't decode the format.
 - **Calendar icons:** `assets/cal-google.png` and `assets/cal-apple.png` are used in the calendar popup and the visit "Add to calendar" button.
+
+## Phase 10.3 — Opportunity location from Google Maps
+- **Form:** under "Location / site" in the opportunity form (`maps.js` section: `mapField`) there are two options:
+  - **My current location**: uses GPS and saves a coordinates link.
+  - **Choose on Google Maps**: opens Google Maps (the app on phones), searching for the typed location or company. The user taps Share › Copy link, then pastes the link back (Paste button or the input field).
+    - Coordinates are read from the link when it has them (`!3d!4d`, `@lat,lng`, `q=`).
+    - The place name fills Location if it is empty.
+- **Preview:** a keyless `maps.google.com/maps?q=…&output=embed` iframe, plus "Open in Google Maps" and ×.
+- **Data:** the Opportunities sheet gets new columns `mapUrl, mapLL`.
+  - The server stores only real Google Maps links (`MAP_RE`), so nothing like `javascript:` can get in, and validates `lat,lng`.
+  - Short `maps.app.goo.gl` links are kept as they are. They are not resolved, because UrlFetchApp would need a new OAuth scope and the owner would have to re-authorize; the preview then falls back to the location text.
+- **Shown in:** a pin chip on the hub card; visit details and the project page (map plus a **Directions** button); the calendar feed (Map line in the description, `GEO`, `URL`).
