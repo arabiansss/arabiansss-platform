@@ -30,7 +30,9 @@ window.I18N = {
   newReq:'New account request',pending:'Your account is awaiting approval.',rej:'Your request was rejected.',bad:'Wrong phone or password.',
   req:'Please fill all fields.',noApi:'API URL is not configured (js/config.js).',net:'Network error.',exists:'This phone is already registered.',
   library:'Library',account:'My Account',messages:'Messaging Center',changePhoto:'Change photo',save:'Save',cancel:'Cancel',dragHint:'Drag to reposition, use the slider to zoom',saved:'Saved',oldPass:'Current password',newPass:'New password (leave empty to keep)',badOld:'Current password is incorrect.',profile:'Profile',uploading:'Uploading…',soonPage:'This section is coming in a later phase.',phoneId:'Phone (ID) — cannot be changed',menu:'Menu',
-  edit:'Edit',saveChanges:'Save changes',trEdit:'Edit technical report',ofEdit:'Edit commercial offer',ofResubmit:'Save & send for approval',ofEditReapprove:'Saving your changes sends this offer back to the admin for approval.',lastEdit:'Last edited',history:'Edit history',fieldsChanged:'field(s) changed',activity:'Activity log',activitySub:'Every create, edit, approval and delete',logEmpty:'No activity yet.',act_create:'Created',act_update:'Edited',act_delete:'Deleted',act_approve:'Approved',act_reject:'Rejected',act_output:'PDF created',ent_report:'Report',ent_offer:'Offer',ent_opportunity:'Opportunity',ent_library:'Library',ent_user:'Account',repEdited:'Your report was edited',superseded:'Replaced by a newer version',
+  stTitle:'Storage',stBySec:'By section',stByExt:'By format',stDiag:'Diagnose',stMore:'Show more',stMissing:'Missing from Drive',
+  selMode:'Select',selShare:'Share selected',selCopied:'Names and links copied',
+  edit:'Edit',saveChanges:'Save changes',trEdit:'Edit technical report',ofEdit:'Edit commercial offer',ofResubmit:'Save & send for approval',ofEditReapprove:'Saving your changes sends this offer back to the admin for approval.',lastEdit:'Last edited',history:'Edit history',fieldsChanged:'field(s) changed',activity:'Activity log',activitySub:'Every create, edit, approval and delete',logEmpty:'No activity yet.',act_create:'Created',act_update:'Edited',act_delete:'Deleted',act_approve:'Approved',act_reject:'Rejected',act_output:'PDF created',act_replace:'File replaced',repNote:'The new file takes the place of the current one. The link stays the same.',repDone:'The file was replaced.',editBig:'This file is too large to edit here (over 1 MB). Use Replace file.',repAgain:'It will need admin approval again.',repKind:'An image can only be replaced by an image, and a document by a document.',ent_report:'Report',ent_offer:'Offer',ent_opportunity:'Opportunity',ent_library:'Library',ent_user:'Account',repEdited:'Your report was edited',superseded:'Replaced by a newer version',
   outH:'Outputs',outCreate:'Create outputs (PDF)',outRecreate:'Re-create PDF',outOpen:'Open PDF',outHint:'Set each company\'s role and logo. The PDF is saved to Drive and to Library › Reports.',outNoLogo:'No logo',outRole:'Role',outLogo:'Logo',outPhoto:'Cover photo (optional)',outNoPhoto:'No photo',outCaption:'Photo caption',outPickPhoto:'Choose photo',outGen:'Generate PDF',outFail:'Could not create the PDF. Try again.',outDoneT:'PDF ready',outDoneB:'Saved to Drive and Library › Reports.',outRoleClient:'Prepared for',outRoleInsp:'Inspection company',outRoleRepair:'Repair organization',share:'Share',linkCopied:'Link copied',outReady:'Offer PDF ready',lib_reports:'Reports',
   ofSub:'Commercial offers',rqNew:'Request technical report',ofReports:'Reports',ofMine:'My offers',rqList:'Requests',ofHas:'Offer created',ofCreate:'Create offer',ofNoReports:'No technical reports yet. Ask the technical team for one.',ofBlank:'+ Offer without a report',ofEmpty:'No offers yet.',rqEmpty:'No requests yet.',rq_open:'Open',rq_done:'Report ready',rqCompany:'Company',rqWork:'Nature of work',rqNotes:'Notes',rqSentT:'Request sent',rqSentB:'The technical team has been notified.',rqOpen:'Requests from financial',rqBy:'By',rqStart:'Start report',ofNew:'New commercial offer',ofFrom:'Based on report',ofParties:'Parties',ofPrepFor:'Prepared for',ofAttn:'Department / attention',ofInspCo:'Inspection company',ofRepCo:'Repair organization (optional)',ofRepCoV:'Repair organization',ofDetailsH:'Offer details',ofTitle:'Offer title (asset / service)',ofSubtitle:'Subtitle',ofDocSt:'Document status',ofDocStDef:'For client commercial review',ofCur:'Currency',ofVat:'VAT',vat_excl:'excluding VAT',vat_incl:'including VAT',ofBasisH:'Commercial basis',ofSummary:'Executive summary',ofItemsA:'Inspection services',ofItemsB:'Repair services',ofDesc:'Description of services',ofBasis:'Basis',ofPrice:'Price',ofItem:'Item',ofDetails:'Details',ofSubManual:'Section lump sum (if items have no prices)',ofSubA:'Subtotal A — Inspection',ofSubB:'Subtotal B — Repair',ofGrand:'Grand total (A + B)',ofBankInsp:'Bank details — inspection company',ofBankRep:'Bank details — repair organization',bk_name:'Bank name',bk_branch:'Branch',bk_swift:'SWIFT code',bk_account:'Account number',bk_iban:'IBAN',ofTerms:'Commercial terms',ofValidity:'Offer validity',ofPayment:'Payment terms',ofMobil:'Mobilization lead time',ofExec:'Estimated execution period',ofClauses:'Scope basis & conditions',ofScope:'Included basis',ofAuth:'Repair authorization',ofProv:'Client provisions',ofExcl:'Exclusions / variations',ofDeliv:'Deliverables',ofSigns:'Authorized submission',ofSignInsp:'Inspection — name / title',ofSignRep:'Repair — name / title',ofSubmit:'Submit for approval',offNeed:'Prepared for, offer title and at least one item are required.',offPrice:'Enter prices (per item or section lump sum).',ofOkT:'Offer submitted',ofOkB:'The admin will review and approve it.',ofOkAdmT:'Offer saved',ofOkAdmB:'Approved automatically (admin).',of_pending:'Awaiting approval',of_approved:'Approved',of_rejected:'Rejected',offer:'Offer',newOffer:'New commercial offer',offerApproved:'Offer approved',offerRejected:'Offer rejected',newReqRep:'Technical report requested',reqDone:'Requested report is ready',
   hub:'My Hub',trNew:'New technical report',trSub:'Technical reports',trEmpty:'No reports yet.',trSearch:'Search client, ref, plant…',trClient:'Client',trPlant:'Plant / site',trRef:'Reference no.',trRev:'Rev',trDate:'Date',trStatus:'Status',stat_draft:'Draft',stat_review:'For review',stat_issued:'Issued',trObj:'Service objective',trEquip:'Equipment type',eq_piping:'Piping',eq_vessels:'Pressure vessels',eq_hx:'Heat exchangers',eq_psv:'PSVs',eq_other:'Other',trOther:'Specify equipment',trInputs:'Reported inputs',in_component:'Component',in_material:'Material',in_dim:'Diameter / thickness',in_ind:'Visible indication',in_hist:'Service history',trHyp:'Damage hypotheses',trWp:'Scope work packages',wp_title:'Work package',wp_desc:'Description',trOpt:'Optional services',trMeth:'Methodology',trMethNotes:'Methodology notes',trDisp:'Disposition',di_finding:'Finding / condition',di_action:'Disposition / action',trItp:'ITP points',itp_point:'Inspection point',itp_type:'Type',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'Photos',trAddPhoto:'Add photo',trPhotoDesc:'Photo description',trAddRow:'Add row',trSubmit:'Submit report',trNeed:'Client, equipment type and service objective are required.',photoBig:'A photo is too large.',newRep:'New technical report',trBy:'Prepared by',hi:'Hello',soon:'More modules are coming in the next phases.',logout:'Log out',loading:'Loading…',
@@ -38,7 +40,7 @@ window.I18N = {
   noMsgs:'Your inbox is empty.',noSent:'You have not sent any messages yet.',noPeople:'No approved people in this department yet.',pickPerson:'Please choose a recipient.',
   msgSent:'Message sent',msgSentTo:'Delivered to',newMsgFrom:'New message from',tooLong:'Message is too long (max 2000 characters).',notfound:'Recipient not found.',forbidden:'Not allowed.',auth:'Please log in again.',
   lib_companies:'Companies',lib_technical:'Technical data',lib_documents:'Documents',lib_hse:'HSE',libSub:'Company files, technical data, documents and safety records',
-  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',fileBig:'File is too large (max 10 MB).',needFile:'Please choose a file.',
+  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',emptyFile:'The file is empty.',expired:'Upload expired, please try again.',repFile:'Replace file',libSoon:'Coming soon.',imgHint:'Tap a page to see its images.',imgNone:'No removable images on this page.',imgTitle:'Images on page',imgDel:'Delete selected images',imgPick:'Choose an image first.',imgSure:'Tap again to confirm',imgRepeat:'Will be removed from pages:',pgAdd:'Add page',pgBlank:'Blank page',pgImg:'Image',pgPdf:'Pages from another PDF',pgWhere:'Position',pgFirst:'At the beginning',pgAfter:'After page',pgBadImg:'Could not read this image.',pdfPages:'PDF pages',pdfCount:'Pages',pdfBad:'Could not open this PDF.',pdfLocked:'This PDF is password protected.',gmail:'Your Google email',badGmail:'This email is not a valid Google account.',offNote:'The file opens in Google\'s editor and saves automatically. Press "Done editing" when you finish.',offOpen:'Allow editing',offGo:'Open editor',offDone:'Done editing',needFile:'Please choose a file.',
   tabApproved:'Approved',tabPending:'Pending',tabMine:'My submissions',search:'Search by name…',addedBy:'Added by',addedOn:'Added',approvedOn:'Approved',stPending:'Awaiting approval',stRejected:'Rejected',
   libEmpty:'Nothing here yet.',libSubT:'Submitted for approval',libSubB:'An admin will review it before it appears in the library.',libAddedT:'Added to the library',libAddedB:'Approved automatically (admin).',
   del:'Delete',confirmDel:'Delete this item permanently?',newLib:'New library submission',libApproved:'Library item approved',libRejected:'Library item rejected',open:'Open',items:'items',pendingN:'pending',
@@ -72,7 +74,9 @@ window.I18N = {
   newReq:'طلب إنشاء حساب جديد',pending:'حسابك في انتظار الموافقة.',rej:'تم رفض طلبك.',bad:'رقم التليفون أو كلمة المرور غير صحيحة.',
   req:'من فضلك املأ كل الحقول.',noApi:'رابط الـ API غير مضبوط (js/config.js).',net:'خطأ في الاتصال.',exists:'رقم التليفون مسجل بالفعل.',
   library:'المكتبة',account:'حسابي',messages:'مركز الرسائل',changePhoto:'تغيير الصورة',save:'حفظ',cancel:'إلغاء',dragHint:'اسحب لتحريك الصورة واستخدم المقياس للتكبير',saved:'تم الحفظ',oldPass:'كلمة المرور الحالية',newPass:'كلمة مرور جديدة (اتركها فارغة للإبقاء)',badOld:'كلمة المرور الحالية غير صحيحة.',profile:'البيانات الشخصية',uploading:'جارٍ الرفع…',soonPage:'هذا القسم سيتوفر في مرحلة قادمة.',phoneId:'رقم التليفون (المعرّف) — لا يمكن تغييره',menu:'القائمة',
-  edit:'تعديل',saveChanges:'حفظ التعديلات',trEdit:'تعديل التقرير الفني',ofEdit:'تعديل العرض التجاري',ofResubmit:'حفظ وإرسال للاعتماد',ofEditReapprove:'حفظ التعديلات هيرجّع العرض للأدمن عشان يعتمده تاني.',lastEdit:'آخر تعديل',history:'سجل التعديلات',fieldsChanged:'حقل اتغير',activity:'سجل النشاط',activitySub:'كل إضافة وتعديل واعتماد وحذف',logEmpty:'لا يوجد نشاط بعد.',act_create:'إضافة',act_update:'تعديل',act_delete:'حذف',act_approve:'اعتماد',act_reject:'رفض',act_output:'إنشاء PDF',ent_report:'تقرير',ent_offer:'عرض',ent_opportunity:'فرصة',ent_library:'المكتبة',ent_user:'حساب',repEdited:'تم تعديل تقريرك',superseded:'استُبدل بنسخة أحدث',
+  stTitle:'التخزين',stBySec:'حسب القسم',stByExt:'حسب الصيغة',stDiag:'فحص أكبر الملفات',stMore:'عرض المزيد',stMissing:'غير موجود على Drive',
+  selMode:'تحديد',selShare:'مشاركة المحدد',selCopied:'تم نسخ الأسماء والروابط',
+  edit:'تعديل',saveChanges:'حفظ التعديلات',trEdit:'تعديل التقرير الفني',ofEdit:'تعديل العرض التجاري',ofResubmit:'حفظ وإرسال للاعتماد',ofEditReapprove:'حفظ التعديلات هيرجّع العرض للأدمن عشان يعتمده تاني.',lastEdit:'آخر تعديل',history:'سجل التعديلات',fieldsChanged:'حقل اتغير',activity:'سجل النشاط',activitySub:'كل إضافة وتعديل واعتماد وحذف',logEmpty:'لا يوجد نشاط بعد.',act_create:'إضافة',act_update:'تعديل',act_delete:'حذف',act_approve:'اعتماد',act_reject:'رفض',act_output:'إنشاء PDF',act_replace:'استبدال ملف',repNote:'الملف الجديد هياخد مكان الحالي، والرابط زي ما هو.',repDone:'تم استبدال الملف.',editBig:'الملف أكبر من إنه يتعدل هنا (أكتر من 1 ميجا). استخدم استبدال الملف.',repAgain:'هيحتاج اعتماد الأدمن من جديد.',repKind:'الصورة تتبدل بصورة بس، والمستند بمستند.',ent_report:'تقرير',ent_offer:'عرض',ent_opportunity:'فرصة',ent_library:'المكتبة',ent_user:'حساب',repEdited:'تم تعديل تقريرك',superseded:'استُبدل بنسخة أحدث',
   outH:'المخرجات',outCreate:'إنشاء المخرجات (PDF)',outRecreate:'إعادة إنشاء الـ PDF',outOpen:'فتح الـ PDF',outHint:'حدد دور ولوجو كل شركة. الملف هيتحفظ في Drive وفي المكتبة › التقارير.',outNoLogo:'بدون لوجو',outRole:'الدور',outLogo:'لوجو',outPhoto:'صورة الغلاف (اختياري)',outNoPhoto:'بدون صورة',outCaption:'وصف الصورة',outPickPhoto:'اختر صورة',outGen:'إنشاء PDF',outFail:'تعذر إنشاء الملف. حاول مرة أخرى.',outDoneT:'الملف جاهز',outDoneB:'اتحفظ في Drive وفي المكتبة › التقارير.',outRoleClient:'مقدم إلى',outRoleInsp:'شركة الفحص',outRoleRepair:'جهة الإصلاح',share:'مشاركة',linkCopied:'تم نسخ الرابط',outReady:'ملف العرض جاهز',lib_reports:'التقارير',
   ofSub:'العروض التجارية',rqNew:'طلب تقرير فني',ofReports:'التقارير',ofMine:'عروضي',rqList:'الطلبات',ofHas:'تم عمل عرض',ofCreate:'إنشاء عرض',ofNoReports:'لا توجد تقارير فنية بعد. اطلب تقريرًا من الفريق الفني.',ofBlank:'+ عرض بدون تقرير',ofEmpty:'لا توجد عروض بعد.',rqEmpty:'لا توجد طلبات بعد.',rq_open:'مفتوح',rq_done:'التقرير جاهز',rqCompany:'الشركة',rqWork:'طبيعة العمل',rqNotes:'ملاحظات',rqSentT:'تم إرسال الطلب',rqSentB:'تم إخطار الفريق الفني.',rqOpen:'طلبات من القسم المالي',rqBy:'بواسطة',rqStart:'ابدأ التقرير',ofNew:'عرض تجاري جديد',ofFrom:'بناءً على تقرير',ofParties:'الأطراف',ofPrepFor:'مقدم إلى',ofAttn:'القسم / عناية',ofInspCo:'شركة الفحص',ofRepCo:'جهة الإصلاح (اختياري)',ofRepCoV:'جهة الإصلاح',ofDetailsH:'بيانات العرض',ofTitle:'عنوان العرض (المعدة / الخدمة)',ofSubtitle:'عنوان فرعي',ofDocSt:'حالة المستند',ofDocStDef:'للمراجعة التجارية من العميل',ofCur:'العملة',ofVat:'الضريبة',vat_excl:'غير شامل الضريبة',vat_incl:'شامل الضريبة',ofBasisH:'الأساس التجاري',ofSummary:'ملخص تنفيذي',ofItemsA:'خدمات الفحص',ofItemsB:'خدمات الإصلاح',ofDesc:'وصف الخدمات',ofBasis:'الأساس',ofPrice:'السعر',ofItem:'البند',ofDetails:'التفاصيل',ofSubManual:'مبلغ إجمالي للقسم (لو البنود بدون أسعار)',ofSubA:'إجمالي A — الفحص',ofSubB:'إجمالي B — الإصلاح',ofGrand:'الإجمالي الكلي (A + B)',ofBankInsp:'بيانات البنك — شركة الفحص',ofBankRep:'بيانات البنك — جهة الإصلاح',bk_name:'اسم البنك',bk_branch:'الفرع',bk_swift:'كود SWIFT',bk_account:'رقم الحساب',bk_iban:'IBAN',ofTerms:'الشروط التجارية',ofValidity:'صلاحية العرض',ofPayment:'شروط الدفع',ofMobil:'مدة التجهيز',ofExec:'مدة التنفيذ المتوقعة',ofClauses:'أساس النطاق والشروط',ofScope:'النطاق المشمول',ofAuth:'تصريح الإصلاح',ofProv:'التزامات العميل',ofExcl:'الاستثناءات / التعديلات',ofDeliv:'المخرجات',ofSigns:'التوقيعات المعتمدة',ofSignInsp:'الفحص — الاسم / الوظيفة',ofSignRep:'الإصلاح — الاسم / الوظيفة',ofSubmit:'إرسال للاعتماد',offNeed:'مطلوب: مقدم إلى، عنوان العرض، وبند واحد على الأقل.',offPrice:'اكتب الأسعار (لكل بند أو مبلغ إجمالي للقسم).',ofOkT:'تم إرسال العرض',ofOkB:'الأدمن هيراجعه ويعتمده.',ofOkAdmT:'تم حفظ العرض',ofOkAdmB:'تم اعتماده تلقائيًا (أدمن).',of_pending:'في انتظار الاعتماد',of_approved:'معتمد',of_rejected:'مرفوض',offer:'العرض',newOffer:'عرض تجاري جديد',offerApproved:'تم اعتماد العرض',offerRejected:'تم رفض العرض',newReqRep:'طلب تقرير فني',reqDone:'التقرير المطلوب جاهز',
   hub:'My Hub',trNew:'تقرير فني جديد',trSub:'التقارير الفنية',trEmpty:'لا توجد تقارير بعد.',trSearch:'ابحث بالعميل أو المرجع أو الموقع…',trClient:'العميل',trPlant:'المصنع / الموقع',trRef:'رقم المرجع',trRev:'المراجعة',trDate:'التاريخ',trStatus:'الحالة',stat_draft:'مسودة',stat_review:'للمراجعة',stat_issued:'صادر',trObj:'هدف الخدمة',trEquip:'نوع المعدة',eq_piping:'مواسير',eq_vessels:'أوعية ضغط',eq_hx:'مبادلات حرارية',eq_psv:'صمامات أمان',eq_other:'أخرى',trOther:'حدد المعدة',trInputs:'المدخلات المُبلَّغ عنها',in_component:'المكوّن',in_material:'الخامة',in_dim:'القطر / السُمك',in_ind:'العيب الظاهر',in_hist:'تاريخ الخدمة',trHyp:'فرضيات التلف',trWp:'حزم أعمال النطاق',wp_title:'حزمة العمل',wp_desc:'الوصف',trOpt:'خدمات اختيارية',trMeth:'المنهجية',trMethNotes:'ملاحظات المنهجية',trDisp:'التصرف (Disposition)',di_finding:'الملاحظة / الحالة',di_action:'التصرف / الإجراء',trItp:'نقاط خطة الفحص (ITP)',itp_point:'نقطة الفحص',itp_type:'النوع',itp_hold:'Hold',itp_witness:'Witness',itp_review:'Review',trPhotos:'الصور',trAddPhoto:'إضافة صورة',trPhotoDesc:'وصف الصورة',trAddRow:'إضافة صف',trSubmit:'إرسال التقرير',trNeed:'العميل ونوع المعدة وهدف الخدمة مطلوبين.',photoBig:'إحدى الصور كبيرة جداً.',newRep:'تقرير فني جديد',trBy:'أعدّه',hi:'أهلاً',soon:'باقي الأقسام هتتضاف في المراحل الجاية.',logout:'تسجيل الخروج',loading:'جارٍ التحميل…',
@@ -80,7 +84,7 @@ window.I18N = {
   noMsgs:'صندوق الوارد فارغ.',noSent:'لم ترسل أي رسائل بعد.',noPeople:'لا يوجد أشخاص معتمدون في هذا القسم حتى الآن.',pickPerson:'من فضلك اختر المستلم.',
   msgSent:'تم إرسال الرسالة',msgSentTo:'تم التسليم إلى',newMsgFrom:'رسالة جديدة من',tooLong:'الرسالة طويلة جدًا (الحد الأقصى 2000 حرف).',notfound:'المستلم غير موجود.',forbidden:'غير مسموح.',auth:'من فضلك سجّل الدخول مرة أخرى.',
   lib_companies:'الشركات',lib_technical:'البيانات الفنية',lib_documents:'المستندات',lib_hse:'السلامة والصحة المهنية (HSE)',libSub:'ملفات الشركات والبيانات الفنية والمستندات وسجلات السلامة',
-  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',fileBig:'حجم الملف كبير جدًا (الحد الأقصى 10 ميجا).',needFile:'من فضلك اختر ملفًا.',
+  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',emptyFile:'الملف فاضي.',expired:'الرفع انتهت صلاحيته، حاول تاني.',repFile:'استبدال الملف',libSoon:'الخاصية دي لسه جاية.',imgHint:'اضغط على صفحة عشان تشوف صورها.',imgNone:'مفيش صور تتمسح في الصفحة دي.',imgTitle:'صور صفحة',imgDel:'مسح الصور المحددة',imgPick:'اختر صورة الأول.',imgSure:'اضغط تاني للتأكيد',imgRepeat:'هتتشال من عدد صفحات:',pgAdd:'إضافة صفحة',pgBlank:'صفحة فاضية',pgImg:'صورة',pgPdf:'صفحات من PDF تاني',pgWhere:'مكانها',pgFirst:'في الأول',pgAfter:'بعد صفحة',pgBadImg:'الصورة دي ما اتقرتش.',pdfPages:'صفحات الـ PDF',pdfCount:'عدد الصفحات',pdfBad:'ملف الـ PDF ده ما اتفتحش.',pdfLocked:'ملف الـ PDF ده محمي بكلمة سر.',gmail:'إيميل Google بتاعك',badGmail:'الإيميل ده مش حساب Google صالح.',offNote:'الملف هيفتح في محرر Google والحفظ تلقائي. لما تخلص اضغط "خلصت التعديل".',offOpen:'اسمح بالتعديل',offGo:'افتح المحرر',offDone:'خلصت التعديل',needFile:'من فضلك اختر ملفًا.',
   tabApproved:'المعتمدة',tabPending:'قيد المراجعة',tabMine:'مساهماتي',search:'ابحث بالاسم…',addedBy:'أضافه',addedOn:'تاريخ الإضافة',approvedOn:'تاريخ الاعتماد',stPending:'في انتظار الموافقة',stRejected:'مرفوض',
   libEmpty:'لا يوجد شيء هنا حتى الآن.',libSubT:'تم إرسال الطلب للمراجعة',libSubB:'سيراجعه الأدمن قبل ظهوره في المكتبة.',libAddedT:'تمت الإضافة للمكتبة',libAddedB:'تم الاعتماد تلقائيًا (أدمن).',
   del:'حذف',confirmDel:'حذف هذا العنصر نهائيًا؟',newLib:'طلب إضافة جديد للمكتبة',libApproved:'تم اعتماد عنصر المكتبة',libRejected:'تم رفض عنصر المكتبة',open:'فتح',items:'عنصر',pendingN:'قيد المراجعة',
@@ -390,8 +394,9 @@ async function composeMsg(pre, preProj) {
 /* ================= library.js ================= */
 // Phase 4: Library  (#/library = sections, #/library/<type> = list). Add data -> pending -> admin approves.
 const LIB_TYPES = ['companies', 'technical', 'documents', 'hse', 'reports'];   // reports = PDF outputs of approved offers (phase 8); Track Sheet is a separate read-only view
-const LIB = { items: [], loaded: false, tab: 'approved', q: '' };
-const MAX_FILE = 10 * 1024 * 1024;
+const LIB = { items: [], loaded: false, tab: 'approved', q: '', stats: null, diag: false, top: 20, sel: null };   // sel: ids ticked for sharing (null = not selecting)
+const CHUNK = 5 * 1024 * 1024;   // must be a multiple of 256 KB (Drive resumable upload)
+const LIB_EDITABLE = ['TXT', 'CSV', 'DOC', 'DOCX', 'XLS', 'XLSX', 'PPT', 'PPTX', 'PDF'];
 const LI = {
   companies: '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M8 10h1M12 10h1M16 10h1"/>',
   technical: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
@@ -403,6 +408,8 @@ const LI = {
   file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>',
   clip: '<path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"/>'
 };
@@ -411,17 +418,53 @@ const fmtD = s => s ? new Date(s).toLocaleDateString(lang === 'ar' ? 'ar-EG' : '
 const fmtSize = n => !n ? '' : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
 const libType = () => { const p = location.hash.split('/')[2]; return LIB_TYPES.includes(p) || p === 'track' ? p : ''; };
 
+// ---------- storage summary + Diagnose (admin, library home) ----------
+function libStatsHtml(items, open, top) {
+  const sum = a => a.reduce((n, x) => n + x.size, 0), size = n => fmtSize(n) || '0 KB';
+  const group = (key, label) => [...new Set(items.map(x => x[key]))].map(k => { const a = items.filter(x => x[key] === k); return { k, n: a.length, s: sum(a) }; })
+    .sort((a, b) => b.s - a.s).map(g => `<div class="lsline"><span>${esc(label(g.k))}</span><small>${g.n} ${t('items')}</small><b dir="ltr">${size(g.s)}</b></div>`).join('');
+  const miss = items.filter(x => x.missing).length;
+  const rows = !open ? '' : items.slice().sort((a, b) => b.size - a.size).slice(0, top).map(x => {
+    const f = LIB.items.find(i => i.id === x.id); if (!f) return '';
+    const meta = `<bdi>${size(x.size)}</bdi> · ${t('lib_' + x.type)} · ${t('addedBy')}: ${esc(f.addedByName)} · ${fmtD(f.addedAt)}`;
+    return `<div class="lrow"><a class="lfile" href="${esc(f.url)}" target="_blank" rel="noopener"><span class="lthumb">${lico('file')}</span>
+      <span class="lmain"><b>${esc(f.name)}</b><small>${meta}</small>${x.missing ? `<span class="chip bad">${t('stMissing')}</span>` : ''}</span><span class="lext" data-ext="${esc(x.ext)}">${esc(x.ext)}</span></a>
+      <div class="lact"><button class="icon-btn lx" data-sdel="${esc(x.id)}" aria-label="${t('del')}">${lico('trash')}</button></div></div>`;
+  }).join('');
+  return `<div class="card lstats"><h3>${t('stTitle')}</h3><p class="lstotal"><b dir="ltr">${size(sum(items))}</b> · ${items.length} ${t('items')}</p>
+    ${miss ? `<p class="hint">${t('stMissing')}: ${miss}</p>` : ''}
+    <h4>${t('stBySec')}</h4>${group('type', k => t('lib_' + k))}<h4>${t('stByExt')}</h4>${group('ext', k => k)}
+    <button class="btn sm" id="lDiag" aria-expanded="${open}">${t('stDiag')}</button></div>
+    ${open ? `<div class="card mlist">${rows || `<div class="empty">${t('libEmpty')}</div>`}${items.length > top ? `<button class="btn sm" id="lMore">${t('stMore')}</button>` : ''}</div>` : ''}`;
+}
+function libStatsPaint() {
+  const box = $('#lStats'); if (!box || !LIB.stats) return;
+  box.innerHTML = libStatsHtml(LIB.stats, LIB.diag, LIB.top);
+  $('#lDiag').onclick = () => { LIB.diag = !LIB.diag; LIB.top = 20; libStatsPaint(); };
+  if ($('#lMore')) $('#lMore').onclick = () => { LIB.top += 20; libStatsPaint(); };
+  box.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => libConfirmDel(b.dataset.sdel));
+}
+async function libStatsLoad() {
+  if (!$('#lStats')) return;
+  const r = await api('libStats');
+  const box = $('#lStats'); if (!box) return;   // user left the page meanwhile
+  if (!r.ok) { box.innerHTML = `<div class="empty">${esc(t(r.error))}</div>`; return; }
+  LIB.stats = r.items; libStatsPaint();
+}
+
 const libraryOpen = () => location.hash.startsWith('#/library') && !!$('#lAdd');
 function libraryPage() {
   const ty = libType();
   if (ty === 'track') return salesPage(true);
   if (!ty) return `<div class="lib"><div class="mhead"><div><h1>${t('library')}</h1><p class="sub" style="margin:2px 0 0">${t('libSub')}</p></div>
       <button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
-    <div class="lgrid" id="lGrid">${[...LIB_TYPES, 'track'].map(k => `<a class="lcard" href="#/library/${k}"><span class="lic">${lico(k)}</span><b>${t('lib_' + k)}</b><small id="lc_${k}">&nbsp;</small></a>`).join('')}</div></div>`;
+    <div class="lgrid" id="lGrid">${[...LIB_TYPES, 'track'].map(k => `<a class="lcard" href="#/library/${k}"><span class="lic">${lico(k)}</span><b>${t('lib_' + k)}</b><small id="lc_${k}">&nbsp;</small></a>`).join('')}</div>
+    ${S.user.role === 'admin' ? `<div id="lStats"><div class="empty">${t('loading')}</div></div>` : ''}</div>`;
   const adm = S.user.role === 'admin';
   return `<div class="lib"><div class="mhead"><h1>${t('lib_' + ty)}</h1><button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
     <div class="tabs" id="lTabs"><button data-tab="approved">${t('tabApproved')}</button><button data-tab="pending">${t(adm ? 'tabPending' : 'tabMine')}<b class="cnt" id="lCnt" hidden></b></button></div>
     <input id="lQ" class="lsearch" type="search" placeholder="${t('search')}" value="${esc(LIB.q)}">
+    <div id="lSelBar"></div>
     <div class="card mlist" id="lList"><div class="empty">${t('loading')}</div></div></div>`;
 }
 
@@ -430,8 +473,8 @@ function libraryBind() {
   if (ty === 'track') return salesBind();
   $('#lAdd').onclick = () => libAddPop(ty);
   if (ty) {
-    LIB.tab = 'approved';
-    document.querySelectorAll('#lTabs button').forEach(b => b.onclick = () => { LIB.tab = b.dataset.tab; libPaint(); });
+    LIB.tab = 'approved'; LIB.sel = null;
+    document.querySelectorAll('#lTabs button').forEach(b => b.onclick = () => { LIB.tab = b.dataset.tab; LIB.sel = null; libPaint(); });
     $('#lQ').oninput = e => { LIB.q = e.target.value; libPaint(); };
   }
   libLoad();
@@ -442,6 +485,7 @@ async function libLoad() {
   if (!$('#lAdd')) return;                       // user left the page meanwhile
   if (!r.ok) { if (r.error === 'auth') return logout(); const l = $('#lList') || $('#lGrid'); if (l) l.innerHTML = `<div class="empty">${esc(t(r.error))}</div>`; return; }
   LIB.items = r.items; LIB.loaded = true; libPaint();
+  libStatsLoad();   // only does something on the library home, for the admin
 }
 
 function libPaint() {
@@ -461,15 +505,43 @@ function libPaint() {
   const pend = other.filter(x => x.status === 'pending').length, c = $('#lCnt'); c.hidden = !pend; c.textContent = pend;
   document.querySelectorAll('#lTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === LIB.tab));
   const q = LIB.q.trim().toLowerCase(), list = (LIB.tab === 'approved' ? approved : other).filter(x => !q || x.name.toLowerCase().includes(q));
+  if (LIB.sel) LIB.sel = new Set(approved.filter(x => LIB.sel.has(x.id)).map(x => x.id));   // drop files no longer approved
   $('#lList').innerHTML = list.length ? list.map(libRow).join('') : `<div class="empty">${t('libEmpty')}</div>`;
+  libSelBar(approved);
+  $('#lList').querySelectorAll('[data-pick]').forEach(c => c.onchange = () => { LIB.sel[c.checked ? 'add' : 'delete'](c.dataset.pick); libSelBar(approved); });
   $('#lList').querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
     b.parentNode.querySelectorAll('button').forEach(x => x.disabled = true); const done = busyRow(b.parentNode);
     const r = await api('libDecide', { id: b.dataset.id, approve: b.dataset.dec === '1' });
     if (!r.ok) { done(); return modal(WARN, t('library'), t(r.error) || r.error); }
     libLoad();
   });
+  $('#lList').querySelectorAll('[data-rep]').forEach(b => b.onclick = () => libRepPop(b.dataset.rep));
+  $('#lList').querySelectorAll('[data-edf]').forEach(b => b.onclick = () => {
+    const x = LIB.items.find(i => i.id === b.dataset.edf);
+    if (!x) return;
+    if (x.ext === 'TXT' || x.ext === 'CSV') libEditPop(x.id); else if (x.ext !== 'PDF') libOfficePop(x.id); else libPdfPop(x.id);   // PDF add page / delete image: steps 10-11
+  });
   $('#lList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => libConfirmDel(b.dataset.del));
   $('#lList').querySelectorAll('[data-share]').forEach(b => b.onclick = () => { const x = LIB.items.find(i => i.id === b.dataset.share); if (x) shareLink(x.name, x.url); });
+}
+
+// share several approved files in one message (names + links)
+function libSelBar(approved) {
+  const bar = $('#lSelBar'); if (!bar) return;
+  if (LIB.tab !== 'approved' || !approved.length) return (bar.innerHTML = '');
+  const n = LIB.sel ? LIB.sel.size : 0;
+  bar.innerHTML = LIB.sel
+    ? `<button class="btn sm" id="lShareSel" ${n ? '' : 'disabled'}>${t('selShare')} (${n})</button><button class="btn sm ghost" id="lSelOff">${t('cancel')}</button>`
+    : `<button class="btn sm ghost" id="lSelOn">${t('selMode')}</button>`;
+  if ($('#lSelOn')) $('#lSelOn').onclick = () => { LIB.sel = new Set(); libPaint(); };
+  if ($('#lSelOff')) $('#lSelOff').onclick = () => { LIB.sel = null; libPaint(); };
+  if ($('#lShareSel')) $('#lShareSel').onclick = () => libShareMany(approved.filter(x => LIB.sel.has(x.id)));
+}
+async function libShareMany(list) {
+  if (!list.length) return;
+  const text = list.map(x => x.name + '\n' + x.url).join('\n\n');
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); modal(CHECK, t('selCopied'), text); } catch (e) { modal(CHECK, t('share'), text); }
 }
 
 function libRow(x) {
@@ -477,19 +549,26 @@ function libRow(x) {
   const thumb = img ? `<img src="${esc(x.url)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : lico('file');
   const st = x.status === 'pending' ? `<span class="chip wait">${t('stPending')}</span>` : x.status === 'rejected' ? `<span class="chip bad">${t('stRejected')}</span>` : '';
   const meta = `${t('addedBy')}: ${esc(x.addedByName)} · ${t('addedOn')}: ${fmtD(x.addedAt)}${x.status === 'approved' ? ` · ${t('approvedOn')}: ${fmtD(x.approvedAt)}` : ''}${x.size ? ` · ${fmtSize(x.size)}` : ''}`;
-  const canDel = adm || (x.mine && x.status !== 'approved');
+  const canDel = adm || x.mine;   // owner or admin, at any status
   const act = (adm && x.status === 'pending' ? `<button class="btn sm" data-dec="1" data-id="${esc(x.id)}">${t('approve')}</button><button class="btn sm no" data-dec="0" data-id="${esc(x.id)}">${t('reject')}</button>` : '')
     + (x.status === 'approved' ? `<button class="icon-btn lx" data-share="${esc(x.id)}" aria-label="${t('share')}">${lico('share')}</button>` : '')
+    + (canDel ? `<button class="icon-btn ln" data-rep="${esc(x.id)}" aria-label="${t('repFile')}" title="${t('repFile')}">${lico('swap')}</button>` : '')
+    + (canDel && LIB_EDITABLE.includes(x.ext) ? `<button class="icon-btn ln" data-edf="${esc(x.id)}" aria-label="${t('edit')}" title="${t('edit')}">${lico('pen')}</button>` : '')
     + (canDel ? `<button class="icon-btn lx" data-del="${esc(x.id)}" aria-label="${t('del')}">${lico('trash')}</button>` : '');
-  return `<div class="lrow"><a class="lfile" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="lthumb">${thumb}</span>
-    <span class="lmain"><b>${esc(x.name)}</b><small>${meta}</small>${st}</span></a>${act ? `<div class="lact">${act}</div>` : ''}</div>`;
+  const body = `<span class="lthumb">${thumb}</span>
+    <span class="lmain"><b>${esc(x.name)}</b><small>${meta}</small>${st}</span><span class="lext" data-ext="${esc(x.ext || 'FILE')}">${esc(x.ext || 'FILE')}</span>`;
+  if (LIB.sel && x.status === 'approved') return `<div class="lrow"><label class="lfile lpick"><input type="checkbox" data-pick="${esc(x.id)}" ${LIB.sel.has(x.id) ? 'checked' : ''}>${body}</label></div>`;
+  return `<div class="lrow"><a class="lfile" href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>${act ? `<div class="lact">${act}</div>` : ''}</div>`;
 }
 
 function libConfirmDel(id) {
+  const x = LIB.items.find(i => i.id === id); if (!x) return;
+  const ext = esc(x.ext || 'FILE');
   $('#modalHost').innerHTML = `<div class="pop"><div class="ic">${WARN}</div><h3>${t('del')}</h3><p style="color:var(--mut);margin:8px 0 0">${t('confirmDel')}</p>
+    <p style="margin:12px 0 0;overflow-wrap:anywhere"><b dir="auto">${esc(x.name)}</b></p><p style="margin:8px 0 0"><span class="lext" data-ext="${ext}">${ext}</span></p>
     <div class="row2"><button class="btn ghost" id="dC">${t('cancel')}</button><button class="btn no" id="dY">${t('del')}</button></div></div>`;
   openOverlay(closeAll); $('#dC').onclick = closeAll;
-  $('#dY').onclick = async () => { $('#dY').disabled = true; const r = await api('libDelete', { id }); closeAll(); if (!r.ok) return modal(WARN, t('library'), t(r.error) || r.error); libLoad(); };
+  $('#dY').onclick = async () => { $('#dY').disabled = $('#dC').disabled = true; const r = await api('libDelete', { id }); closeAll(); if (!r.ok) return modal(WARN, t('library'), t(r.error) || r.error); libLoad(); };
 }
 
 // ---------- read file (images are shrunk client-side to keep uploads light) ----------
@@ -504,6 +583,355 @@ function shrinkImage(f) {
     };
     im.src = URL.createObjectURL(f);
   });
+}
+
+async function prepFile(file) {
+  let blob = file, fileName = file.name, mime = file.type || 'application/octet-stream';
+  if (/^image\/(jpeg|png|webp|bmp)$/.test(mime)) { const s = await shrinkImage(file); if (s) { blob = await (await fetch('data:image/jpeg;base64,' + s)).blob(); mime = 'image/jpeg'; fileName = fileName.replace(/\.[^.]+$/, '') + '.jpg'; } }
+  return { blob, fileName, mime };
+}
+
+// ---------- chunked upload: returns { ok, uploadId } ----------
+async function uploadBig(blob, fileName, mime, onPct, alive, replaceId) {
+  const st = await api('uploadStart', { fileName, mime, size: blob.size, replaceId });
+  if (!st.ok) return st;
+  const uploadId = st.uploadId; let offset = 0, fails = 0, ask = false;
+  while (alive()) {
+    let r;
+    if (ask) r = await api('uploadChunk', { uploadId });
+    else r = await api('uploadChunk', { uploadId, offset, data: await toB64(blob.slice(offset, offset + CHUNK)) });
+    if (r.ok) {
+      if (r.done) { onPct(100); return { ok: true, uploadId }; }
+      if (r.next > offset) fails = 0;
+      offset = r.next; ask = false; onPct(Math.floor(offset / blob.size * 100));
+    } else {
+      if (['auth', 'expired', 'forbidden', 'notfound'].includes(r.error) || ++fails > 5) return r;
+      await new Promise(ok => setTimeout(ok, 2000 * fails)); ask = true;
+    }
+  }
+  return { ok: false, error: 'cancelled' };
+}
+
+// ---------- Replace file popup ----------
+function libRepPop(id) {
+  const x = LIB.items.find(i => i.id === id); if (!x) return;
+  let file = null;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('repFile')}</h3>
+    <p style="margin:8px 0 0;overflow-wrap:anywhere"><b dir="auto">${esc(x.name)}</b></p>
+    <p style="color:var(--mut);margin:8px 0 0">${t('repNote')}${S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : ''}</p>
+    <label>${t('chooseFile')}</label>
+    <button type="button" class="filebtn" id="rF">${lico('clip')}<span id="rFn">${t('noFile')}</span></button>
+    <div class="err" id="rEr"></div>
+    <div class="row2"><button class="btn ghost" id="rC">${t('cancel')}</button><button class="btn" id="rS">${t('repFile')}</button></div></div>`;
+  openOverlay(closeAll); $('#rC').onclick = closeAll;
+  $('#rF').onclick = () => {
+    const f = document.createElement('input'); f.type = 'file';
+    f.onchange = () => {
+      const y = f.files[0]; if (!y) return;
+      if (!y.size) { $('#rEr').textContent = t('emptyFile'); return; }
+      file = y; $('#rEr').textContent = ''; $('#rFn').textContent = y.name + ' · ' + fmtSize(y.size);
+    };
+    f.click();
+  };
+  $('#rS').onclick = async () => {
+    if (!file) return ($('#rEr').textContent = t('needFile'));
+    const btn = $('#rS'); btn.disabled = $('#rF').disabled = true; btn.textContent = t('uploading'); $('#rEr').textContent = '';
+    const { blob, fileName, mime } = await prepFile(file);
+    const r = await uploadBig(blob, fileName, mime, p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected, id);
+    if (!btn.isConnected) return;
+    if (!r.ok) { btn.disabled = $('#rF').disabled = false; btn.textContent = t('repFile'); return ($('#rEr').textContent = t(r.error) || r.error); }
+    closeAll(); modal(CHECK, t('repFile'), t('repDone') + (S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : ''));
+    if ($('#lAdd')) libLoad();
+  };
+}
+
+// ---------- Text editor (TXT / CSV), saved as UTF-8 over the same Drive file ----------
+function decodeText(b64) {
+  const b = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const bom = b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF;
+  const enc = b[0] === 0xFF && b[1] === 0xFE ? 'utf-16le' : b[0] === 0xFE && b[1] === 0xFF ? 'utf-16be' : 'utf-8';
+  let text;
+  try { text = new TextDecoder(enc, { fatal: true }).decode(b); }
+  catch (e) { text = new TextDecoder('windows-1256').decode(b); }   // older Arabic Windows files
+  return { text, bom: bom || enc !== 'utf-8', crlf: text.includes('\r\n') };
+}
+
+async function libEditPop(id) {
+  const x = LIB.items.find(i => i.id === id); if (!x) return;
+  const again = S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : '';
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('edit')}</h3>
+    <p style="margin:8px 0;overflow-wrap:anywhere"><b dir="auto">${esc(x.name)}</b>${again ? `<br><span style="color:var(--mut)">${again}</span>` : ''}</p>
+    <textarea id="eT" dir="auto" spellcheck="false" style="width:100%;height:45vh;box-sizing:border-box" disabled>${t('loading')}</textarea>
+    <div class="err" id="eEr"></div>
+    <div class="row2"><button class="btn ghost" id="eC">${t('cancel')}</button><button class="btn" id="eS" disabled>${t('save')}</button></div></div>`;
+  openOverlay(() => {}); $('#eC').onclick = closeAll;   // a tap outside must not throw the edits away
+  const area = $('#eT'), btn = $('#eS');
+  const r = await api('libReadFile', { id });
+  if (!area.isConnected) return;
+  if (!r.ok) { area.value = ''; return ($('#eEr').textContent = t(r.error) || r.error); }
+  const src = decodeText(r.data);
+  area.value = src.text; area.disabled = btn.disabled = false;
+  const first = area.value;
+  btn.onclick = async () => {
+    if (area.value === first) return closeAll();
+    if (!area.value) return ($('#eEr').textContent = t('emptyFile'));
+    btn.disabled = area.disabled = true; btn.textContent = t('uploading'); $('#eEr').textContent = '';
+    const text = src.crlf ? area.value.replace(/\n/g, '\r\n') : area.value;
+    const bom = src.bom || (x.ext === 'CSV' && /[^\x00-\x7F]/.test(text));   // Excel needs the BOM to show Arabic
+    const mime = r.mime || 'text/plain';
+    const up = await uploadBig(new Blob([(bom ? '\uFEFF' : '') + text], { type: mime }), r.fileName, mime, p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected, id);
+    if (!btn.isConnected) return;
+    if (!up.ok) { btn.disabled = area.disabled = false; btn.textContent = t('save'); return ($('#eEr').textContent = t(up.error) || up.error); }
+    closeAll(); modal(CHECK, t('edit'), t('saved') + again);
+    if ($('#lAdd')) libLoad();
+  };
+}
+
+// ---------- Office files: edit in Google Docs / Sheets / Slides ----------
+async function libOfficePop(id) {
+  const x = LIB.items.find(i => i.id === id); if (!x) return;
+  const again = S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : '';
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('edit')}</h3>
+    <p style="margin:8px 0;overflow-wrap:anywhere"><b dir="auto">${esc(x.name)}</b></p>
+    <p style="color:var(--mut);margin:8px 0">${t('offNote')}${again}</p>
+    <label for="oM">${t('gmail')}</label><input id="oM" type="email" dir="ltr" autocomplete="email" maxlength="100">
+    <div class="err" id="oEr"></div><div id="oL"></div>
+    <div class="row2"><button class="btn ghost" id="oC">${t('cancel')}</button><button class="btn" id="oS">${t('offOpen')}</button></div></div>`;
+  openOverlay(() => {}); $('#oC').onclick = () => { closeAll(); if ($('#lAdd')) libLoad(); };
+  const inp = $('#oM'), btn = $('#oS');
+  api('libGmail').then(r => { if (r.ok && inp.isConnected && !inp.value) inp.value = r.email; });
+  btn.onclick = async () => {
+    btn.disabled = inp.disabled = true; $('#oEr').textContent = '';
+    const r = await api('libOffice', { id, email: inp.value });
+    if (!btn.isConnected) return;
+    if (!r.ok) { btn.disabled = inp.disabled = false; return ($('#oEr').textContent = t(r.error) || r.error); }
+    // a real link: mobile browsers block window.open after waiting for the server
+    $('#oL').innerHTML = `<a class="btn" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="${esc(r.url)}" target="_blank" rel="noopener">${t('offGo')}</a>`;
+    btn.textContent = t('offDone'); btn.disabled = false;
+    btn.onclick = async () => {
+      btn.disabled = true;
+      const f = await api('libOfficeDone', { id });
+      if (!btn.isConnected) return;
+      if (!f.ok) { btn.disabled = false; return ($('#oEr').textContent = t(f.error) || f.error); }
+      closeAll(); modal(CHECK, t('edit'), t('saved') + again);
+      if ($('#lAdd')) libLoad();
+    };
+  };
+}
+
+// ---------- PDF page viewer (pdf.js from vendor/, loaded on demand) ----------
+let PDFJS = null;
+function pdfJs() {
+  if (!PDFJS) PDFJS = import('./vendor/pdfjs/pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.mjs'; return m; })
+    .catch(e => { PDFJS = null; throw e; });
+  return PDFJS;
+}
+async function libPdfBytes(id, onPct, alive) {
+  let out = null, offset = 0, fails = 0;
+  while (alive()) {
+    const r = await api('libReadChunk', { id, offset });
+    if (!r.ok) {
+      if (['auth', 'forbidden', 'notfound'].includes(r.error) || ++fails > 3) return r;
+      await new Promise(ok => setTimeout(ok, 2000 * fails)); continue;
+    }
+    const part = Uint8Array.from(atob(r.data), c => c.charCodeAt(0));
+    if (!part.length) return { ok: false, error: 'pdfBad' };
+    if (!out) out = new Uint8Array(r.size);
+    out.set(part, offset); offset += part.length; fails = 0; onPct(Math.floor(offset / out.length * 100));
+    if (offset >= out.length) return { ok: true, bytes: out, fileName: r.fileName };
+  }
+  return { ok: false, error: 'cancelled' };
+}
+async function libPdfPop(id) {
+  const x = LIB.items.find(i => i.id === id); if (!x) return;
+  $('#modalHost').innerHTML = `<div class="pop wide"><h3>${t('pdfPages')}</h3>
+    <p style="margin:8px 0;overflow-wrap:anywhere"><b dir="auto">${esc(x.name)}</b></p>
+    <p id="pS" style="color:var(--mut);margin:8px 0">${t('loading')}</p>
+    <div id="pG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;direction:ltr"></div>
+    <div id="pI" hidden style="margin-top:14px"></div>
+    <div id="pA" hidden style="margin-top:14px">
+      <label for="pK">${t('pgAdd')}</label><select id="pK" style="width:100%"><option value="blank">${t('pgBlank')}</option><option value="img">${t('pgImg')}</option><option value="pdf">${t('pgPdf')}</option></select>
+      <button type="button" class="filebtn" id="pF" hidden>${lico('clip')}<span id="pFn">${t('noFile')}</span></button>
+      <label for="pP">${t('pgWhere')}</label><select id="pP" style="width:100%"></select>
+      <div class="err" id="pEr"></div><button class="btn" id="pSv" style="width:100%">${t('pgAdd')}</button></div>
+    <div class="row2"><button class="btn ghost" id="pC">${t('cancel')}</button></div></div>`;
+  let task = null, watch = null;
+  const close = () => { if (watch) watch.disconnect(); if (task) task.destroy(); closeAll(); };
+  openOverlay(close); $('#pC').onclick = close;
+  const grid = $('#pG'), status = $('#pS'), alive = () => grid.isConnected;
+  try {
+    const got = await libPdfBytes(id, p => status.textContent = t('loading') + ' ' + p + '%', alive);
+    if (!alive()) return;
+    if (!got.ok) return (status.textContent = t(got.error) || got.error);
+    const lib = await pdfJs(); if (!alive()) return;
+    task = lib.getDocument({ data: got.bytes.slice(), wasmUrl: 'vendor/pdfjs/wasm/' });   // pdf.js takes ownership of its copy
+    const doc = await task.promise; if (!alive()) return task.destroy();
+    status.textContent = t('pdfCount') + ': ' + doc.numPages;
+    pdfAddBind(x, got, doc.numPages);
+    pdfImgBind(x, got, grid);
+    // one page at a time, and only when its box scrolls into view (large files on phones)
+    let queue = Promise.resolve();
+    const draw = async (box, n) => {
+      if (!alive()) return;
+      const page = await doc.getPage(n), base = page.getViewport({ scale: 1 });
+      const view = page.getViewport({ scale: 220 / base.width }), c = document.createElement('canvas');
+      c.width = Math.round(view.width); c.height = Math.round(view.height); c.style.cssText = 'width:100%;display:block';
+      await page.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: view }).promise;
+      box.replaceChildren(c);
+    };
+    watch = new IntersectionObserver(list => list.forEach(e => {
+      if (!e.isIntersecting) return;
+      watch.unobserve(e.target);
+      queue = queue.then(() => draw(e.target.firstChild, +e.target.dataset.n)).catch(() => {});
+    }), { rootMargin: '200px' });
+    for (let n = 1; n <= doc.numPages; n++) {
+      const cell = document.createElement('div'); cell.dataset.n = n; cell.style.textAlign = 'center';
+      cell.innerHTML = `<div style="min-height:150px;background:#fff;border:1px solid var(--bd);border-radius:8px;overflow:hidden"></div><small>${n}</small>`;
+      grid.appendChild(cell); watch.observe(cell);
+    }
+  } catch (e) {
+    if (alive()) status.textContent = t(e && e.name === 'PasswordException' ? 'pdfLocked' : 'pdfBad');
+  }
+}
+
+// ---------- PDF: add a blank page, an image, or the pages of another PDF (pdf-lib) ----------
+let PDFLIB = null;
+function pdfEditLib() {
+  if (!PDFLIB) PDFLIB = loadScript('vendor/pdf-lib.min.js').then(() => window.PDFLib).catch(e => { PDFLIB = null; throw e; });
+  return PDFLIB;
+}
+function pdfAddBind(x, got, count) {
+  const kind = $('#pK'), pick = $('#pF'), pos = $('#pP'), btn = $('#pSv'); let file = null;
+  pos.innerHTML = `<option value="0">${t('pgFirst')}</option>` + Array.from({ length: count }, (_, i) => `<option value="${i + 1}">${t('pgAfter')} ${i + 1}</option>`).join('');
+  pos.value = count; $('#pA').hidden = false;
+  kind.onchange = () => { file = null; $('#pFn').textContent = t('noFile'); $('#pEr').textContent = ''; pick.hidden = kind.value === 'blank'; };
+  pick.onclick = () => {
+    const f = document.createElement('input'); f.type = 'file'; f.accept = kind.value === 'img' ? 'image/*' : 'application/pdf,.pdf';
+    f.onchange = () => { if (f.files[0]) { file = f.files[0]; $('#pFn').textContent = file.name; $('#pEr').textContent = ''; } };
+    f.click();
+  };
+  btn.onclick = async () => {
+    const k = kind.value, at = Number(pos.value), fail = key => { btn.disabled = kind.disabled = pos.disabled = pick.disabled = false; btn.textContent = t('pgAdd'); $('#pEr').textContent = t(key) || key; };
+    if (k !== 'blank' && !file) return ($('#pEr').textContent = t('needFile'));
+    btn.disabled = kind.disabled = pos.disabled = pick.disabled = true; btn.textContent = t('loading'); $('#pEr').textContent = '';
+    let out;
+    try {
+      const L = await pdfEditLib(), doc = await L.PDFDocument.load(got.bytes);
+      const near = doc.getPage(Math.max(0, at - 1)); let { width: w, height: h } = near.getSize();
+      if (near.getRotation().angle % 180) [w, h] = [h, w];   // same visible size as the neighbouring page
+      if (k === 'blank') doc.insertPage(at, [w, h]);
+      else if (k === 'img') {
+        const jpg = await shrinkImage(file); if (!jpg) return fail('pgBadImg');
+        const img = await doc.embedJpg(jpg), s = Math.min(w / img.width, h / img.height);
+        doc.insertPage(at, [w, h]).drawImage(img, { x: (w - img.width * s) / 2, y: (h - img.height * s) / 2, width: img.width * s, height: img.height * s });
+      } else {
+        const src = await L.PDFDocument.load(await file.arrayBuffer());
+        (await doc.copyPages(src, src.getPageIndices())).forEach((p, i) => doc.insertPage(at + i, p));
+      }
+      out = await doc.save();
+    } catch (e) { return fail(/encrypted/i.test(String(e && e.message)) ? 'pdfLocked' : 'pdfBad'); }
+    if (!btn.isConnected) return;
+    const up = await uploadBig(new Blob([out], { type: 'application/pdf' }), got.fileName, 'application/pdf', p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected, x.id);
+    if (!btn.isConnected) return;
+    if (!up.ok) return fail(up.error);
+    const again = S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : '';
+    closeAll(); modal(CHECK, t('pgAdd'), t('saved') + again);
+    if ($('#lAdd')) libLoad();
+  };
+}
+
+// ---------- PDF: delete images (the object is overwritten by a transparent pixel, so its data leaves the file) ----------
+// image refs drawn by a page, including images nested inside form objects
+function pdfPageImages(L, doc, page) {
+  const out = new Map(), seen = new Set();
+  const walk = res => {
+    const xo = res && res.lookup(L.PDFName.of('XObject')); if (!xo) return;
+    xo.entries().forEach(([, ref]) => {
+      if (!(ref instanceof L.PDFRef) || seen.has(ref)) return;
+      seen.add(ref);
+      const o = doc.context.lookup(ref); if (!o || !o.dict) return;
+      const sub = String(o.dict.get(L.PDFName.of('Subtype')));
+      if (sub === '/Image') out.set(ref, o); else if (sub === '/Form') walk(o.dict.lookup(L.PDFName.of('Resources')));
+    });
+  };
+  walk(page.node.Resources());
+  return out;
+}
+function pdfBlankImage(L, doc, ref) {
+  const ctx = doc.context, old = ctx.lookup(ref), px = { Type: 'XObject', Subtype: 'Image', Width: 1, Height: 1, BitsPerComponent: 8 };
+  const masks = ['SMask', 'Mask'].map(k => old.dict.get(L.PDFName.of(k))).filter(m => m instanceof L.PDFRef);
+  const mask = ctx.register(ctx.stream(new Uint8Array([0]), Object.assign({ ColorSpace: 'DeviceGray' }, px)));
+  ctx.assign(ref, ctx.stream(new Uint8Array([255, 255, 255]), Object.assign({ ColorSpace: 'DeviceRGB', SMask: mask }, px)));
+  // drop the old masks too, unless another image still uses them
+  masks.forEach(m => {
+    const used = ctx.enumerateIndirectObjects().some(([, o]) => o && o.dict && ['SMask', 'Mask'].some(k => o.dict.get(L.PDFName.of(k)) === m));
+    if (!used) ctx.delete(m);
+  });
+}
+// preview: a one-page PDF holding only this image, drawn by pdf.js
+async function pdfImgPreview(L, pj, doc, ref, o) {
+  const w = Number(String(o.dict.lookup(L.PDFName.of('Width')))) || 1, h = Number(String(o.dict.lookup(L.PDFName.of('Height')))) || 1;
+  const k = 200 / Math.max(w, h), one = await L.PDFDocument.create(), page = one.addPage([w * k, h * k]);
+  const name = page.node.newXObject('Im', L.PDFObjectCopier.for(doc.context, one.context).copy(ref));
+  page.pushOperators(L.pushGraphicsState(), L.concatTransformationMatrix(w * k, 0, 0, h * k, 0, 0), L.drawObject(name), L.popGraphicsState());
+  const task = pj.getDocument({ data: await one.save(), wasmUrl: 'vendor/pdfjs/wasm/' });
+  try {
+    const p = await (await task.promise).getPage(1), view = p.getViewport({ scale: 1 }), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(view.width)); c.height = Math.max(1, Math.round(view.height));
+    await p.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: view }).promise;
+    c.style.cssText = 'max-width:100%;max-height:100px'; return c;
+  } finally { task.destroy(); }
+}
+function pdfImgBind(x, got, grid) {
+  const box = $('#pI'); let turn = 0;
+  box.hidden = false; box.innerHTML = `<small style="color:var(--mut)">${t('imgHint')}</small>`;
+  grid.onclick = async e => {
+    const cell = e.target.closest('[data-n]'); if (!cell) return;
+    const n = +cell.dataset.n, my = ++turn, live = () => box.isConnected && my === turn;
+    box.innerHTML = `<small>${t('loading')}</small>`; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    try {
+      const L = await pdfEditLib(), pj = await pdfJs(), doc = await L.PDFDocument.load(got.bytes);
+      const imgs = [...pdfPageImages(L, doc, doc.getPage(n - 1))];
+      if (!live()) return;
+      if (!imgs.length) return (box.innerHTML = `<small style="color:var(--mut)">${t('imgNone')}</small>`);
+      const used = new Map();
+      doc.getPages().forEach(p => pdfPageImages(L, doc, p).forEach((o, ref) => used.set(ref, (used.get(ref) || 0) + 1)));
+      box.innerHTML = `<b>${t('imgTitle')} ${n}</b><div id="pIL" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0"></div>
+        <div class="err" id="pIE"></div><button class="btn no" id="pID" style="width:100%">${t('imgDel')}</button>`;
+      const list = $('#pIL'), btn = $('#pID'), err = $('#pIE'), checks = [];
+      for (const [ref, o] of imgs) {
+        const item = document.createElement('label');
+        item.style.cssText = 'border:1px solid var(--bd);border-radius:8px;padding:6px;text-align:center;background:#8883';
+        const c = document.createElement('input'); c.type = 'checkbox'; checks.push([c, ref]);
+        let view; try { view = await pdfImgPreview(L, pj, doc, ref, o); } catch (er) { view = document.createTextNode('?'); }
+        if (!live()) return;
+        const note = document.createElement('small'); note.style.display = 'block';
+        if (used.get(ref) > 1) note.textContent = t('imgRepeat') + ' ' + used.get(ref);
+        item.append(view, note, c); list.appendChild(item);
+      }
+      let armed = false;
+      list.onchange = () => { armed = false; btn.textContent = t('imgDel'); err.textContent = ''; };
+      btn.onclick = async () => {
+        const picked = checks.filter(([c]) => c.checked);
+        if (!picked.length) return (err.textContent = t('imgPick'));
+        if (!armed) { armed = true; btn.textContent = t('imgSure'); return; }   // second tap confirms
+        btn.disabled = true; btn.textContent = t('loading');
+        const fail = key => { btn.disabled = false; armed = false; btn.textContent = t('imgDel'); err.textContent = t(key) || key; };
+        let out;
+        try {
+          const fresh = await L.PDFDocument.load(got.bytes);
+          picked.forEach(([, ref]) => pdfBlankImage(L, fresh, L.PDFRef.of(ref.objectNumber, ref.generationNumber)));
+          out = await fresh.save();
+        } catch (er) { return fail('pdfBad'); }
+        const up = await uploadBig(new Blob([out], { type: 'application/pdf' }), got.fileName, 'application/pdf', p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected, x.id);
+        if (!btn.isConnected) return;
+        if (!up.ok) return fail(up.error);
+        const again = S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : '';
+        closeAll(); modal(CHECK, t('imgDel'), t('saved') + again);
+        if ($('#lAdd')) libLoad();
+      };
+    } catch (er) { if (live()) box.innerHTML = `<small>${t(/encrypted/i.test(String(er && er.message)) ? 'pdfLocked' : 'pdfBad')}</small>`; }
+  };
 }
 
 // ---------- Add data popup ----------
@@ -521,7 +949,7 @@ function libAddPop(pre) {
     const f = document.createElement('input'); f.type = 'file';
     f.onchange = () => {
       const x = f.files[0]; if (!x) return;
-      if (x.size > MAX_FILE) { $('#aEr').textContent = t('fileBig'); return; }
+      if (!x.size) { $('#aEr').textContent = t('emptyFile'); return; }
       file = x; $('#aEr').textContent = ''; $('#aFn').textContent = x.name + ' · ' + fmtSize(x.size);
       if (!$('#aNm').value.trim()) $('#aNm').value = x.name.replace(/\.[^.]+$/, '').slice(0, 120);
     };
@@ -532,10 +960,11 @@ function libAddPop(pre) {
     if (!type || !name) return ($('#aEr').textContent = t('req'));
     if (!file) return ($('#aEr').textContent = t('needFile'));
     $('#aS2').disabled = true; $('#aS2').textContent = t('uploading'); $('#aEr').textContent = '';
-    let data, fileName = file.name, mime = file.type || 'application/octet-stream';
-    if (/^image\/(jpeg|png|webp|bmp)$/.test(mime)) { const s = await shrinkImage(file); if (s) { data = s; mime = 'image/jpeg'; fileName = fileName.replace(/\.[^.]+$/, '') + '.jpg'; } }
-    if (!data) data = await toB64(file);
-    const r = await api('libAdd', { type, name, data, fileName, mime });
+    const { blob, fileName, mime } = await prepFile(file);
+    const btn = $('#aS2');
+    const up = await uploadBig(blob, fileName, mime, p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected);
+    if (!btn.isConnected) return;                   // popup closed = upload cancelled
+    const r = up.ok ? await api('libAdd', { type, name, uploadId: up.uploadId }) : up;
     if (!r.ok) { $('#aS2').disabled = false; $('#aS2').textContent = t('submit'); return ($('#aEr').textContent = t(r.error) || r.error); }
     closeAll(); modal(CHECK, t(r.status === 'approved' ? 'libAddedT' : 'libSubT'), t(r.status === 'approved' ? 'libAddedB' : 'libSubB'));
     if ($('#lAdd')) libLoad();

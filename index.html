@@ -220,6 +220,11 @@ input:disabled{opacity:.6;cursor:not-allowed}
 
 /* ---------- Phase 4: Library ---------- */
 .lib{max-width:860px;margin:0 auto}
+.lpick{cursor:pointer;margin:0}.lpick input{width:20px;height:20px;flex:none;padding:0;accent-color:var(--g)}
+#lSelBar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 8px}
+.lstats{margin:18px 0 12px}.lstats h4{margin:14px 0 4px;font-size:.85rem}.lstotal b{font-size:1.5rem;color:var(--g)}
+.lsline{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.85rem}.lsline span{flex:1}.lsline small{color:var(--mut)}
+.lstats>.btn{margin-top:14px}
 .lib .mhead{align-items:flex-start;gap:12px}.lib .mhead .btn.sm{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
 .lib .btn.sm svg,.filebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
@@ -238,6 +243,9 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .chip{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px}
 .chip.wait{background:#d9822b22;color:#d9822b}.chip.bad{background:#e5484d22;color:#e5484d}
 .lact{display:flex;align-items:center;gap:6px;margin-inline-start:auto}.lact .btn.sm{padding:6px 12px}
+.lext{flex:none;margin-inline-start:auto;padding:4px 8px;border-radius:8px;font-size:.72rem;font-weight:700;color:#fff;background:#667268;direction:ltr}
+.lext[data-ext="PDF"]{background:#c62f35}.lext[data-ext^="DOC"]{background:#2563b0}.lext[data-ext^="XLS"]{background:#1e7a45}.lext[data-ext^="PPT"]{background:#c2571c}
+.ln{color:var(--g)}.ln svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lx{color:#e5484d}.lx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .filebtn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:14px;border:1px dashed var(--bd);background:var(--bg);color:var(--mut);text-align:start;transition:.2s}
 .filebtn:hover{border-color:var(--g);color:var(--tx)}.filebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -313,7 +321,7 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .warnline{color:#d9822b;margin:-4px 0 10px}
 .lgl{display:flex;flex-direction:column;gap:0}.card.lgl{padding:4px 16px}
 .lgi{padding:11px 0 11px 12px;border-bottom:1px solid var(--bd);border-inline-start:3px solid var(--bd);padding-inline-start:12px;margin:6px 0}
-.lgi:last-child{border-bottom:0}.lgi.a_create{border-inline-start-color:var(--g)}.lgi.a_update{border-inline-start-color:#3b82f6}.lgi.a_delete,.lgi.a_reject{border-inline-start-color:#e5484d}.lgi.a_approve{border-inline-start-color:var(--g2)}.lgi.a_output{border-inline-start-color:#a855f7}
+.lgi:last-child{border-bottom:0}.lgi.a_create{border-inline-start-color:var(--g)}.lgi.a_update{border-inline-start-color:#3b82f6}.lgi.a_delete,.lgi.a_reject{border-inline-start-color:#e5484d}.lgi.a_approve{border-inline-start-color:var(--g2)}.lgi.a_replace{border-inline-start-color:#3b82f6}.lgi.a_output{border-inline-start-color:#a855f7}
 .lgt{font-size:.88rem}.lgt a{color:var(--g)}.lge{color:var(--mut)}.lgi small{color:var(--mut);font-size:.75rem}
 .lgi details{margin-top:6px;font-size:.8rem}.lgi summary{cursor:pointer;color:var(--mut)}
 .lgc{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;padding:5px 0;border-top:1px dashed var(--bd)}.lgc span{color:var(--mut)}
@@ -567,6 +575,6 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>

@@ -10,12 +10,12 @@ const SALT = PROPS.getProperty('SALT') || 'change-this-secret-salt';
 const ADMIN_PHONE = '01030764766', ADMIN_NAME = 'Admin-Omar';
 const ADMIN_PASS = PROPS.getProperty('ADMIN_PASS') || '';
 const SCHEMA = {
-  Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt', 'calToken'],
+  Users: ['phone', 'name', 'role', 'passHash', 'status', 'avatar', 'createdAt', 'approvedAt', 'calToken', 'gmail'],
   Sessions: ['token', 'phone', 'expires'],
   Notifications: ['id', 'toPhone', 'toRole', 'type', 'title', 'body', 'refId', 'status', 'createdAt', 'readBy', 'pushedAt'],
   PushSubs: ['endpoint', 'phone', 'createdAt', 'ua'],
   Messages: ['id', 'fromPhone', 'toPhone', 'body', 'createdAt', 'readAt', 'projId', 'voiceId', 'voiceDur', 'voiceMime', 'batchId'],
-  Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt'],
+  Library: ['id', 'type', 'name', 'fileId', 'fileUrl', 'mime', 'size', 'addedBy', 'addedByName', 'addedAt', 'status', 'approvedBy', 'approvedAt', 'fileName', 'replacedBy', 'replacedAt', 'editors'],
   Opportunities: ['id', 'company', 'keyPerson', 'phone', 'email', 'service', 'stage', 'priority', 'priorityManual', 'lastContact', 'notes', 'source', 'sourceRef', 'locked', 'ownerPhone', 'ownerName', 'createdAt', 'updatedAt',
     'activity', 'location', 'needs', 'visitDate', 'visitTime', 'commitWhat', 'commitDate', 'commitTime', 'visitReportId', 'reminded', 'mapUrl', 'mapLL', 'shareToken'],
   TechReports: ['id', 'ref', 'rev', 'client', 'plant', 'date', 'status', 'equipType', 'equipOther', 'objective', 'inputs', 'hypotheses', 'wps', 'optional', 'methods', 'methNotes', 'disp', 'itp', 'photos', 'createdBy', 'createdByName', 'createdAt', 'updatedBy', 'updatedByName', 'updatedAt', 'outputId', 'outputUrl', 'libId', 'outputAt', 'oppId', 'visitDate', 'visitTime'],
@@ -357,6 +357,168 @@ function saveFile(b64, name, mime) {
   const id = file.getId();
   return { id, mime, size: file.getSize(), url: /^image\//.test(mime) ? 'https://lh3.googleusercontent.com/d/' + id : 'https://drive.google.com/file/d/' + id + '/view' };
 }
+/** File format shown in the library: from the file name, else from the mime type. */
+function libExt(x) {
+  const m = String(x.fileName || '').match(/\.([A-Za-z0-9]{1,8})$/); if (m) return m[1].toUpperCase();
+  const map = { 'application/pdf': 'PDF', 'image/jpeg': 'JPG', 'image/png': 'PNG', 'text/plain': 'TXT', 'text/csv': 'CSV',
+    'application/msword': 'DOC', 'application/vnd.ms-excel': 'XLS', 'application/vnd.ms-powerpoint': 'PPT',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'PPTX' };
+  return map[x.mime] || 'FILE';
+}
+/** Run once by hand: fills fileName for files uploaded before this column existed. */
+function backfillFileNames() {
+  ensureSetup();
+  all('Library').filter(x => !x.fileName).forEach(x => {
+    try { set('Library', x._row, { fileName: DriveApp.getFileById(x.fileId).getName() }); } catch (e) { console.log('skip ' + x.name + ': ' + e); }
+  });
+}
+// replace / edit / delete: admin or the file owner, at any status
+const libCanChange = (me, it) => me.role === 'admin' || samePhone(it.addedBy, me.phone);
+/** Called once the new content is on Drive (same file id, so the link is unchanged): updates the row. */
+function libReplace(me, s) {
+  const it = find('Library', 'id', s.replaceId); if (!it) return { ok: false, error: 'notfound' };
+  const patch = { fileName: s.name, mime: s.mime, size: s.size, replacedBy: me.phone, replacedAt: now() };
+  if (me.role !== 'admin' && it.status !== 'pending') {   // changed by a non-admin: needs approval again
+    Object.assign(patch, { status: 'pending', approvedBy: '', approvedAt: '' });
+    notify({ toRole: 'admin', type: 'library', title: it.name, body: me.name + '|' + it.type, refId: it.id, status: 'pending' });
+  }
+  set('Library', it._row, patch);
+  logEdit(me, 'library', it.id, it.name, 'replace');
+  return { ok: true };
+}
+// ---- Office files: edited in Google Docs / Sheets / Slides on the same Drive file (format and link unchanged) ----
+const OFFICE_APP = { DOC: 'document', DOCX: 'document', XLS: 'spreadsheets', XLSX: 'spreadsheets', PPT: 'presentation', PPTX: 'presentation' };
+const libEditors = it => String(it.editors || '').split(',').filter(String);
+function libRevoke(it, emails) {   // removes temporary edit access, returns who still has it
+  let file = null; try { file = DriveApp.getFileById(it.fileId); } catch (e) {}
+  return libEditors(it).filter(m => {
+    if (emails && !emails.includes(m)) return true;
+    try { if (file) file.removeEditor(m); return false; } catch (e) { console.log('revoke ' + m + ': ' + e); return true; }
+  });
+}
+function libOffice(me, d) {
+  const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+  if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
+  const app = OFFICE_APP[libExt(it)]; if (!app) return { ok: false, error: 'forbidden' };
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(email)) return { ok: false, error: 'badGmail' };
+  const file = DriveApp.getFileById(it.fileId);
+  try { file.addEditor(email); } catch (e) { console.log(String(e)); return { ok: false, error: 'badGmail' }; }
+  file.setShareableByEditors(false);
+  const list = libEditors(it); if (!list.includes(email)) list.push(email);
+  const patch = { editors: list.join(',') };
+  if (me.role !== 'admin' && it.status !== 'pending') {   // can change from this moment: needs approval again
+    Object.assign(patch, { status: 'pending', approvedBy: '', approvedAt: '' });
+    notify({ toRole: 'admin', type: 'library', title: it.name, body: me.name + '|' + it.type, refId: it.id, status: 'pending' });
+  }
+  set('Library', it._row, patch);
+  set('Users', me._row || find('Users', 'phone', me.phone)._row, { gmail: email });
+  logEdit(me, 'library', it.id, it.name, 'edit');
+  return { ok: true, url: 'https://docs.google.com/' + app + '/d/' + it.fileId + '/edit?authuser=' + encodeURIComponent(email) };
+}
+function libOfficeDone(me, d) {
+  const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+  if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
+  const left = libRevoke(it, [String(me.gmail || '')]);
+  set('Library', it._row, { editors: left.join(','), size: DriveApp.getFileById(it.fileId).getSize(), replacedBy: me.phone, replacedAt: now() });
+  return { ok: true };
+}
+/** One 5MB piece of a PDF (base64), for the page viewer: only who may change the file. */
+function libReadChunk(me, d) {
+  const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+  if (!libCanChange(me, it) || libExt(it) !== 'PDF') return { ok: false, error: 'forbidden' };
+  const size = DriveApp.getFileById(it.fileId).getSize(), from = Math.max(0, Math.floor(Number(d.offset) || 0));
+  if (from >= size) return { ok: false, error: 'bad' };
+  const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + it.fileId + '?alt=media', { muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + from + '-' + (Math.min(size, from + 5242880) - 1) } });
+  const code = r.getResponseCode(); if (code !== 206 && code !== 200) return { ok: false, error: 'Drive ' + code };
+  return { ok: true, size, fileName: it.fileName || it.name + '.pdf', data: Utilities.base64Encode(r.getContent()) };
+}
+/** Admin only: real size of every library file as Drive reports it (also refreshes the `size` column, stale after Office edits). */
+function libStats(me) {
+  if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
+  const ids = all('Library').map(x => String(x.fileId || '')).filter((v, i, a) => v && a.indexOf(v) === i), real = {};
+  const headers = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  for (let i = 0; i < ids.length; i += 50) {
+    const part = ids.slice(i, i + 50);
+    UrlFetchApp.fetchAll(part.map(id => ({ url: 'https://www.googleapis.com/drive/v3/files/' + id + '?fields=size,trashed', headers, muteHttpExceptions: true }))).forEach((r, n) => {
+      const code = r.getResponseCode();
+      if (code === 404) { real[part[n]] = -1; return; }   // gone from Drive
+      if (code !== 200) return;                           // temporary error: keep the stored size
+      const f = JSON.parse(r.getContentText());
+      real[part[n]] = f.trashed ? -1 : Number(f.size) || 0;
+    });
+  }
+  const items = all('Library').map(x => {   // read again: rows may have moved while Drive was answering
+    const n = real[x.fileId], old = Number(x.size) || 0, size = n === undefined ? old : Math.max(0, n);
+    if (n >= 0 && n !== old) set('Library', x._row, { size: n });
+    return { id: x.id, type: x.type, ext: libExt(x), size, missing: n === -1 };
+  });
+  return { ok: true, items };
+}
+/** Last step of uploadChunk. A retry after a failed save lands here again. */
+function uploadDone(me, id, s) {
+  if (s.replaceId && !s.saved) {
+    const r = libReplace(me, s); if (!r.ok) return r;
+    s.saved = true; upPut(id, s);
+  }
+  return { ok: true, done: true, next: s.size };
+}
+// ---- Chunked upload to Drive (resumable session): no app-side size limit ----
+const UP_TTL = 21600;   // 6 hours (CacheService maximum), renewed on every chunk
+const upGet = (me, id) => { const s = JSON.parse(CacheService.getScriptCache().get('up_' + id) || 'null'); return s && s.phone === String(me.phone) ? s : null; };
+const upPut = (id, s) => CacheService.getScriptCache().put('up_' + id, JSON.stringify(s), UP_TTL);
+function uploadStart(me, d) {
+  const size = Number(d.size), name = String(d.fileName || '').slice(0, 150), mime = String(d.mime || 'application/octet-stream');
+  if (!name || !(size > 0)) return { ok: false, error: 'req' };
+  const replaceId = String(d.replaceId || ''); let target = '';
+  if (replaceId) {
+    const it = find('Library', 'id', replaceId); if (!it) return { ok: false, error: 'notfound' };
+    if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
+    if (/^image\//.test(it.mime) !== /^image\//.test(mime)) return { ok: false, error: 'repKind' };   // image links use a different URL
+    target = '/' + it.fileId;
+  }
+  const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files' + target + '?uploadType=resumable', {
+    method: target ? 'patch' : 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) },
+    payload: JSON.stringify(Object.assign({ name, mimeType: mime }, target ? {} : { parents: [libFolder().getId()] })) });
+  const h = r.getHeaders(), url = h.Location || h.location;
+  if (r.getResponseCode() !== 200 || !url) return { ok: false, error: 'Drive ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200) };
+  const uploadId = Utilities.getUuid();
+  upPut(uploadId, { url, size, name, mime, phone: String(me.phone), fileId: '', replaceId });
+  return { ok: true, uploadId };
+}
+/** Sends one chunk. Without d.data it only asks Drive how much has arrived (used to resume). */
+function uploadChunk(me, d) {
+  const s = upGet(me, d.uploadId); if (!s) return { ok: false, error: 'expired' };
+  if (s.fileId) return uploadDone(me, d.uploadId, s);
+  if (s.replaceId) {   // permission can change while uploading (e.g. the admin approves the item)
+    const it = find('Library', 'id', s.replaceId); if (!it) return { ok: false, error: 'notfound' };
+    if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
+  }
+  const opt = { method: 'put', muteHttpExceptions: true, followRedirects: false, headers: { 'Content-Range': 'bytes */' + s.size } };
+  if (d.data) {
+    const bytes = Utilities.base64Decode(d.data), from = Number(d.offset);
+    opt.headers['Content-Range'] = 'bytes ' + from + '-' + (from + bytes.length - 1) + '/' + s.size;
+    opt.contentType = s.mime; opt.payload = bytes;
+  }
+  const r = UrlFetchApp.fetch(s.url, opt), code = r.getResponseCode();
+  if (code === 200 || code === 201) { s.fileId = JSON.parse(r.getContentText()).id; upPut(d.uploadId, s); return uploadDone(me, d.uploadId, s); }
+  if (code !== 308) return { ok: false, error: 'Drive ' + code };
+  upPut(d.uploadId, s);
+  const h = r.getHeaders(), m = String(h.Range || h.range || '').match(/-(\d+)$/);
+  return { ok: true, done: false, next: m ? Number(m[1]) + 1 : 0 };
+}
+/** Turns a finished upload into a shared Drive file, same shape as saveFile(). */
+function uploadTake(me, uploadId) {
+  const s = upGet(me, uploadId); if (!s || !s.fileId || s.replaceId) return null;
+  const file = DriveApp.getFileById(s.fileId);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  CacheService.getScriptCache().remove('up_' + uploadId);
+  return { id: s.fileId, name: s.name, mime: s.mime, size: file.getSize(), url: /^image\//.test(s.mime) ? 'https://lh3.googleusercontent.com/d/' + s.fileId : 'https://drive.google.com/file/d/' + s.fileId + '/view' };
+}
 function doPost(e) {
   let d; try { d = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad' }); }
   try { if (d.action !== 'ping') ensureSetup(); return out(route(d)); } catch (err) { return out({ ok: false, error: String(err) }); }
@@ -496,16 +658,30 @@ function route(d) {
   if (d.action === 'libList') {     // approved = everyone; pending/rejected = admin sees all, others see their own
     const items = all('Library').filter(x => x.status === 'approved' || me.role === 'admin' || String(x.addedBy) === String(me.phone))
       .sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1))
-      .map(x => ({ id: x.id, type: x.type, name: x.name, url: x.fileUrl, mime: x.mime, size: Number(x.size) || 0, addedBy: x.addedBy, addedByName: x.addedByName, addedAt: x.addedAt, status: x.status, approvedAt: x.approvedAt, mine: String(x.addedBy) === String(me.phone) }));
+      .map(x => ({ id: x.id, type: x.type, name: x.name, url: x.fileUrl, ext: libExt(x), mime: x.mime, size: Number(x.size) || 0, addedBy: x.addedBy, addedByName: x.addedByName, addedAt: x.addedAt, status: x.status, approvedAt: x.approvedAt, mine: String(x.addedBy) === String(me.phone) }));
     return { ok: true, items };
   }
+  if (d.action === 'libReadFile') {   // text editor: only who may change the file
+    const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
+    if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
+    if (!['TXT', 'CSV'].includes(libExt(it))) return { ok: false, error: 'forbidden' };
+    const file = DriveApp.getFileById(it.fileId);
+    if (file.getSize() > 1048576) return { ok: false, error: 'editBig' };
+    return { ok: true, data: Utilities.base64Encode(file.getBlob().getBytes()), fileName: it.fileName || file.getName(), mime: it.mime };
+  }
+  if (d.action === 'libStats') return libStats(me);
+  if (d.action === 'libGmail') return { ok: true, email: String(me.gmail || '') };
+  if (d.action === 'libOffice') return libOffice(me, d);
+  if (d.action === 'libOfficeDone') return libOfficeDone(me, d);
+  if (d.action === 'libReadChunk') return libReadChunk(me, d);
+  if (d.action === 'uploadStart') return uploadStart(me, d);
+  if (d.action === 'uploadChunk') return uploadChunk(me, d);
   if (d.action === 'libAdd') {
     const type = String(d.type || ''), name = String(d.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
-    if (!LIB_TYPES.includes(type) || !name || !d.data) return { ok: false, error: 'req' };
-    if (String(d.data).length > 14200000) return { ok: false, error: 'fileBig' };
-    const f = saveFile(d.data, String(d.fileName || name).slice(0, 150), String(d.mime || ''));
+    if (!LIB_TYPES.includes(type) || !name || !d.uploadId) return { ok: false, error: 'req' };
+    const f = uploadTake(me, d.uploadId); if (!f) return { ok: false, error: 'expired' };
     const adm = me.role === 'admin', id = Utilities.getUuid();
-    add('Library', { id, type, name, fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: adm ? 'approved' : 'pending', approvedBy: adm ? me.phone : '', approvedAt: adm ? now() : '' });
+    add('Library', { id, type, name, fileName: f.name, fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: adm ? 'approved' : 'pending', approvedBy: adm ? me.phone : '', approvedAt: adm ? now() : '' });
     if (!adm) notify({ toRole: 'admin', type: 'library', title: name, body: me.name + '|' + type, refId: id, status: 'pending' });
     return { ok: true, id, status: adm ? 'approved' : 'pending' };
   }
@@ -513,7 +689,7 @@ function route(d) {
     if (me.role !== 'admin') return { ok: false, error: 'forbidden' };
     const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
     const st = d.approve ? 'approved' : 'rejected';
-    set('Library', it._row, { status: st, approvedBy: me.phone, approvedAt: now() });
+    set('Library', it._row, { status: st, approvedBy: me.phone, approvedAt: now(), editors: libRevoke(it).join(',') });
     logEdit(me, 'library', it.id, it.name, st === 'approved' ? 'approve' : 'reject');
     all('Notifications').filter(n => n.type === 'library' && n.refId === d.id).forEach(n => set('Notifications', n._row, { status: st }));
     if (String(it.addedBy) !== String(me.phone)) notify({ toPhone: it.addedBy, type: 'libres', title: it.name, body: st + '|' + it.type, refId: it.id });
@@ -521,7 +697,7 @@ function route(d) {
   }
   if (d.action === 'libDelete') {
     const it = find('Library', 'id', d.id); if (!it) return { ok: false, error: 'notfound' };
-    if (me.role !== 'admin' && !(String(it.addedBy) === String(me.phone) && it.status !== 'approved')) return { ok: false, error: 'forbidden' };
+    if (!libCanChange(me, it)) return { ok: false, error: 'forbidden' };
     try { DriveApp.getFileById(it.fileId).setTrashed(true); } catch (x) {}
     ss().getSheetByName('Library').deleteRow(it._row);
     logEdit(me, 'library', it.id, it.name, 'delete');
@@ -638,7 +814,7 @@ function route(d) {
     if (r.outputId) { try { DriveApp.getFileById(r.outputId).setTrashed(true); } catch (e) {} }
     if (r.libId) { const old = find('Library', 'id', r.libId); if (old) ss().getSheetByName('Library').deleteRow(old._row); }
     const libId = Utilities.getUuid();
-    add('Library', { id: libId, type: 'technical', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
+    add('Library', { fileName: name.replace(/\.pdf$/i, '') + '.pdf', id: libId, type: 'technical', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
     set('TechReports', find('TechReports', 'id', r.id)._row, { outputId: f.id, outputUrl: f.url, libId, outputAt: now() });
     logEdit(me, 'report', r.id, r.client, 'output');
     if (!samePhone(r.createdBy, me.phone)) notify({ toPhone: r.createdBy, type: 'trout', title: r.client, body: me.name, refId: r.id });
@@ -654,7 +830,7 @@ function route(d) {
     if (o.outputId) { try { DriveApp.getFileById(o.outputId).setTrashed(true); } catch (e) {} }
     if (o.libId) { const old = find('Library', 'id', o.libId); if (old) ss().getSheetByName('Library').deleteRow(old._row); }
     const libId = Utilities.getUuid();
-    add('Library', { id: libId, type: 'reports', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
+    add('Library', { fileName: name.replace(/\.pdf$/i, '') + '.pdf', id: libId, type: 'reports', name: name.replace(/\.pdf$/i, ''), fileId: f.id, fileUrl: f.url, mime: f.mime, size: f.size, addedBy: me.phone, addedByName: me.name, addedAt: now(), status: 'approved', approvedBy: me.phone, approvedAt: now() });
     set('Offers', find('Offers', 'id', o.id)._row, { outputId: f.id, outputUrl: f.url, libId, outputAt: now() });
     logEdit(me, 'offer', o.id, o.preparedFor + ' — ' + o.title, 'output');
     if (String(o.createdBy) !== String(me.phone)) notify({ toPhone: o.createdBy, type: 'offout', title: o.preparedFor + ' — ' + o.title, body: me.name, refId: o.id });
