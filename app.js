@@ -40,7 +40,7 @@ window.I18N = {
   noMsgs:'Your inbox is empty.',noSent:'You have not sent any messages yet.',noPeople:'No approved people in this department yet.',pickPerson:'Please choose a recipient.',
   msgSent:'Message sent',msgSentTo:'Delivered to',newMsgFrom:'New message from',tooLong:'Message is too long (max 2000 characters).',notfound:'Recipient not found.',forbidden:'Not allowed.',auth:'Please log in again.',
   lib_companies:'Companies',lib_technical:'Technical data',lib_documents:'Documents',lib_hse:'HSE',libSub:'Company files, technical data, documents and safety records',
-  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',emptyFile:'The file is empty.',expired:'Upload expired, please try again.',repFile:'Replace file',libSoon:'Coming soon.',imgHint:'Tap a page to see its images.',imgNone:'No removable images on this page.',imgTitle:'Images on page',imgDel:'Delete selected images',imgPick:'Choose an image first.',imgSure:'Tap again to confirm',imgRepeat:'Will be removed from pages:',pgAdd:'Add page',pgBlank:'Blank page',pgImg:'Image',pgPdf:'Pages from another PDF',pgWhere:'Position',pgFirst:'At the beginning',pgAfter:'After page',pgBadImg:'Could not read this image.',pdfPages:'PDF pages',pdfCount:'Pages',pdfBad:'Could not open this PDF.',pdfLocked:'This PDF is password protected.',gmail:'Your Google email',badGmail:'This email is not a valid Google account.',offNote:'The file opens in Google\'s editor and saves automatically. Press "Done editing" when you finish.',offOpen:'Allow editing',offGo:'Open editor',offDone:'Done editing',upQueued:'Waiting…',upSaving:'Saving…',upRetry:'Retry',upBusy:'This file is already being replaced.',upKeep:'Uploads continue while you browse the app. Do not close or refresh it.',needFile:'Please choose a file.',
+  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',emptyFile:'The file is empty.',expired:'Upload expired, please try again.',repFile:'Replace file',libSoon:'Coming soon.',imgHint:'Tap a page to see its images.',imgNone:'No removable images on this page.',imgTitle:'Images on page',imgDel:'Delete selected images',imgPick:'Choose an image first.',imgSure:'Tap again to confirm',imgRepeat:'Will be removed from pages:',pgAdd:'Add page',pgBlank:'Blank page',pgImg:'Image',pgPdf:'Pages from another PDF',pgWhere:'Position',pgFirst:'At the beginning',pgAfter:'After page',pgBadImg:'Could not read this image.',pdfPages:'PDF pages',pdfCount:'Pages',pdfBad:'Could not open this PDF.',pdfLocked:'This PDF is password protected.',gmail:'Your Google email',badGmail:'This email is not a valid Google account.',offNote:'The file opens in Google\'s editor and saves automatically. Press "Done editing" when you finish.',offOpen:'Allow editing',offGo:'Open editor',offDone:'Done editing',upQueued:'Waiting…',upSaving:'Saving…',upRetry:'Retry',upBusy:'This file is already being replaced.',upKeep:'Uploads continue while you browse the app. If it closes, they resume when you open it again.',needFile:'Please choose a file.',
   tabApproved:'Approved',tabPending:'Pending',tabMine:'My submissions',search:'Search by name…',addedBy:'Added by',addedOn:'Added',approvedOn:'Approved',stPending:'Awaiting approval',stRejected:'Rejected',
   libEmpty:'Nothing here yet.',libSubT:'Submitted for approval',libSubB:'An admin will review it before it appears in the library.',libAddedT:'Added to the library',libAddedB:'Approved automatically (admin).',
   del:'Delete',confirmDel:'Delete this item permanently?',newLib:'New library submission',libApproved:'Library item approved',libRejected:'Library item rejected',open:'Open',items:'items',pendingN:'pending',
@@ -84,7 +84,7 @@ window.I18N = {
   noMsgs:'صندوق الوارد فارغ.',noSent:'لم ترسل أي رسائل بعد.',noPeople:'لا يوجد أشخاص معتمدون في هذا القسم حتى الآن.',pickPerson:'من فضلك اختر المستلم.',
   msgSent:'تم إرسال الرسالة',msgSentTo:'تم التسليم إلى',newMsgFrom:'رسالة جديدة من',tooLong:'الرسالة طويلة جدًا (الحد الأقصى 2000 حرف).',notfound:'المستلم غير موجود.',forbidden:'غير مسموح.',auth:'من فضلك سجّل الدخول مرة أخرى.',
   lib_companies:'الشركات',lib_technical:'البيانات الفنية',lib_documents:'المستندات',lib_hse:'السلامة والصحة المهنية (HSE)',libSub:'ملفات الشركات والبيانات الفنية والمستندات وسجلات السلامة',
-  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',emptyFile:'الملف فاضي.',expired:'الرفع انتهت صلاحيته، حاول تاني.',repFile:'استبدال الملف',libSoon:'الخاصية دي لسه جاية.',imgHint:'اضغط على صفحة عشان تشوف صورها.',imgNone:'مفيش صور تتمسح في الصفحة دي.',imgTitle:'صور صفحة',imgDel:'مسح الصور المحددة',imgPick:'اختر صورة الأول.',imgSure:'اضغط تاني للتأكيد',imgRepeat:'هتتشال من عدد صفحات:',pgAdd:'إضافة صفحة',pgBlank:'صفحة فاضية',pgImg:'صورة',pgPdf:'صفحات من PDF تاني',pgWhere:'مكانها',pgFirst:'في الأول',pgAfter:'بعد صفحة',pgBadImg:'الصورة دي ما اتقرتش.',pdfPages:'صفحات الـ PDF',pdfCount:'عدد الصفحات',pdfBad:'ملف الـ PDF ده ما اتفتحش.',pdfLocked:'ملف الـ PDF ده محمي بكلمة سر.',gmail:'إيميل Google بتاعك',badGmail:'الإيميل ده مش حساب Google صالح.',offNote:'الملف هيفتح في محرر Google والحفظ تلقائي. لما تخلص اضغط "خلصت التعديل".',offOpen:'اسمح بالتعديل',offGo:'افتح المحرر',offDone:'خلصت التعديل',upQueued:'في الانتظار…',upSaving:'جارٍ الحفظ…',upRetry:'إعادة المحاولة',upBusy:'الملف ده بيتستبدل بالفعل.',upKeep:'الرفع بيكمل وانت بتتنقل في التطبيق. ما تقفلوش وما تعملش تحديث.',needFile:'من فضلك اختر ملفًا.',
+  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',emptyFile:'الملف فاضي.',expired:'الرفع انتهت صلاحيته، حاول تاني.',repFile:'استبدال الملف',libSoon:'الخاصية دي لسه جاية.',imgHint:'اضغط على صفحة عشان تشوف صورها.',imgNone:'مفيش صور تتمسح في الصفحة دي.',imgTitle:'صور صفحة',imgDel:'مسح الصور المحددة',imgPick:'اختر صورة الأول.',imgSure:'اضغط تاني للتأكيد',imgRepeat:'هتتشال من عدد صفحات:',pgAdd:'إضافة صفحة',pgBlank:'صفحة فاضية',pgImg:'صورة',pgPdf:'صفحات من PDF تاني',pgWhere:'مكانها',pgFirst:'في الأول',pgAfter:'بعد صفحة',pgBadImg:'الصورة دي ما اتقرتش.',pdfPages:'صفحات الـ PDF',pdfCount:'عدد الصفحات',pdfBad:'ملف الـ PDF ده ما اتفتحش.',pdfLocked:'ملف الـ PDF ده محمي بكلمة سر.',gmail:'إيميل Google بتاعك',badGmail:'الإيميل ده مش حساب Google صالح.',offNote:'الملف هيفتح في محرر Google والحفظ تلقائي. لما تخلص اضغط "خلصت التعديل".',offOpen:'اسمح بالتعديل',offGo:'افتح المحرر',offDone:'خلصت التعديل',upQueued:'في الانتظار…',upSaving:'جارٍ الحفظ…',upRetry:'إعادة المحاولة',upBusy:'الملف ده بيتستبدل بالفعل.',upKeep:'الرفع بيكمل وانت بتتنقل في التطبيق. لو اتقفل، هيكمل أول ما تفتحه تاني.',needFile:'من فضلك اختر ملفًا.',
   tabApproved:'المعتمدة',tabPending:'قيد المراجعة',tabMine:'مساهماتي',search:'ابحث بالاسم…',addedBy:'أضافه',addedOn:'تاريخ الإضافة',approvedOn:'تاريخ الاعتماد',stPending:'في انتظار الموافقة',stRejected:'مرفوض',
   libEmpty:'لا يوجد شيء هنا حتى الآن.',libSubT:'تم إرسال الطلب للمراجعة',libSubB:'سيراجعه الأدمن قبل ظهوره في المكتبة.',libAddedT:'تمت الإضافة للمكتبة',libAddedB:'تم الاعتماد تلقائيًا (أدمن).',
   del:'حذف',confirmDel:'حذف هذا العنصر نهائيًا؟',newLib:'طلب إضافة جديد للمكتبة',libApproved:'تم اعتماد عنصر المكتبة',libRejected:'تم رفض عنصر المكتبة',open:'فتح',items:'عنصر',pendingN:'قيد المراجعة',
@@ -395,7 +395,7 @@ async function composeMsg(pre, preProj) {
 // Phase 4: Library  (#/library = sections, #/library/<type> = list). Add data -> pending -> admin approves.
 const LIB_TYPES = ['companies', 'technical', 'documents', 'hse', 'reports'];   // reports = PDF outputs of approved offers (phase 8); Track Sheet is a separate read-only view
 const LIB = { items: [], loaded: false, tab: 'approved', q: '', stats: null, diag: false, top: 20, sel: null };   // sel: ids ticked for sharing (null = not selecting)
-const CHUNK = 5 * 1024 * 1024;   // must be a multiple of 256 KB (Drive resumable upload)
+const CHUNK = 2 * 1024 * 1024;   // must be a multiple of 256 KB (Drive resumable upload)
 const LIB_EDITABLE = ['TXT', 'CSV', 'DOC', 'DOCX', 'XLS', 'XLSX', 'PPT', 'PPTX', 'PDF'];
 const LI = {
   companies: '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M8 10h1M12 10h1M16 10h1"/>',
@@ -595,18 +595,30 @@ async function prepFile(file) {
 }
 
 // ---------- chunked upload: returns { ok, uploadId } ----------
-async function uploadBig(blob, fileName, mime, onPct, alive, replaceId) {
-  const st = await api('uploadStart', { fileName, mime, size: blob.size, replaceId });
-  if (!st.ok) return st;
-  const uploadId = st.uploadId; let offset = 0, fails = 0, ask = false;
+let upSpeed = 150 * 1024;   // bytes per second, a first guess; corrected after every chunk
+async function uploadBig(blob, fileName, mime, onPct, alive, replaceId, resume) {
+  let uploadId = resume && resume.uploadId, ask = !!uploadId;   // after a refresh: first ask the server how far it got
+  if (!uploadId) {
+    const st = await api('uploadStart', { fileName, mime, size: blob.size, replaceId });
+    if (!st.ok) return st;
+    uploadId = st.uploadId; if (resume) resume.onStart(uploadId);
+  }
+  let offset = 0, fails = 0, shown = 0;
+  const show = bytes => { const p = Math.floor(bytes / blob.size * 100); if (p > shown) onPct(shown = Math.min(100, p)); };
   while (alive()) {
-    let r;
+    let r, timer;
     if (ask) r = await api('uploadChunk', { uploadId });
-    else r = await api('uploadChunk', { uploadId, offset, data: await toB64(blob.slice(offset, offset + CHUNK)) });
+    else {
+      const data = await toB64(blob.slice(offset, offset + CHUNK)), len = Math.min(CHUNK, blob.size - offset), t0 = Date.now();
+      // the server answers only when a chunk is complete, so move the bar by the expected time, never past this chunk
+      timer = setInterval(() => show(offset + len * 0.95 * (1 - Math.exp(-2 * (Date.now() - t0) / 1000 * upSpeed / len))), 250);
+      try { r = await api('uploadChunk', { uploadId, offset, data }); } finally { clearInterval(timer); }
+      if (r.ok) upSpeed = len / Math.max(0.2, (Date.now() - t0) / 1000);
+    }
     if (r.ok) {
       if (r.done) { onPct(100); return { ok: true, uploadId }; }
       if (r.next > offset) fails = 0;
-      offset = r.next; ask = false; onPct(Math.floor(offset / blob.size * 100));
+      offset = r.next; ask = false; show(offset);
     } else {
       if (['auth', 'expired', 'forbidden', 'notfound'].includes(r.error) || ++fails > 5) return r;
       await new Promise(ok => setTimeout(ok, 2000 * fails)); ask = true;
@@ -618,43 +630,98 @@ async function uploadBig(blob, fileName, mime, onPct, alive, replaceId) {
 // ---------- background uploads: the popup closes at once, progress is shown in the library pages ----------
 const UPS = [];          // { key, kind: 'add'|'rep', type, name, file, replaceId, pct, state, error, note, token }
 const UP_MAX = 3;        // files sent at the same time; the rest wait
-let upSeq = 0;
+// unfinished uploads (with the file itself) are kept in IndexedDB, so a refresh does not lose them
+let upDbP;
+const upDb = () => upDbP || (upDbP = new Promise((ok, no) => { const q = indexedDB.open('sss_uploads', 1); q.onupgradeneeded = () => q.result.createObjectStore('jobs', { keyPath: 'key' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }));
+async function upStore(op, arg) {
+  try {
+    const db = await upDb();
+    return await new Promise((ok, no) => { const tx = db.transaction('jobs', 'readwrite'), q = tx.objectStore('jobs')[op](arg); tx.oncomplete = () => ok(q.result); tx.onerror = tx.onabort = () => no(tx.error); });
+  } catch (e) { return null; }   // storage blocked or full: the upload still works, it just cannot survive a refresh
+}
+async function upSave(j) {
+  if (!UPS.includes(j) || j.state === 'done') return;
+  j.saved = (await upStore('put', { ...j, saved: true })) !== null;
+  if (!UPS.includes(j) || j.state === 'done') upStore('delete', j.key);   // cancelled or finished while writing
+}
+async function upRestore() {
+  const all = await upStore('getAll') || [];
+  for (const j of all.sort((a, b) => parseFloat(a.key) - parseFloat(b.key))) {
+    if (!S.token || j.token !== S.token) { upStore('delete', j.key); continue; }   // another account or an old login
+    if (j.state !== 'error') j.state = 'queued';
+    UPS.push(j);
+  }
+  upPump(); libUpsPaint();
+}
 const upActive = j => ['queued', 'uploading', 'saving'].includes(j.state);
 function upAdd(job) {
-  UPS.push({ ...job, key: String(++upSeq), pct: 0, state: 'queued', error: '', note: '', token: S.token });
+  const j = { ...job, key: Date.now() + '.' + Math.random().toString(36).slice(2, 8), pct: 0, state: 'queued', error: '', note: '', token: S.token };
+  UPS.push(j); upSave(j);
   upPump(); libUpsPaint();
 }
 function upPump() {
   let n = UPS.filter(j => j.state === 'uploading' || j.state === 'saving').length;
-  for (const j of UPS) if (n < UP_MAX && j.state === 'queued') { n++; upRun(j); }
+  for (const j of UPS) if (n < UP_MAX && j.state === 'queued') { n++; j.state = 'uploading'; upLocked(j); }
+}
+function upLocked(j) {   // two open tabs must not send the same file
+  if (!navigator.locks) return upRun(j);
+  navigator.locks.request('sss_up_' + j.key, { ifAvailable: true }, lock => {
+    if (lock) return upRun(j);
+    const i = UPS.indexOf(j); if (i > -1) UPS.splice(i, 1); libUpsPaint(); upPump();
+  });
 }
 async function upRun(j) {
   const alive = () => UPS.includes(j) && S.token === j.token;   // cancel or logout stops the upload
-  j.state = 'uploading'; j.pct = 0; j.error = ''; libUpsPaint();
+  j.state = 'uploading'; j.error = ''; libUpsPaint();
   let r;
   try {
-    const { blob, fileName, mime } = await prepFile(j.file);
+    if (j.file) { Object.assign(j, await prepFile(j.file)); j.file = null; await upSave(j); }
     if (!alive()) return upPump();
-    r = await uploadBig(blob, fileName, mime, p => { j.pct = p; upProgress(j); }, alive, j.replaceId);
+    if (j.sent) r = { ok: true, uploadId: j.uploadId };   // the file is already on the server, only the record is left
+    else {
+      const resumed = !!j.uploadId;
+      const send = () => uploadBig(j.blob, j.fileName, j.mime, p => { j.pct = p; upProgress(j); }, alive, j.replaceId,
+        { uploadId: j.uploadId, onStart: id => { j.uploadId = id; upSave(j); } });
+      r = await send();
+      if (resumed && !r.ok && ['expired', 'notfound'].includes(r.error) && alive()) { j.uploadId = null; j.pct = 0; r = await send(); }
+    }
     if (!alive()) return upPump();
     if (r.ok && j.kind === 'add') {
+      j.sent = true; upSave(j);
       j.state = 'saving'; libUpsPaint();
-      r = await api('libAdd', { type: j.type, name: j.name, uploadId: r.uploadId });
+      let found;
+      if (j.asked) {   // the page closed while the record was being saved: look for it before adding it again
+        await new Promise(ok => setTimeout(ok, 6000));
+        const l = await api('libList');
+        if (!l.ok) r = l;
+        else found = l.items.find(x => x.mine !== false && x.type === j.type && x.name === j.name && x.size === j.blob.size);
+      }
+      if (!alive()) return upPump();
+      if (found) r = { ok: true, status: found.status };
+      else if (r.ok) {
+        j.asked = true; await upSave(j);
+        if (!alive()) return upPump();
+        r = await api('libAdd', { type: j.type, name: j.name, uploadId: j.uploadId });
+      }
       if (!alive()) return upPump();
     }
   } catch (e) { r = { ok: false, error: 'net' }; }
   if (!alive()) return upPump();
   if (r.ok) {
-    j.state = 'done'; j.file = null;
+    j.state = 'done'; j.blob = null; upStore('delete', j.key);
     if (j.kind === 'rep') j.note = t('repDone') + (j.again ? ' ' + t('repAgain') : '');
     else j.note = t(r.status === 'approved' ? 'libAddedB' : 'libSubB');
     if (libraryOpen()) libLoad();
-  } else { j.state = 'error'; j.error = r.error; }
+  } else {
+    j.state = 'error'; j.error = r.error;
+    if (['expired', 'notfound'].includes(r.error)) { j.uploadId = null; j.sent = j.asked = false; }   // retry starts over
+    upSave(j);
+  }
   libUpsPaint(); upPump();
 }
 function upRemove(key) {
   const i = UPS.findIndex(j => j.key === key); if (i < 0) return;
-  UPS.splice(i, 1); libUpsPaint(); upPump();
+  UPS.splice(i, 1); upStore('delete', key); libUpsPaint(); upPump();
 }
 const upStatus = j => j.state === 'queued' ? t('upQueued') : j.state === 'saving' ? t('upSaving') : j.state === 'error' ? (t(j.error) || j.error) : j.state === 'done' ? j.note : t('uploading') + ' ' + j.pct + '%';
 function libUpsPaint() {
@@ -674,7 +741,9 @@ function upProgress(j) {   // update one row only, so the buttons are not rebuil
   row.querySelector('small').textContent = upStatus(j);
   const bar = row.querySelector('progress'); if (bar) bar.value = j.pct;
 }
-window.addEventListener('beforeunload', e => { if (UPS.some(j => upActive(j) && S.token === j.token)) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (UPS.some(j => upActive(j) && !j.saved && S.token === j.token)) { e.preventDefault(); e.returnValue = ''; } });
+
+upRestore();
 
 // ---------- Replace file popup ----------
 function libRepPop(id) {
@@ -2351,7 +2420,7 @@ function bindPage(path) {
     [$('#un'), $('#ph'), $('#pw')].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && $('#go').click()));
   }
 }
-function logout() { UPS.length = 0; closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
+function logout() { UPS.length = 0; upStore('clear'); closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
 
 // ---------- notifications ----------
 async function loadNotifs() {
