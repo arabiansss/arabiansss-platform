@@ -40,7 +40,7 @@ window.I18N = {
   noMsgs:'Your inbox is empty.',noSent:'You have not sent any messages yet.',noPeople:'No approved people in this department yet.',pickPerson:'Please choose a recipient.',
   msgSent:'Message sent',msgSentTo:'Delivered to',newMsgFrom:'New message from',tooLong:'Message is too long (max 2000 characters).',notfound:'Recipient not found.',forbidden:'Not allowed.',auth:'Please log in again.',
   lib_companies:'Companies',lib_technical:'Technical data',lib_documents:'Documents',lib_hse:'HSE',libSub:'Company files, technical data, documents and safety records',
-  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',emptyFile:'The file is empty.',expired:'Upload expired, please try again.',repFile:'Replace file',libSoon:'Coming soon.',imgHint:'Tap a page to see its images.',imgNone:'No removable images on this page.',imgTitle:'Images on page',imgDel:'Delete selected images',imgPick:'Choose an image first.',imgSure:'Tap again to confirm',imgRepeat:'Will be removed from pages:',pgAdd:'Add page',pgBlank:'Blank page',pgImg:'Image',pgPdf:'Pages from another PDF',pgWhere:'Position',pgFirst:'At the beginning',pgAfter:'After page',pgBadImg:'Could not read this image.',pdfPages:'PDF pages',pdfCount:'Pages',pdfBad:'Could not open this PDF.',pdfLocked:'This PDF is password protected.',gmail:'Your Google email',badGmail:'This email is not a valid Google account.',offNote:'The file opens in Google\'s editor and saves automatically. Press "Done editing" when you finish.',offOpen:'Allow editing',offGo:'Open editor',offDone:'Done editing',needFile:'Please choose a file.',
+  addData:'Add data',docType:'Type',pickType:'Choose type',docName:'Document name',chooseFile:'Choose file',noFile:'No file selected',changeFile:'Change file',emptyFile:'The file is empty.',expired:'Upload expired, please try again.',repFile:'Replace file',libSoon:'Coming soon.',imgHint:'Tap a page to see its images.',imgNone:'No removable images on this page.',imgTitle:'Images on page',imgDel:'Delete selected images',imgPick:'Choose an image first.',imgSure:'Tap again to confirm',imgRepeat:'Will be removed from pages:',pgAdd:'Add page',pgBlank:'Blank page',pgImg:'Image',pgPdf:'Pages from another PDF',pgWhere:'Position',pgFirst:'At the beginning',pgAfter:'After page',pgBadImg:'Could not read this image.',pdfPages:'PDF pages',pdfCount:'Pages',pdfBad:'Could not open this PDF.',pdfLocked:'This PDF is password protected.',gmail:'Your Google email',badGmail:'This email is not a valid Google account.',offNote:'The file opens in Google\'s editor and saves automatically. Press "Done editing" when you finish.',offOpen:'Allow editing',offGo:'Open editor',offDone:'Done editing',upQueued:'Waiting…',upSaving:'Saving…',upRetry:'Retry',upBusy:'This file is already being replaced.',upKeep:'Uploads continue while you browse the app. Do not close or refresh it.',needFile:'Please choose a file.',
   tabApproved:'Approved',tabPending:'Pending',tabMine:'My submissions',search:'Search by name…',addedBy:'Added by',addedOn:'Added',approvedOn:'Approved',stPending:'Awaiting approval',stRejected:'Rejected',
   libEmpty:'Nothing here yet.',libSubT:'Submitted for approval',libSubB:'An admin will review it before it appears in the library.',libAddedT:'Added to the library',libAddedB:'Approved automatically (admin).',
   del:'Delete',confirmDel:'Delete this item permanently?',newLib:'New library submission',libApproved:'Library item approved',libRejected:'Library item rejected',open:'Open',items:'items',pendingN:'pending',
@@ -84,7 +84,7 @@ window.I18N = {
   noMsgs:'صندوق الوارد فارغ.',noSent:'لم ترسل أي رسائل بعد.',noPeople:'لا يوجد أشخاص معتمدون في هذا القسم حتى الآن.',pickPerson:'من فضلك اختر المستلم.',
   msgSent:'تم إرسال الرسالة',msgSentTo:'تم التسليم إلى',newMsgFrom:'رسالة جديدة من',tooLong:'الرسالة طويلة جدًا (الحد الأقصى 2000 حرف).',notfound:'المستلم غير موجود.',forbidden:'غير مسموح.',auth:'من فضلك سجّل الدخول مرة أخرى.',
   lib_companies:'الشركات',lib_technical:'البيانات الفنية',lib_documents:'المستندات',lib_hse:'السلامة والصحة المهنية (HSE)',libSub:'ملفات الشركات والبيانات الفنية والمستندات وسجلات السلامة',
-  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',emptyFile:'الملف فاضي.',expired:'الرفع انتهت صلاحيته، حاول تاني.',repFile:'استبدال الملف',libSoon:'الخاصية دي لسه جاية.',imgHint:'اضغط على صفحة عشان تشوف صورها.',imgNone:'مفيش صور تتمسح في الصفحة دي.',imgTitle:'صور صفحة',imgDel:'مسح الصور المحددة',imgPick:'اختر صورة الأول.',imgSure:'اضغط تاني للتأكيد',imgRepeat:'هتتشال من عدد صفحات:',pgAdd:'إضافة صفحة',pgBlank:'صفحة فاضية',pgImg:'صورة',pgPdf:'صفحات من PDF تاني',pgWhere:'مكانها',pgFirst:'في الأول',pgAfter:'بعد صفحة',pgBadImg:'الصورة دي ما اتقرتش.',pdfPages:'صفحات الـ PDF',pdfCount:'عدد الصفحات',pdfBad:'ملف الـ PDF ده ما اتفتحش.',pdfLocked:'ملف الـ PDF ده محمي بكلمة سر.',gmail:'إيميل Google بتاعك',badGmail:'الإيميل ده مش حساب Google صالح.',offNote:'الملف هيفتح في محرر Google والحفظ تلقائي. لما تخلص اضغط "خلصت التعديل".',offOpen:'اسمح بالتعديل',offGo:'افتح المحرر',offDone:'خلصت التعديل',needFile:'من فضلك اختر ملفًا.',
+  addData:'إضافة بيانات',docType:'النوع',pickType:'اختر النوع',docName:'اسم المستند',chooseFile:'اختر ملف',noFile:'لم يتم اختيار ملف',changeFile:'تغيير الملف',emptyFile:'الملف فاضي.',expired:'الرفع انتهت صلاحيته، حاول تاني.',repFile:'استبدال الملف',libSoon:'الخاصية دي لسه جاية.',imgHint:'اضغط على صفحة عشان تشوف صورها.',imgNone:'مفيش صور تتمسح في الصفحة دي.',imgTitle:'صور صفحة',imgDel:'مسح الصور المحددة',imgPick:'اختر صورة الأول.',imgSure:'اضغط تاني للتأكيد',imgRepeat:'هتتشال من عدد صفحات:',pgAdd:'إضافة صفحة',pgBlank:'صفحة فاضية',pgImg:'صورة',pgPdf:'صفحات من PDF تاني',pgWhere:'مكانها',pgFirst:'في الأول',pgAfter:'بعد صفحة',pgBadImg:'الصورة دي ما اتقرتش.',pdfPages:'صفحات الـ PDF',pdfCount:'عدد الصفحات',pdfBad:'ملف الـ PDF ده ما اتفتحش.',pdfLocked:'ملف الـ PDF ده محمي بكلمة سر.',gmail:'إيميل Google بتاعك',badGmail:'الإيميل ده مش حساب Google صالح.',offNote:'الملف هيفتح في محرر Google والحفظ تلقائي. لما تخلص اضغط "خلصت التعديل".',offOpen:'اسمح بالتعديل',offGo:'افتح المحرر',offDone:'خلصت التعديل',upQueued:'في الانتظار…',upSaving:'جارٍ الحفظ…',upRetry:'إعادة المحاولة',upBusy:'الملف ده بيتستبدل بالفعل.',upKeep:'الرفع بيكمل وانت بتتنقل في التطبيق. ما تقفلوش وما تعملش تحديث.',needFile:'من فضلك اختر ملفًا.',
   tabApproved:'المعتمدة',tabPending:'قيد المراجعة',tabMine:'مساهماتي',search:'ابحث بالاسم…',addedBy:'أضافه',addedOn:'تاريخ الإضافة',approvedOn:'تاريخ الاعتماد',stPending:'في انتظار الموافقة',stRejected:'مرفوض',
   libEmpty:'لا يوجد شيء هنا حتى الآن.',libSubT:'تم إرسال الطلب للمراجعة',libSubB:'سيراجعه الأدمن قبل ظهوره في المكتبة.',libAddedT:'تمت الإضافة للمكتبة',libAddedB:'تم الاعتماد تلقائيًا (أدمن).',
   del:'حذف',confirmDel:'حذف هذا العنصر نهائيًا؟',newLib:'طلب إضافة جديد للمكتبة',libApproved:'تم اعتماد عنصر المكتبة',libRejected:'تم رفض عنصر المكتبة',open:'فتح',items:'عنصر',pendingN:'قيد المراجعة',
@@ -458,12 +458,14 @@ function libraryPage() {
   if (ty === 'track') return salesPage(true);
   if (!ty) return `<div class="lib"><div class="mhead"><div><h1>${t('library')}</h1><p class="sub" style="margin:2px 0 0">${t('libSub')}</p></div>
       <button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
+    <div id="lUps"></div>
     <div class="lgrid" id="lGrid">${[...LIB_TYPES, 'track'].map(k => `<a class="lcard" href="#/library/${k}"><span class="lic">${lico(k)}</span><b>${t('lib_' + k)}</b><small id="lc_${k}">&nbsp;</small></a>`).join('')}</div>
     ${S.user.role === 'admin' ? `<div id="lStats"><div class="empty">${t('loading')}</div></div>` : ''}</div>`;
   const adm = S.user.role === 'admin';
   return `<div class="lib"><div class="mhead"><h1>${t('lib_' + ty)}</h1><button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
     <div class="tabs" id="lTabs"><button data-tab="approved">${t('tabApproved')}</button><button data-tab="pending">${t(adm ? 'tabPending' : 'tabMine')}<b class="cnt" id="lCnt" hidden></b></button></div>
     <input id="lQ" class="lsearch" type="search" placeholder="${t('search')}" value="${esc(LIB.q)}">
+    <div id="lUps"></div>
     <div id="lSelBar"></div>
     <div class="card mlist" id="lList"><div class="empty">${t('loading')}</div></div></div>`;
 }
@@ -472,6 +474,7 @@ function libraryBind() {
   const ty = libType();
   if (ty === 'track') return salesBind();
   $('#lAdd').onclick = () => libAddPop(ty);
+  libUpsPaint();
   if (ty) {
     LIB.tab = 'approved'; LIB.sel = null;
     document.querySelectorAll('#lTabs button').forEach(b => b.onclick = () => { LIB.tab = b.dataset.tab; LIB.sel = null; libPaint(); });
@@ -612,6 +615,67 @@ async function uploadBig(blob, fileName, mime, onPct, alive, replaceId) {
   return { ok: false, error: 'cancelled' };
 }
 
+// ---------- background uploads: the popup closes at once, progress is shown in the library pages ----------
+const UPS = [];          // { key, kind: 'add'|'rep', type, name, file, replaceId, pct, state, error, note, token }
+const UP_MAX = 3;        // files sent at the same time; the rest wait
+let upSeq = 0;
+const upActive = j => ['queued', 'uploading', 'saving'].includes(j.state);
+function upAdd(job) {
+  UPS.push({ ...job, key: String(++upSeq), pct: 0, state: 'queued', error: '', note: '', token: S.token });
+  upPump(); libUpsPaint();
+}
+function upPump() {
+  let n = UPS.filter(j => j.state === 'uploading' || j.state === 'saving').length;
+  for (const j of UPS) if (n < UP_MAX && j.state === 'queued') { n++; upRun(j); }
+}
+async function upRun(j) {
+  const alive = () => UPS.includes(j) && S.token === j.token;   // cancel or logout stops the upload
+  j.state = 'uploading'; j.pct = 0; j.error = ''; libUpsPaint();
+  let r;
+  try {
+    const { blob, fileName, mime } = await prepFile(j.file);
+    if (!alive()) return upPump();
+    r = await uploadBig(blob, fileName, mime, p => { j.pct = p; upProgress(j); }, alive, j.replaceId);
+    if (!alive()) return upPump();
+    if (r.ok && j.kind === 'add') {
+      j.state = 'saving'; libUpsPaint();
+      r = await api('libAdd', { type: j.type, name: j.name, uploadId: r.uploadId });
+      if (!alive()) return upPump();
+    }
+  } catch (e) { r = { ok: false, error: 'net' }; }
+  if (!alive()) return upPump();
+  if (r.ok) {
+    j.state = 'done'; j.file = null;
+    if (j.kind === 'rep') j.note = t('repDone') + (j.again ? ' ' + t('repAgain') : '');
+    else j.note = t(r.status === 'approved' ? 'libAddedB' : 'libSubB');
+    if (libraryOpen()) libLoad();
+  } else { j.state = 'error'; j.error = r.error; }
+  libUpsPaint(); upPump();
+}
+function upRemove(key) {
+  const i = UPS.findIndex(j => j.key === key); if (i < 0) return;
+  UPS.splice(i, 1); libUpsPaint(); upPump();
+}
+const upStatus = j => j.state === 'queued' ? t('upQueued') : j.state === 'saving' ? t('upSaving') : j.state === 'error' ? (t(j.error) || j.error) : j.state === 'done' ? j.note : t('uploading') + ' ' + j.pct + '%';
+function libUpsPaint() {
+  const box = $('#lUps'); if (!box) return;
+  const ty = libType(), list = UPS.filter(j => S.token === j.token && (!ty || j.type === ty));
+  box.innerHTML = !list.length ? '' : `<div class="card mlist ups">${list.map(j => `<div class="up ${j.state}" data-up="${j.key}">
+      <div class="upmain"><b dir="auto">${esc(j.name)}</b><small role="status">${esc(upStatus(j))}</small></div>
+      ${j.state === 'error' ? `<button class="btn sm" data-retry="${j.key}">${t('upRetry')}</button>` : ''}
+      ${j.state === 'saving' ? '' : `<button class="icon-btn lx" data-upx="${j.key}" aria-label="${t(upActive(j) ? 'cancel' : 'ok')}">×</button>`}
+      ${upActive(j) ? `<progress max="100" value="${j.pct}"></progress>` : ''}</div>`).join('')}</div>`
+    + (list.some(upActive) ? `<p class="hint">${t('upKeep')}</p>` : '');
+  box.querySelectorAll('[data-upx]').forEach(b => b.onclick = () => upRemove(b.dataset.upx));
+  box.querySelectorAll('[data-retry]').forEach(b => b.onclick = () => { const j = UPS.find(u => u.key === b.dataset.retry); if (j) { j.state = 'queued'; upPump(); libUpsPaint(); } });
+}
+function upProgress(j) {   // update one row only, so the buttons are not rebuilt under the finger
+  const row = document.querySelector(`#lUps [data-up="${j.key}"]`); if (!row) return;
+  row.querySelector('small').textContent = upStatus(j);
+  const bar = row.querySelector('progress'); if (bar) bar.value = j.pct;
+}
+window.addEventListener('beforeunload', e => { if (UPS.some(j => upActive(j) && S.token === j.token)) { e.preventDefault(); e.returnValue = ''; } });
+
 // ---------- Replace file popup ----------
 function libRepPop(id) {
   const x = LIB.items.find(i => i.id === id); if (!x) return;
@@ -633,15 +697,11 @@ function libRepPop(id) {
     };
     f.click();
   };
-  $('#rS').onclick = async () => {
+  $('#rS').onclick = () => {
     if (!file) return ($('#rEr').textContent = t('needFile'));
-    const btn = $('#rS'); btn.disabled = $('#rF').disabled = true; btn.textContent = t('uploading'); $('#rEr').textContent = '';
-    const { blob, fileName, mime } = await prepFile(file);
-    const r = await uploadBig(blob, fileName, mime, p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected, id);
-    if (!btn.isConnected) return;
-    if (!r.ok) { btn.disabled = $('#rF').disabled = false; btn.textContent = t('repFile'); return ($('#rEr').textContent = t(r.error) || r.error); }
-    closeAll(); modal(CHECK, t('repFile'), t('repDone') + (S.user.role !== 'admin' && x.status !== 'pending' ? ' ' + t('repAgain') : ''));
-    if ($('#lAdd')) libLoad();
+    if (UPS.some(j => j.replaceId === id && upActive(j))) return ($('#rEr').textContent = t('upBusy'));
+    closeAll();
+    upAdd({ kind: 'rep', type: x.type, name: x.name, file, replaceId: id, again: S.user.role !== 'admin' && x.status !== 'pending' });
   };
 }
 
@@ -955,19 +1015,12 @@ function libAddPop(pre) {
     };
     f.click();
   };
-  $('#aS2').onclick = async () => {
+  $('#aS2').onclick = () => {
     const type = $('#aT').dataset.v, name = $('#aNm').value.trim();
     if (!type || !name) return ($('#aEr').textContent = t('req'));
     if (!file) return ($('#aEr').textContent = t('needFile'));
-    $('#aS2').disabled = true; $('#aS2').textContent = t('uploading'); $('#aEr').textContent = '';
-    const { blob, fileName, mime } = await prepFile(file);
-    const btn = $('#aS2');
-    const up = await uploadBig(blob, fileName, mime, p => btn.textContent = t('uploading') + ' ' + p + '%', () => btn.isConnected);
-    if (!btn.isConnected) return;                   // popup closed = upload cancelled
-    const r = up.ok ? await api('libAdd', { type, name, uploadId: up.uploadId }) : up;
-    if (!r.ok) { $('#aS2').disabled = false; $('#aS2').textContent = t('submit'); return ($('#aEr').textContent = t(r.error) || r.error); }
-    closeAll(); modal(CHECK, t(r.status === 'approved' ? 'libAddedT' : 'libSubT'), t(r.status === 'approved' ? 'libAddedB' : 'libSubB'));
-    if ($('#lAdd')) libLoad();
+    closeAll();
+    upAdd({ kind: 'add', type, name, file });
   };
 }
 
@@ -2298,7 +2351,7 @@ function bindPage(path) {
     [$('#un'), $('#ph'), $('#pw')].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && $('#go').click()));
   }
 }
-function logout() { closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
+function logout() { UPS.length = 0; closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
 
 // ---------- notifications ----------
 async function loadNotifs() {
