@@ -552,6 +552,22 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 .upmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.upmain b{overflow-wrap:anywhere}.upmain small{color:var(--mut);font-size:.74rem}
 .up.error small{color:#e5484d}.up.done small{color:var(--g)}.up progress{width:100%;height:6px;accent-color:var(--g)}
 @media(max-width:600px){.lrow .lfile{flex:1 1 100%}.lrow .lmain{flex:1}.lrow .lext{margin-inline-start:auto;flex:none}.lrow .lact{width:100%;justify-content:flex-end;flex-wrap:wrap}}
+/* admin global search */
+.gs{margin-bottom:16px}.gs .hint{margin:6px 4px 0}.gs-on .gs .hint{display:none}
+.gsbox{position:relative}.gsbox>svg{position:absolute;top:50%;inset-inline-start:14px;transform:translateY(-50%);width:20px;height:20px;color:var(--g);pointer-events:none}
+.gsbox input{padding-block:15px;padding-inline:44px;border-radius:16px;border:2px solid color-mix(in srgb,var(--g) 45%,var(--bd));background:var(--card);box-shadow:0 10px 28px -20px #000a}
+.gsbox input:focus{border-color:var(--g)}.gsbox input::-webkit-search-cancel-button{display:none}
+#gsX{position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;font-size:1.4rem;color:var(--mut)}
+.gs-on>:not(.mhead):not(.gs){display:none!important}
+#gsOut .osum{display:flex;gap:8px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px}#gsOut .ochip:disabled{opacity:.45;cursor:default}
+#gsOut h4{margin:14px 2px 6px;font-size:.85rem;color:var(--g)}
+.gsrow{display:flex;align-items:center;gap:4px;margin-bottom:8px;border:1px solid var(--bd);border-inline-start:4px solid var(--sc);border-radius:14px;background:var(--card);padding-inline-end:6px}
+.gshit{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 12px;color:var(--tx);text-decoration:none;border-radius:12px}
+.gshit:focus-visible{outline:2px solid var(--g)}.gshit:hover{background:color-mix(in srgb,var(--g) 7%,transparent)}
+.gshit i{flex:none;color:var(--sc);display:grid}.gshit>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gshit b{overflow-wrap:anywhere}
+.gshit small{color:var(--mut);font-size:.76rem;overflow-wrap:anywhere}.gshit em{font-style:normal;align-self:center}
+.gs mark{background:color-mix(in srgb,var(--g2) 32%,transparent);color:inherit;border-radius:3px}
+.gsmore{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -579,6 +595,6 @@ body.pubmode #bnav,body.pubmode #menuBtn{display:none!important}
 <aside id="drawer" hidden></aside>
 <section id="notifPanel" class="pop" hidden></section>
 <div id="modalHost"></div>
-<script src="app.js?v=49"></script>
+<script src="app.js?v=51"></script>
 </body>
 </html>

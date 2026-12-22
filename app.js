@@ -458,6 +458,7 @@ function libraryPage() {
   if (ty === 'track') return salesPage(true);
   if (!ty) return `<div class="lib"><div class="mhead"><div><h1>${t('library')}</h1><p class="sub" style="margin:2px 0 0">${t('libSub')}</p></div>
       <button class="btn sm" id="lAdd">${lico('plus')} ${t('addData')}</button></div>
+    ${gsBar()}
     <div id="lUps"></div>
     <div class="lgrid" id="lGrid">${[...LIB_TYPES, 'track'].map(k => `<a class="lcard" href="#/library/${k}"><span class="lic">${lico(k)}</span><b>${t('lib_' + k)}</b><small id="lc_${k}">&nbsp;</small></a>`).join('')}</div>
     ${S.user.role === 'admin' ? `<div id="lStats"><div class="empty">${t('loading')}</div></div>` : ''}</div>`;
@@ -476,10 +477,11 @@ function libraryBind() {
   $('#lAdd').onclick = () => libAddPop(ty);
   libUpsPaint();
   if (ty) {
-    LIB.tab = 'approved'; LIB.sel = null;
+    LIB.tab = LIB.want || 'approved'; LIB.want = ''; LIB.sel = null;   // want: set by the global search to open the right tab
     document.querySelectorAll('#lTabs button').forEach(b => b.onclick = () => { LIB.tab = b.dataset.tab; LIB.sel = null; libPaint(); });
     $('#lQ').oninput = e => { LIB.q = e.target.value; libPaint(); };
   }
+  if (!ty) gsBind();
   libLoad();
 }
 
@@ -888,11 +890,14 @@ async function libPdfPop(id) {
   const close = () => { if (watch) watch.disconnect(); if (task) task.destroy(); closeAll(); };
   openOverlay(close); $('#pC').onclick = close;
   const grid = $('#pG'), status = $('#pS'), alive = () => grid.isConnected;
+  let got = null, stage = 'download';
   try {
-    const got = await libPdfBytes(id, p => status.textContent = t('loading') + ' ' + p + '%', alive);
+    got = await libPdfBytes(id, p => status.textContent = t('loading') + ' ' + p + '%', alive);
     if (!alive()) return;
-    if (!got.ok) return (status.textContent = t(got.error) || got.error);
+    if (!got.ok) return (status.textContent = (t(got.error) || got.error) + ' [download: ' + got.error + ']');
+    stage = 'library';
     const lib = await pdfJs(); if (!alive()) return;
+    stage = 'open';
     task = lib.getDocument({ data: got.bytes.slice(), wasmUrl: 'vendor/pdfjs/wasm/' });   // pdf.js takes ownership of its copy
     const doc = await task.promise; if (!alive()) return task.destroy();
     status.textContent = t('pdfCount') + ': ' + doc.numPages;
@@ -919,7 +924,16 @@ async function libPdfPop(id) {
       grid.appendChild(cell); watch.observe(cell);
     }
   } catch (e) {
-    if (alive()) status.textContent = t(e && e.name === 'PasswordException' ? 'pdfLocked' : 'pdfBad');
+    console.error('PDF', stage, e);
+    if (!alive()) return;
+    status.textContent = t(e && e.name === 'PasswordException' ? 'pdfLocked' : 'pdfBad') + ' [' + stage + ': ' + String((e && (e.message || e.name || e.type)) || e).slice(0, 200) + ']';
+    // preview failed: adding pages only needs pdf-lib, so still offer it
+    if (got && got.ok && !(e && e.name === 'PasswordException') && $('#pA').hidden) {
+      try {
+        const L = await pdfEditLib(), d = await L.PDFDocument.load(got.bytes);
+        if (alive()) pdfAddBind(x, got, d.getPageCount());
+      } catch (er) { console.error('PDF pdf-lib', er); }
+    }
   }
 }
 
@@ -1107,6 +1121,7 @@ function salesPage(ro) {
   OPP.ro = !!ro;
   return `<div class="sales"><div class="mhead"><div><h1>${t(ro ? 'lib_track' : 'hub')}</h1><p class="sub" style="margin:2px 0 0">${t('oSub')}</p></div>
     ${ro ? '' : `<button class="btn sm" id="oNew">${lico('plus')} ${t('oNew')}</button>`}</div>
+    ${ro ? '' : gsBar()}
     <div class="osum" id="oSum"></div>
     <input id="oQ" class="lsearch" type="search" placeholder="${t('oSearch')}" value="${esc(OPP.q)}">
     <div class="olist" id="oList"><div class="empty card">${t('loading')}</div></div></div>`;
@@ -1116,6 +1131,7 @@ function salesBind() {
   OPP.stage = ''; OPP.loaded = false;
   if ($('#oNew')) $('#oNew').onclick = () => oppPop(null);
   $('#oQ').oninput = e => { OPP.q = e.target.value; oppPaint(); };
+  gsBind();
   oppLoad();
 }
 async function oppLoad() {
@@ -2276,6 +2292,176 @@ async function homeWork() {
   paint(rows, extra);
 }
 
+/* ===== gsearch.js ===== */
+// Admin only: one search over projects, files, technical reports, offers and report requests (My Hub + Library home).
+// Works on what the existing list APIs return; matching runs in the browser, so results follow each keystroke.
+Object.assign(I18N.en, { gsPh: 'Search everything: projects, files, reports, offers…', gsHint: 'Company, person, phone, ref, file name, service, notes…', gsNone: 'Nothing matches', gsFail: 'Could not load', gsRetry: 'Retry', gsMore: 'Show all', gsIn: 'Show in section', gsStart: 'Open request',
+  gs_project: 'Projects', gs_file: 'Files', gs_report: 'Reports', gs_offer: 'Offers', gs_req: 'Requests' });
+Object.assign(I18N.ar, { gsPh: 'ابحث في كل حاجة: مشاريع، ملفات، تقارير، عروض…', gsHint: 'شركة، شخص، تليفون، رقم مرجعي، اسم ملف، خدمة، ملاحظات…', gsNone: 'مفيش نتايج', gsFail: 'تعذر تحميل', gsRetry: 'حاول تاني', gsMore: 'عرض الكل', gsIn: 'اعرضه في القسم', gsStart: 'افتح الطلب',
+  gs_project: 'المشاريع', gs_file: 'الملفات', gs_report: 'التقارير', gs_offer: 'العروض', gs_req: 'الطلبات' });
+
+const GS_KINDS = ['project', 'file', 'report', 'offer', 'req'];
+const GS_API = { project: 'oppList', file: 'libList', report: 'trList', offer: 'offList', req: 'reqList' };
+const GS = { q: '', kind: '', limit: 50, data: {}, failed: [], at: 0, busy: null, token: '' };
+const gsAdmin = () => S.user && S.user.role === 'admin';
+
+// same text written differently must match: Arabic letter forms, Arabic digits, Latin accents, case
+const gsNorm = s => normAr(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '')).replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0);
+const gsBoth = k => k ? [I18N.en[k], I18N.ar[k]].filter(Boolean).join(' ') : '';   // stage / status words are searchable in both languages
+const gsDay = v => !v ? '' : /^\d{4}-\d{2}-\d{2}$/.test(v) ? fmtDay(v) : fmtD(v);
+
+// every record becomes { kind, title, sub, chip, color, href, extra: [[label, text]] }
+const GS_MAP = {
+  project: o => ({ title: o.company, sub: [o.keyPerson, showPhone(o.phone), o.service].filter(Boolean).join(' · '), chip: t('st_' + o.stage), color: STAGE_COLOR[o.stage] || '#888', href: '#/project/' + o.id,
+    extra: [['oEmail', o.email], ['oActivity', o.activity], ['oLocation', o.location], ['oNeeds', o.needs], ['oNotes', o.notes], ['oCommitH', o.commitWhat], ['vOwner', o.ownerName], ['', gsBoth('st_' + o.stage) + ' مشروع فرصة project']] }),
+  file: x => ({ title: x.name, sub: [t('lib_' + x.type), x.ext, x.addedByName, gsDay(x.addedAt)].filter(Boolean).join(' · '), chip: x.status === 'approved' ? '' : t(x.status === 'pending' ? 'stPending' : 'stRejected'), color: x.status === 'approved' ? 'var(--g)' : '#d9822b', url: x.url, lib: x,
+    extra: [['', [gsBoth('lib_' + x.type), gsBoth(x.status === 'pending' ? 'stPending' : x.status === 'rejected' ? 'stRejected' : ''), x.addedAt, 'ملف file'].join(' ')]] }),
+  report: r => ({ title: r.client, sub: [r.ref, r.plant, r.equipType ? eqLabel(r) : '', r.createdByName, gsDay(r.date)].filter(Boolean).join(' · '), chip: t('stat_' + r.status), color: 'var(--g)', href: '#/report/' + r.id,
+    extra: [['', [gsBoth('eq_' + r.equipType), r.equipOther, gsBoth('stat_' + r.status), r.date, 'تقرير report'].join(' ')]] }),
+  offer: o => ({ title: o.preparedFor, sub: [o.ref, o.title, money(o.total) + ' ' + o.currency, o.createdByName, gsDay(o.date)].filter(Boolean).join(' · '), chip: t('of_' + o.status), color: offSc(o.status), href: '#/offer/' + o.id,
+    extra: [['', [gsBoth('of_' + o.status), o.total, o.date, 'عرض سعر offer'].join(' ')]] }),
+  req: r => ({ title: r.company, sub: [r.plant, r.work, r.createdByName].filter(Boolean).join(' · '), chip: t('rq_' + r.status), color: r.status === 'done' ? 'var(--g)' : '#d9822b',
+    href: r.reportId ? '#/report/' + r.reportId : '#/report/new/' + encodeURIComponent(r.id), act: r.reportId ? '' : t('gsStart'),
+    extra: [['oNotes', r.notes], ['', gsBoth('rq_' + r.status) + ' طلب request']] })
+};
+
+// one edit (two for long words) is forgiven, so a typo still finds the record
+function gsClose(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j), before;
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], before[j - 2] + 1);
+    }
+    before = prev; prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+const gsWords = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function gsScore(rec, words, fuzzy) {   // every typed word must be found somewhere; title hits rank first
+  let score = 0;
+  for (const w of words) {
+    const at = rec.nTitle.indexOf(w);
+    if (at >= 0) score += at === 0 ? 100 : /[^\p{L}\p{N}]/u.test(rec.nTitle[at - 1]) ? 80 : 60;
+    else if (rec.nSub.includes(w)) score += 30;
+    else if (rec.nAll.includes(w)) score += 15;
+    else if (fuzzy && w.length >= 4 && !/^\d+$/.test(w) && rec.words.some(x => gsClose(w, x, w.length >= 8 ? 2 : 1))) score += 5;
+    else return 0;
+  }
+  return score;
+}
+const GS_IDX = {};   // cards hold translated labels, so they are rebuilt when the list or the language changes
+function gsCards(k) {
+  const raw = GS.data[k]; if (!raw) return [];
+  const c = GS_IDX[k];
+  if (!c || c.raw !== raw || c.lang !== lang) GS_IDX[k] = { raw, lang, list: gsIndex(k, raw) };
+  return GS_IDX[k].list;
+}
+function gsFind() {
+  const words = gsNorm(GS.q).split(/\s+/).filter(Boolean); if (!words.length) return null;
+  const all = GS_KINDS.flatMap(gsCards);
+  const run = fuzzy => all.map(r => ({ r, s: gsScore(r, words, fuzzy) })).filter(x => x.s).sort((a, b) => b.s - a.s).map(x => x.r);   // ties keep the server order (newest first)
+  const exact = run(false);
+  return { words, list: exact.length ? exact : run(true) };   // typo matching only when nothing matches as typed
+}
+function gsIndex(kind, items) {
+  return items.map(x => {
+    const r = Object.assign({ kind }, GS_MAP[kind](x));
+    r.nTitle = gsNorm(r.title); r.nSub = gsNorm(r.sub + ' ' + r.chip); r.nAll = gsNorm(r.extra.map(e => e[1] || '').join(' '));
+    r.words = gsWords(r.nTitle + ' ' + r.nSub + ' ' + r.nAll);
+    return r;
+  });
+}
+function gsLoad() {
+  if (GS.token !== S.token) Object.assign(GS, { data: {}, at: 0, busy: null, failed: [], token: S.token });
+  if (GS.busy || Date.now() - GS.at < 60000) return GS.busy;
+  const token = S.token;
+  GS.failed = [];
+  const job = Promise.all(GS_KINDS.map(async k => {
+    let r; try { r = await api(GS_API[k]); } catch (e) { r = { ok: false }; }
+    if (GS.token !== token) return;
+    if (r.ok) GS.data[k] = r.items; else if (r.error === 'auth') return logout(); else GS.failed.push(k);
+    gsPaint();   // show each source as soon as it arrives
+  })).then(() => { if (GS.busy !== job) return; GS.busy = null; GS.at = Date.now(); gsPaint(); });
+  return (GS.busy = job);
+}
+
+// wrap the typed words in <mark>, keeping the original spelling on screen
+function gsMark(text, words) {
+  const s = String(text ?? ''); let n = ''; const map = [];
+  for (let i = 0; i < s.length; i++) for (const c of gsNorm(s[i])) { n += c; map.push(i); }
+  const on = new Array(s.length).fill(false);
+  words.forEach(w => { for (let p = n.indexOf(w); p >= 0; p = n.indexOf(w, p + w.length)) for (let i = map[p]; i <= map[p + w.length - 1]; i++) on[i] = true; });
+  let out = '';
+  for (let i = 0, j; i < s.length; i = j) { for (j = i + 1; j < s.length && on[j] === on[i]; j++); const part = esc(s.slice(i, j)); out += on[i] ? `<mark>${part}</mark>` : part; }
+  return out;
+}
+// when the hit is in a field that is not on the card (notes, needs…), show that bit
+function gsWhy(r, words) {
+  const hidden = words.filter(w => !r.nTitle.includes(w) && !r.nSub.includes(w)); if (!hidden.length) return '';
+  const f = r.extra.find(([label, v]) => label && v && hidden.some(w => gsNorm(v).includes(w))); if (!f) return '';
+  const v = String(f[1]).replace(/\s+/g, ' '), at = Math.max(0, gsNorm(v).indexOf(hidden.find(w => gsNorm(v).includes(w))) - 30);
+  return `<small class="gswhy">${t(f[0])}: ${at ? '…' : ''}${gsMark(v.slice(at, at + 90), words)}${v.length > at + 90 ? '…' : ''}</small>`;
+}
+const GS_ICON = { project: 'companies', file: 'file', report: 'technical', offer: 'reports', req: 'documents' };
+function gsRow(r, words) {
+  const href = r.url ? `href="${esc(r.url)}" target="_blank" rel="noopener"` : `href="${esc(r.href)}"`;
+  return `<div class="gsrow" style="--sc:${r.color}"><a class="gshit" ${href}><i>${lico(GS_ICON[r.kind])}</i><span><b><bdi>${gsMark(r.title, words)}</bdi></b><small>${gsMark(r.sub, words)}</small>${gsWhy(r, words)}</span>
+    ${r.chip || r.act ? `<em class="chip st">${esc(r.act || r.chip)}</em>` : ''}</a>${r.lib ? `<button type="button" class="icon-btn gsin" data-lib="${esc(r.lib.id)}" aria-label="${t('gsIn')}" title="${t('gsIn')}">${lico('documents')}</button>` : ''}</div>`;
+}
+function gsPaint() {
+  const box = $('#gsOut'); if (!box) return;
+  const found = gsFind();
+  $('#gs').parentNode.classList.toggle('gs-on', !!found);   // while searching, results replace the page below the bar
+  $('#gsX').hidden = !GS.q;
+  if (!found) { box.innerHTML = ''; return; }
+  const by = Object.fromEntries(GS_KINDS.map(k => [k, found.list.filter(r => r.kind === k)]));
+  if (GS.kind && !by[GS.kind].length && !GS.busy) GS.kind = '';
+  const chip = (k, label, n) => `<button type="button" class="ochip ${GS.kind === k ? 'on' : ''}" data-k="${k}" ${k && !n ? 'disabled' : ''}><b>${n}</b>${label}</button>`;
+  const groups = (GS.kind ? [GS.kind] : GS_KINDS).filter(k => by[k].length).map(k => {
+    const max = GS.kind ? GS.limit : 5;
+    return `<h4>${t('gs_' + k)}</h4>${by[k].slice(0, max).map(r => gsRow(r, found.words)).join('')}${by[k].length > max ? `<button type="button" class="btn ghost sm gsmore" data-more="${k}">${t('gsMore')} (${by[k].length})</button>` : ''}`;
+  }).join('');
+  box.innerHTML = `<div class="osum">${chip('', t('all'), found.list.length)}${GS_KINDS.map(k => chip(k, t('gs_' + k), by[k].length)).join('')}</div>
+    ${GS.failed.length ? `<p class="hint warnline">${t('gsFail')}: ${GS.failed.map(k => t('gs_' + k)).join('، ')} <button type="button" class="lnk" id="gsRe">${t('gsRetry')}</button></p>` : ''}
+    ${groups}${GS.busy ? '<div class="ldots" role="status"><i></i><i></i><i></i><i></i></div>' : found.list.length ? '' : `<div class="empty card">${t('gsNone')}</div>`}`;
+  box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { GS.kind = b.dataset.k; GS.limit = 50; gsPaint(); });
+  box.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { if (GS.kind) GS.limit += 50; else GS.kind = b.dataset.more; gsPaint(); });
+  if ($('#gsRe')) $('#gsRe').onclick = () => { GS.at = 0; gsLoad(); gsPaint(); };
+  box.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => {
+    const x = (GS.data.file || []).find(i => i.id === b.dataset.lib); if (!x) return;
+    LIB.q = x.name; LIB.want = x.status === 'approved' ? 'approved' : 'pending'; GS.q = '';
+    location.hash = '#/library/' + x.type;
+  });
+}
+function gsBar() {
+  if (!gsAdmin()) return '';
+  return `<div class="gs" id="gs"><div class="gsbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="gsQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="${t('gsPh')}" placeholder="${t('gsPh')}" value="${esc(GS.q)}"><button type="button" id="gsX" aria-label="×" hidden>×</button></div>
+    <p class="hint">${t('gsHint')}</p><div id="gsOut"></div></div>`;
+}
+function gsBind() {
+  const q = $('#gsQ'); if (!q) return;
+  GS.at = 0;   // the page was just opened: fetch fresh lists on first use
+  q.onfocus = () => { gsLoad(); };
+  q.oninput = () => { GS.q = q.value; GS.kind = ''; gsLoad(); gsPaint(); };
+  $('#gsX').onclick = () => { GS.q = q.value = ''; gsPaint(); q.focus(); };
+  $('#gs').onkeydown = e => {
+    const hits = [q, ...document.querySelectorAll('#gsOut .gshit')], i = hits.indexOf(document.activeElement);
+    if (e.key === 'Escape') { GS.q = q.value = ''; gsPaint(); q.focus(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (i < 0) return; e.preventDefault(); hits[Math.max(0, Math.min(hits.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); }
+    else if (e.key === 'Enter' && e.target === q && hits[1]) { e.preventDefault(); hits[1].click(); }
+  };
+  if (GS.q) { gsLoad(); gsPaint(); }   // came back with Back: keep the search on screen
+}
+document.addEventListener('keydown', e => {   // "/" jumps to the search bar
+  if (e.key !== '/' || e.target.matches('input,textarea,select') || !$('#gsQ') || $('#modalHost').innerHTML) return;
+  e.preventDefault(); $('#gsQ').focus();
+});
+
 /* ===== nav.js ===== */
 // bottom nav (Home / My Hub / Messages): sliding pill follows the active tab; hidden on the login screen and while typing
 let navK = null;
@@ -2420,7 +2606,7 @@ function bindPage(path) {
     [$('#un'), $('#ph'), $('#pw')].forEach(i => i.addEventListener('keydown', e => e.key === 'Enter' && $('#go').click()));
   }
 }
-function logout() { UPS.length = 0; upStore('clear'); closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
+function logout() { Object.assign(GS, { q: '', kind: '', data: {}, at: 0, busy: null, token: '' }); UPS.length = 0; upStore('clear'); closeAll(); setSession(null); clearInterval(poll); notifs = []; msgSig = null; setBadge(0); location.hash = '#/'; render(); }
 
 // ---------- notifications ----------
 async function loadNotifs() {
